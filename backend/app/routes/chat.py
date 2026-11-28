@@ -17,6 +17,10 @@ from app.services.chat_service import (
 )
 
 from app.services.llm_service import generate_answer
+from app.services.context_service import (
+    select_context,
+    validate_answer_citations,
+)
 from rag.hybrid_search import hybrid_search
 
 
@@ -92,50 +96,40 @@ async def chat_with_documents(
 
         print(f"Cross-Encoder selected {len(results)} chunks")
 
-        # 6. PREPARE DOCUMENT CONTEXT
+        # 6. PREPARE BUDGETED DOCUMENT CONTEXT
 
-        context_parts = []
-        sources = []
+        context, sources = select_context(results)
 
-        for result in results:
-
-            filename = result.get("filename")
-            page = result.get("page")
-            content = result.get("text", "")
-
-            context_parts.append(
-                f"""
-Filename: {filename}
-Page: {page}
-
-Content:
-{content}
-"""
+        if not context:
+            answer = (
+                "The uploaded documents do not contain sufficient "
+                "information to answer this question."
             )
-
-            sources.append({
-                "filename": filename,
-                "page": page,
-                "chunk_index": result.get("chunk_index"),
-                "score": result.get("rerank_score"),
-                "content": content
-            })
-
-        if context_parts:
-            context = "\n\n".join(context_parts)
+            citation_validation = {
+                "has_citations": False,
+                "valid_citation_ids": [],
+                "invalid_citation_ids": [],
+                "is_valid": True,
+            }
         else:
-            context = (
-                "No relevant information was found "
-                "in the uploaded documents."
+            selected_source_ids = [
+                source["source_id"]
+                for source in sources
+            ]
+
+            # 7. GENERATE AI ANSWER USING OLLAMA
+
+            answer = await generate_answer(
+                question=request.question,
+                context=context,
+                history=history,
+                selected_source_ids=selected_source_ids
             )
 
-        # 7. GENERATE AI ANSWER USING OLLAMA
-
-        answer = await generate_answer(
-            question=request.question,
-            context=context,
-            history=history
-        )
+            citation_validation = validate_answer_citations(
+                answer,
+                sources
+            )
 
         # 8. SAVE USER MESSAGE
 
@@ -168,7 +162,8 @@ Content:
             "session_id": session.id,
             "question": request.question,
             "answer": answer,
-            "sources": sources
+            "sources": sources,
+            "citation_validation": citation_validation
         }
 
     except HTTPException:

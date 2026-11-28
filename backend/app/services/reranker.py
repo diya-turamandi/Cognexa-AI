@@ -1,5 +1,6 @@
 
 from sentence_transformers import CrossEncoder
+from rag.vector_store import deduplicate_chunks
 
 # Load model once
 reranker_model = CrossEncoder(
@@ -12,6 +13,11 @@ def rerank_chunks(
     documents: list,
     top_k: int = 5
 ):
+    documents = deduplicate_chunks(
+        documents,
+        score_field="rerank_score"
+    )
+
     if not documents:
         return []
 

@@ -20,8 +20,15 @@ OLLAMA_MODEL = os.getenv(
 async def generate_answer(
     question: str,
     context: str,
-    history: str = "No previous conversation."
+    history: str = "No previous conversation.",
+    selected_source_ids: list[str] | None = None,
 ):
+    source_ids = selected_source_ids or []
+    allowed_ids = (
+        ", ".join(f"[{source_id}]" for source_id in source_ids)
+        if source_ids
+        else "none"
+    )
 
     prompt = f"""
 You are Cognexa AI, an intelligent document assistant.
@@ -36,9 +43,12 @@ RULES:
 3. Do not invent facts or information.
 4. If the answer is not available in the document context,
    clearly say that you could not find it in the uploaded documents.
-5. Give clear and structured answers.
-6. Include page numbers when available.
-7. If the user asks a follow-up question, understand it
+5. Give clear and structured answers with citations to the supplied source IDs.
+6. The only allowed source IDs are: {allowed_ids}.
+7. Never invent a source ID, filename, page number or citation.
+8. Cite claims only with source IDs that appear in the document context.
+9. If the context is insufficient, state that the uploaded documents do not contain sufficient information.
+10. If the user asks a follow-up question, understand it
    using the previous conversation.
 
 PREVIOUS CONVERSATION:

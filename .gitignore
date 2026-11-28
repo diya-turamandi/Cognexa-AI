@@ -20,3 +20,6 @@ qdrant_data/
 
 # Model cache
 .cache/
+
+*.pyc
+.pytest_cache/

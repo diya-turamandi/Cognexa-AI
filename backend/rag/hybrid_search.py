@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from rag.embeddings import generate_query_embedding
 from rag.vector_store import search_chunks
+from rag.vector_store import deduplicate_chunks
 from rag.bm25_search import search_bm25
 
 
@@ -18,6 +19,15 @@ def reciprocal_rank_fusion(
 ):
 
     combined = {}
+
+    vector_results = deduplicate_chunks(
+        vector_results,
+        score_field="score"
+    )
+    keyword_results = deduplicate_chunks(
+        keyword_results,
+        score_field="bm25_score"
+    )
 
     # Process vector search results
     for rank, result in enumerate(vector_results, start=1):

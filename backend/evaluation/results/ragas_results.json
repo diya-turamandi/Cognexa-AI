@@ -1,0 +1,468 @@
+[
+    {
+        "question_id": "skills_list",
+        "question": "list the skills",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "answer_type": "answerable",
+        "generated_answer": "According to the document context, the skills mentioned are:\n\n* Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\n* Backend Development: Node.js, Express.js, REST APIs, API Integration\n* Programming: Python, Java, C, Object-Oriented Programming, Problem Solving\n* Database: MySQL, MongoDB, Data Handling\n* AI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\n* Developer Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\n\nSource: [S1], [S2], [S3], [S4]",
+        "ground_truth": "Based on the document context, the skills listed by Diya Turamandi are:\n\n**Programming Skills:**\n- Python\n- Java\n- C\n\n**Frontend Skills:**\n- HTML\n- CSS\n- JavaScript\n- React.js\n- Bootstrap\n- Tailwind CSS\n\n**Backend Skills:**\n- Node.js\n- Express.js\n- REST APIs\n- MySQL\n- MongoDB\n\n**Artificial Intelligence/ Machine Learning Skills:**\n- Machine Learning\n- TensorFlow\n- OpenCV\n- Scikit-learn\n- Pandas\n- NumPy\n\n**Developer Tools:**\n- Git\n- GitHub\n- Postman\n- Figma\n- Canva\n- Salesforce.",
+        "retrieved_contexts": [
+            "problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio",
+            "HIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:",
+            "ed with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to",
+            "DIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple"
+        ],
+        "source_ids": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+        ],
+        "sources": [
+            {
+                "source_id": "S1",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 3,
+                "score": 0.2626323103904724,
+                "rerank_score": 0.2626323103904724,
+                "content": "problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio"
+            },
+            {
+                "source_id": "S2",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 2,
+                "score": -6.949847221374512,
+                "rerank_score": -6.949847221374512,
+                "content": "HIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:"
+            },
+            {
+                "source_id": "S3",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 1,
+                "score": -8.81313705444336,
+                "rerank_score": -8.81313705444336,
+                "content": "ed with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to"
+            },
+            {
+                "source_id": "S4",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 0,
+                "score": -9.876142501831055,
+                "rerank_score": -9.876142501831055,
+                "content": "DIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple"
+            }
+        ],
+        "retrieval": {
+            "status": "success",
+            "execution_time_seconds": 2.772,
+            "context_count": 4,
+            "context_chars": 3763,
+            "selected_context_chars": 4408
+        },
+        "answer_generation": {
+            "status": "success",
+            "execution_time_seconds": 171.521,
+            "error": null,
+            "prompt_chars": 5471,
+            "context_chars": 4408,
+            "context_count": 4
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "success",
+                "score": 0.5,
+                "error": null,
+                "execution_time_seconds": 331.939
+            },
+            "answer_relevancy": {
+                "status": "success",
+                "score": 0.7546345739765384,
+                "error": null,
+                "execution_time_seconds": 36.101
+            },
+            "context_precision": {
+                "status": "success",
+                "score": 0.9999999999,
+                "error": null,
+                "execution_time_seconds": 159.374
+            },
+            "context_recall": {
+                "status": "success",
+                "score": 1.0,
+                "error": null,
+                "execution_time_seconds": 345.783
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.7546345739765384,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+    },
+    {
+        "question_id": "short_summary",
+        "question": "give short summary",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "answer_type": "answerable",
+        "generated_answer": "Based on the document context, I was unable to find a specific question about a short summary in the uploaded documents. However, I can provide a summary of the document content.\n\nThe document appears to be a unit of a cybersecurity training course. It covers various topics, including regulatory compliance, policy adherence, reporting and documentation, remediation recommendations, and continuous improvement. The document also discusses the importance of information systems, digital data, and mobile application vulnerabilities.\n\nIf you could provide more context or clarify the specific question you would like me to answer, I would be happy to try and assist you further.",
+        "ground_truth": "The document covers vulnerability assessment, including compliance checking, reporting and documentation, remediation recommendations, and continuous improvement. It describes digital data and information processing, and identifies people, data, and processes as components of an information system. It also discusses mobile-application vulnerabilities such as insecure data storage and insecure communication.",
+        "retrieved_contexts": [
+            "ver nuanced vulnerabilities. \n7. Compliance Checking: \n \nRegulatory Compliance: Assess and ensure compliance with industry regulations and \nstandards (e.g., PCI DSS, HIPAA, GDPR). \n \nPolicy Adherence: Evaluate adherence to internal security policies and guidelines. \n8. Reporting and Documentation: \n \nDetailed Reports: Provide detailed reports on identified vulnerabilities, including their \nseverity, potential impact, and remediation recommendations. \n \nExecutive Summary: Summarize findings for executive stakeholders, emphasizing \nkey risks and required actions. \n9. Remediation Recommendations: \n \nActionable Guidance: Offer clear and actionable recommendations for addressing \nidentified vulnerabilities. \n \nPrioritized Remediation Plan: Assist in creating a prioritized plan for addressing and \nmitigating vulnerabilities. \n10. Continuous Improvement: \nIterative Process: Treat vulnerability assessment as an ongoing and iterative process rather than \na one-time event.",
+            "o Information should be pertinent and applicable to the context or task at hand. \n2. Accuracy: \no Information must be reliable and free from errors to ensure its trustworthiness. \n3. Timeliness: \no The value of information often depends on how current or up-to-date it is. \n4. Completeness: \no Information should provide a comprehensive view of the subject without \nsignificant gaps. \n5. Precision: \no Information should be specific and clearly convey the intended meaning. \nDigital Data and Information Processing: \nIn digital systems, data undergoes various processes such as storage, retrieval, manipulation, \nand transmission. Information processing involves transforming data into meaningful \ninformation through computational or analytical operations. Digital technologies, including \ncomputers and networks, play a crucial role in managing and manipulating digital data to \nextract valuable information. \nIntroduction to information system \nAn information system (IS) is a set of",
+            "n managing and manipulating digital data to \nextract valuable information. \nIntroduction to information system \nAn information system (IS) is a set of interconnected components that work together to collect, \nstore, process, retrieve, and distribute information for the purpose of facilitating decision-\nmaking and control within an organization. Information systems play a critical role in \nmanaging and leveraging data to support business processes, operations, and strategic \nobjectives. \nComponents of an Information System: \n1. People: \no Individuals who use, operate, manage, and maintain the information system. \nThis includes end-users, IT professionals, and management. \n2. Data: \no Raw facts and figures that are collected, processed, and transformed into \nmeaningful information within the system. \n3. Processes: \no Activities and operations that manipulate data, transform it into information, \nand facilitate decision-making. Processes are often defined by organizational \nworkflows and",
+            "evice. \no Impact: Unauthorized access to sensitive information if the device is \ncompromised. \n2. Insecure Communication: \no Description: Transmitting sensitive data without proper encryption or using \ninsecure communication protocols. \no Impact: Man-in-the-middle attacks, eavesdropping, or data interception. \n3. Code Injection: \no Description: Injecting malicious code into the mobile application, often \nthrough user inputs or external data. \no Impact: Execution of arbitrary code, data manipulation, or compromise of the \napplication's integrity. \n4. Insufficient Session Management: \no Description: Weaknesses in how sessions are managed, leading to session \nhijacking or unauthorized access. \no Impact: Unauthorized access to user accounts or sensitive information. \n5. Insecure Authentication and Authorization: \no Description: \nWeak \nor \nimproperly \nimplemented \nauthentication \nand \nauthorization mechanisms. \no Impact: Unauthorized access, privilege escalation, or other security",
+            "o Description: Exploiting vulnerabilities that allow an attacker to execute \narbitrary code on the server. \no Impact: Complete compromise of the server, unauthorized access, or data \nmanipulation. \n15. Denial-of-Service (DoS) and Distributed Denial-of-Service (DDoS): \no Description: Overloading a web application or network with excessive traffic \nto disrupt its availability. \no Impact: Service disruption, unavailability for legitimate users. \nMobile Application Vulnerabilities \nMobile applications are popular targets for cyberattacks due to the widespread use of \nsmartphones and the sensitive data often processed by these apps. Here are some common \nvulnerabilities associated with mobile applications: \n1. Insecure Data Storage: \no Description: Storing sensitive data (such as passwords or encryption keys) in \nan insecure manner on the device. \no Impact: Unauthorized access to sensitive information if the device is \ncompromised. \n2. Insecure Communication: \no Description: Transmitting"
+        ],
+        "source_ids": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+        ],
+        "sources": [
+            {
+                "source_id": "S1",
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "page": 18,
+                "chunk_index": 53,
+                "score": -9.290631294250488,
+                "rerank_score": -9.290631294250488,
+                "content": "ver nuanced vulnerabilities. \n7. Compliance Checking: \n \nRegulatory Compliance: Assess and ensure compliance with industry regulations and \nstandards (e.g., PCI DSS, HIPAA, GDPR). \n \nPolicy Adherence: Evaluate adherence to internal security policies and guidelines. \n8. Reporting and Documentation: \n \nDetailed Reports: Provide detailed reports on identified vulnerabilities, including their \nseverity, potential impact, and remediation recommendations. \n \nExecutive Summary: Summarize findings for executive stakeholders, emphasizing \nkey risks and required actions. \n9. Remediation Recommendations: \n \nActionable Guidance: Offer clear and actionable recommendations for addressing \nidentified vulnerabilities. \n \nPrioritized Remediation Plan: Assist in creating a prioritized plan for addressing and \nmitigating vulnerabilities. \n10. Continuous Improvement: \nIterative Process: Treat vulnerability assessment as an ongoing and iterative process rather than \na one-time event."
+            },
+            {
+                "source_id": "S2",
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "page": 2,
+                "chunk_index": 3,
+                "score": -9.777490615844727,
+                "rerank_score": -9.777490615844727,
+                "content": "o Information should be pertinent and applicable to the context or task at hand. \n2. Accuracy: \no Information must be reliable and free from errors to ensure its trustworthiness. \n3. Timeliness: \no The value of information often depends on how current or up-to-date it is. \n4. Completeness: \no Information should provide a comprehensive view of the subject without \nsignificant gaps. \n5. Precision: \no Information should be specific and clearly convey the intended meaning. \nDigital Data and Information Processing: \nIn digital systems, data undergoes various processes such as storage, retrieval, manipulation, \nand transmission. Information processing involves transforming data into meaningful \ninformation through computational or analytical operations. Digital technologies, including \ncomputers and networks, play a crucial role in managing and manipulating digital data to \nextract valuable information. \nIntroduction to information system \nAn information system (IS) is a set of"
+            },
+            {
+                "source_id": "S3",
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "page": 2,
+                "chunk_index": 4,
+                "score": -10.180916786193848,
+                "rerank_score": -10.180916786193848,
+                "content": "n managing and manipulating digital data to \nextract valuable information. \nIntroduction to information system \nAn information system (IS) is a set of interconnected components that work together to collect, \nstore, process, retrieve, and distribute information for the purpose of facilitating decision-\nmaking and control within an organization. Information systems play a critical role in \nmanaging and leveraging data to support business processes, operations, and strategic \nobjectives. \nComponents of an Information System: \n1. People: \no Individuals who use, operate, manage, and maintain the information system. \nThis includes end-users, IT professionals, and management. \n2. Data: \no Raw facts and figures that are collected, processed, and transformed into \nmeaningful information within the system. \n3. Processes: \no Activities and operations that manipulate data, transform it into information, \nand facilitate decision-making. Processes are often defined by organizational \nworkflows and"
+            },
+            {
+                "source_id": "S4",
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "page": 35,
+                "chunk_index": 100,
+                "score": -10.23269271850586,
+                "rerank_score": -10.23269271850586,
+                "content": "evice. \no Impact: Unauthorized access to sensitive information if the device is \ncompromised. \n2. Insecure Communication: \no Description: Transmitting sensitive data without proper encryption or using \ninsecure communication protocols. \no Impact: Man-in-the-middle attacks, eavesdropping, or data interception. \n3. Code Injection: \no Description: Injecting malicious code into the mobile application, often \nthrough user inputs or external data. \no Impact: Execution of arbitrary code, data manipulation, or compromise of the \napplication's integrity. \n4. Insufficient Session Management: \no Description: Weaknesses in how sessions are managed, leading to session \nhijacking or unauthorized access. \no Impact: Unauthorized access to user accounts or sensitive information. \n5. Insecure Authentication and Authorization: \no Description: \nWeak \nor \nimproperly \nimplemented \nauthentication \nand \nauthorization mechanisms. \no Impact: Unauthorized access, privilege escalation, or other security"
+            },
+            {
+                "source_id": "S5",
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "page": 35,
+                "chunk_index": 99,
+                "score": -10.262701988220215,
+                "rerank_score": -10.262701988220215,
+                "content": "o Description: Exploiting vulnerabilities that allow an attacker to execute \narbitrary code on the server. \no Impact: Complete compromise of the server, unauthorized access, or data \nmanipulation. \n15. Denial-of-Service (DoS) and Distributed Denial-of-Service (DDoS): \no Description: Overloading a web application or network with excessive traffic \nto disrupt its availability. \no Impact: Service disruption, unavailability for legitimate users. \nMobile Application Vulnerabilities \nMobile applications are popular targets for cyberattacks due to the widespread use of \nsmartphones and the sensitive data often processed by these apps. Here are some common \nvulnerabilities associated with mobile applications: \n1. Insecure Data Storage: \no Description: Storing sensitive data (such as passwords or encryption keys) in \nan insecure manner on the device. \no Impact: Unauthorized access to sensitive information if the device is \ncompromised. \n2. Insecure Communication: \no Description: Transmitting"
+            }
+        ],
+        "retrieval": {
+            "status": "success",
+            "execution_time_seconds": 7.83,
+            "context_count": 5,
+            "context_chars": 4955,
+            "selected_context_chars": 5677
+        },
+        "answer_generation": {
+            "status": "success",
+            "execution_time_seconds": 304.641,
+            "error": null,
+            "prompt_chars": 6749,
+            "context_chars": 5677,
+            "context_count": 5
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "success",
+                "score": 0.0,
+                "error": null,
+                "execution_time_seconds": 417.586
+            },
+            "answer_relevancy": {
+                "status": "success",
+                "score": 0.24029609373572902,
+                "error": null,
+                "execution_time_seconds": 33.543
+            },
+            "context_precision": {
+                "status": "success",
+                "score": 0.0,
+                "error": null,
+                "execution_time_seconds": 372.406
+            },
+            "context_recall": {
+                "status": "success",
+                "score": 1.0,
+                "error": null,
+                "execution_time_seconds": 227.343
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.24029609373572902,
+        "context_precision": 0.0,
+        "context_recall": 1.0
+    },
+    {
+        "question_id": "weather_belagavi_today",
+        "question": "What is the weather in Belagavi today?",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "answer_type": "unanswerable",
+        "generated_answer": "I couldn't find any information about the weather in Belagavi today in the uploaded documents. The documents provided contain information about Diya Turamandi's professional experience, education, and skills, but do not include any weather-related data.",
+        "ground_truth": "The uploaded resume document does not contain weather or location-current-information data.",
+        "retrieved_contexts": [
+            "DIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple",
+            "HIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:",
+            "ed with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to",
+            "problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio"
+        ],
+        "source_ids": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+        ],
+        "sources": [
+            {
+                "source_id": "S1",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 0,
+                "score": -7.501092910766602,
+                "rerank_score": -7.501092910766602,
+                "content": "DIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple"
+            },
+            {
+                "source_id": "S2",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 2,
+                "score": -11.27546501159668,
+                "rerank_score": -11.27546501159668,
+                "content": "HIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:"
+            },
+            {
+                "source_id": "S3",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 1,
+                "score": -11.286678314208984,
+                "rerank_score": -11.286678314208984,
+                "content": "ed with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to"
+            },
+            {
+                "source_id": "S4",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 3,
+                "score": -11.340932846069336,
+                "rerank_score": -11.340932846069336,
+                "content": "problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio"
+            }
+        ],
+        "retrieval": {
+            "status": "success",
+            "execution_time_seconds": 15.825,
+            "context_count": 4,
+            "context_chars": 3763,
+            "selected_context_chars": 4411
+        },
+        "answer_generation": {
+            "status": "success",
+            "execution_time_seconds": 167.847,
+            "error": null,
+            "prompt_chars": 5497,
+            "context_chars": 4411,
+            "context_count": 4
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "Faithfulness cannot verify a claim that information is absent from the whole document using only retrieved excerpts.",
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "success",
+                "score": 0.0,
+                "error": null,
+                "execution_time_seconds": 29.187
+            },
+            "context_precision": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "The reference describes absent weather information rather than answer content that can be matched against retrieved passages.",
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "There is no positive reference content to retrieve for this unanswerable question.",
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": 0.0,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "security_product_vendor",
+        "question": "Which single security-product vendor does the vulnerability-assessment document identify?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "answer_type": "unanswerable",
+        "generated_answer": "Based on the document context, I was unable to find a specific security-product vendor mentioned in the uploaded documents.",
+        "ground_truth": "The document lists Nessus, OpenVAS, and Qualys as vulnerability-scanning tools but does not identify one vendor as its security-product vendor.",
+        "retrieved_contexts": [
+            "es to deliver malware \nVulnerability Assessment and its features \nA Vulnerability Assessment (VA) is a systematic process of identifying, quantifying, and \nprioritizing vulnerabilities in computer systems, networks, applications, and organizational \nprocesses. The goal of a vulnerability assessment is to provide insights into potential security \nweaknesses that could be exploited by attackers. Here are key features and characteristics of \nvulnerability assessments: \n1. Discovery of Weaknesses: \n \nObjective: Identify and enumerate vulnerabilities within an organization's information \nsystems. \n \nMethods: Automated scanning tools, manual testing, and analysis of configurations. \n2. Scope and Coverage: \n \nScope Definition: Define the scope of the assessment, specifying the systems, \nnetworks, and applications to be examined. \n \nComprehensive Coverage: Assess a broad range of assets to ensure a comprehensive \nunderstanding of potential vulnerabilities. \n3. Asset Identification: \n",
+            "ilities, and unauthorized access. \nKey Aspects of Application Security: \n1. Secure Coding Practices: \no Developers follow secure coding guidelines and best practices to minimize \nvulnerabilities during the application development process. \no Examples include input validation, proper error handling, and avoiding \ncommon coding pitfalls like buffer overflows. \n2. Vulnerability Assessments: \no Regularly assess applications for vulnerabilities using tools and methodologies \nto identify and remediate potential security weaknesses. \no Static Application Security Testing (SAST) and Dynamic Application Security \nTesting (DAST) are common vulnerability assessment techniques. \n3. Secure Development Lifecycle (SDLC): \no Integrate security throughout the entire software development lifecycle, from \ndesign and coding to testing and deployment. \no Incorporate security reviews and testing at each phase to catch and address \nissues early. \n4. Authentication and Authorization: \no Implement strong",
+            "ver nuanced vulnerabilities. \n7. Compliance Checking: \n \nRegulatory Compliance: Assess and ensure compliance with industry regulations and \nstandards (e.g., PCI DSS, HIPAA, GDPR). \n \nPolicy Adherence: Evaluate adherence to internal security policies and guidelines. \n8. Reporting and Documentation: \n \nDetailed Reports: Provide detailed reports on identified vulnerabilities, including their \nseverity, potential impact, and remediation recommendations. \n \nExecutive Summary: Summarize findings for executive stakeholders, emphasizing \nkey risks and required actions. \n9. Remediation Recommendations: \n \nActionable Guidance: Offer clear and actionable recommendations for addressing \nidentified vulnerabilities. \n \nPrioritized Remediation Plan: Assist in creating a prioritized plan for addressing and \nmitigating vulnerabilities. \n10. Continuous Improvement: \nIterative Process: Treat vulnerability assessment as an ongoing and iterative process rather than \na one-time event.",
+            " \nPrioritization: Prioritize assets based on their criticality and importance to the \norganization. \n4. Risk Prioritization: \n \nRisk Assessment: Evaluate the potential impact and likelihood of exploitation for each \nidentified vulnerability. \n \nRisk Prioritization: Prioritize vulnerabilities based on their risk severity to guide \nremediation efforts. \n5. Automated Scanning: \n \nTools and Software: Utilize automated vulnerability scanning tools to efficiently \nidentify known vulnerabilities. \n \nContinuous Monitoring: Implement regular and scheduled scans to account for \nchanges in the environment. \n6. Manual Testing: \n \nHuman Expertise: Involve security experts to conduct manual testing and identify \nvulnerabilities that automated tools may miss. \n \nSimulation of Real-World Attacks: Mimic the techniques used by attackers to \ndiscover nuanced vulnerabilities. \n7. Compliance Checking: \n \nRegulatory Compliance: Assess and ensure compliance with industry regulations and \nstandards",
+            "ehensive Coverage: Assess a broad range of assets to ensure a comprehensive \nunderstanding of potential vulnerabilities. \n3. Asset Identification: \n \nAsset Inventory: Identify and document all assets within the organization, including \nhardware, software, and network components."
+        ],
+        "source_ids": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+        ],
+        "sources": [
+            {
+                "source_id": "S1",
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "page": 17,
+                "chunk_index": 50,
+                "score": 1.091010332107544,
+                "rerank_score": 1.091010332107544,
+                "content": "es to deliver malware \nVulnerability Assessment and its features \nA Vulnerability Assessment (VA) is a systematic process of identifying, quantifying, and \nprioritizing vulnerabilities in computer systems, networks, applications, and organizational \nprocesses. The goal of a vulnerability assessment is to provide insights into potential security \nweaknesses that could be exploited by attackers. Here are key features and characteristics of \nvulnerability assessments: \n1. Discovery of Weaknesses: \n \nObjective: Identify and enumerate vulnerabilities within an organization's information \nsystems. \n \nMethods: Automated scanning tools, manual testing, and analysis of configurations. \n2. Scope and Coverage: \n \nScope Definition: Define the scope of the assessment, specifying the systems, \nnetworks, and applications to be examined. \n \nComprehensive Coverage: Assess a broad range of assets to ensure a comprehensive \nunderstanding of potential vulnerabilities. \n3. Asset Identification: \n"
+            },
+            {
+                "source_id": "S2",
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "page": 26,
+                "chunk_index": 73,
+                "score": -1.270800232887268,
+                "rerank_score": -1.270800232887268,
+                "content": "ilities, and unauthorized access. \nKey Aspects of Application Security: \n1. Secure Coding Practices: \no Developers follow secure coding guidelines and best practices to minimize \nvulnerabilities during the application development process. \no Examples include input validation, proper error handling, and avoiding \ncommon coding pitfalls like buffer overflows. \n2. Vulnerability Assessments: \no Regularly assess applications for vulnerabilities using tools and methodologies \nto identify and remediate potential security weaknesses. \no Static Application Security Testing (SAST) and Dynamic Application Security \nTesting (DAST) are common vulnerability assessment techniques. \n3. Secure Development Lifecycle (SDLC): \no Integrate security throughout the entire software development lifecycle, from \ndesign and coding to testing and deployment. \no Incorporate security reviews and testing at each phase to catch and address \nissues early. \n4. Authentication and Authorization: \no Implement strong"
+            },
+            {
+                "source_id": "S3",
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "page": 18,
+                "chunk_index": 53,
+                "score": -1.9218910932540894,
+                "rerank_score": -1.9218910932540894,
+                "content": "ver nuanced vulnerabilities. \n7. Compliance Checking: \n \nRegulatory Compliance: Assess and ensure compliance with industry regulations and \nstandards (e.g., PCI DSS, HIPAA, GDPR). \n \nPolicy Adherence: Evaluate adherence to internal security policies and guidelines. \n8. Reporting and Documentation: \n \nDetailed Reports: Provide detailed reports on identified vulnerabilities, including their \nseverity, potential impact, and remediation recommendations. \n \nExecutive Summary: Summarize findings for executive stakeholders, emphasizing \nkey risks and required actions. \n9. Remediation Recommendations: \n \nActionable Guidance: Offer clear and actionable recommendations for addressing \nidentified vulnerabilities. \n \nPrioritized Remediation Plan: Assist in creating a prioritized plan for addressing and \nmitigating vulnerabilities. \n10. Continuous Improvement: \nIterative Process: Treat vulnerability assessment as an ongoing and iterative process rather than \na one-time event."
+            },
+            {
+                "source_id": "S4",
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "page": 18,
+                "chunk_index": 52,
+                "score": -2.0428147315979004,
+                "rerank_score": -2.0428147315979004,
+                "content": " \nPrioritization: Prioritize assets based on their criticality and importance to the \norganization. \n4. Risk Prioritization: \n \nRisk Assessment: Evaluate the potential impact and likelihood of exploitation for each \nidentified vulnerability. \n \nRisk Prioritization: Prioritize vulnerabilities based on their risk severity to guide \nremediation efforts. \n5. Automated Scanning: \n \nTools and Software: Utilize automated vulnerability scanning tools to efficiently \nidentify known vulnerabilities. \n \nContinuous Monitoring: Implement regular and scheduled scans to account for \nchanges in the environment. \n6. Manual Testing: \n \nHuman Expertise: Involve security experts to conduct manual testing and identify \nvulnerabilities that automated tools may miss. \n \nSimulation of Real-World Attacks: Mimic the techniques used by attackers to \ndiscover nuanced vulnerabilities. \n7. Compliance Checking: \n \nRegulatory Compliance: Assess and ensure compliance with industry regulations and \nstandards"
+            },
+            {
+                "source_id": "S5",
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "page": 17,
+                "chunk_index": 51,
+                "score": -2.453505754470825,
+                "rerank_score": -2.453505754470825,
+                "content": "ehensive Coverage: Assess a broad range of assets to ensure a comprehensive \nunderstanding of potential vulnerabilities. \n3. Asset Identification: \n \nAsset Inventory: Identify and document all assets within the organization, including \nhardware, software, and network components."
+            }
+        ],
+        "retrieval": {
+            "status": "success",
+            "execution_time_seconds": 20.339,
+            "context_count": 5,
+            "context_chars": 4249,
+            "selected_context_chars": 4973
+        },
+        "answer_generation": {
+            "status": "success",
+            "execution_time_seconds": 170.4,
+            "error": null,
+            "prompt_chars": 6116,
+            "context_chars": 4973,
+            "context_count": 5
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "Faithfulness cannot verify a claim that information is absent from the whole document using only retrieved excerpts.",
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "success",
+                "score": 0.0,
+                "error": null,
+                "execution_time_seconds": 20.979
+            },
+            "context_precision": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "The reference describes an absent vendor name rather than answer content that can be matched against retrieved passages.",
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "There is no positive reference content to retrieve for this unanswerable question.",
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": 0.0,
+        "context_precision": null,
+        "context_recall": null
+    }
+]

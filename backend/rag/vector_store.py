@@ -24,6 +24,81 @@ client = QdrantClient(path=str(QDRANT_PATH))
 
 
 # ==========================================
+# SHARED CHUNK VALIDATION
+# ==========================================
+
+def validate_chunk(chunk):
+    if not isinstance(chunk, dict):
+        return None
+
+    document_id = chunk.get("document_id")
+    if document_id is None:
+        return None
+
+    document_id = str(document_id).strip()
+    if not document_id:
+        return None
+
+    chunk_index = chunk.get("chunk_index")
+    if isinstance(chunk_index, bool) or chunk_index is None:
+        return None
+
+    if isinstance(chunk_index, int):
+        normalized_chunk_index = chunk_index
+    elif isinstance(chunk_index, str) and chunk_index.strip().isdigit():
+        normalized_chunk_index = int(chunk_index.strip())
+    else:
+        return None
+
+    text = chunk.get("text", chunk.get("content"))
+    if not isinstance(text, str) or not text.strip():
+        return None
+
+    validated = chunk.copy()
+    validated["document_id"] = document_id
+    validated["chunk_index"] = normalized_chunk_index
+    validated["text"] = text
+    return validated
+
+
+def deduplicate_chunks(chunks, score_field=None):
+    unique = {}
+
+    for chunk in chunks or []:
+        validated = validate_chunk(chunk)
+        if validated is None:
+            continue
+
+        key = (
+            validated["document_id"],
+            validated["chunk_index"]
+        )
+
+        existing = unique.get(key)
+
+        if existing is None:
+            unique[key] = validated
+            continue
+
+        if score_field:
+            current_score = validated.get(score_field)
+            existing_score = existing.get(score_field)
+
+            if (
+                isinstance(current_score, (int, float))
+                and not isinstance(current_score, bool)
+                and (
+                    not isinstance(existing_score, (int, float))
+                    or isinstance(existing_score, bool)
+                    or current_score > existing_score
+                )
+            ):
+                unique[key] = validated
+
+    return list(unique.values())
+
+
+# ==========================================
 # CREATE COLLECTION
 # ==========================================
 
@@ -146,13 +221,15 @@ def search_chunks(
         with_payload=True
     )
 
-    return [
+    results = [
         {
             "score": point.score,
             **(point.payload or {})
         }
         for point in results.points
     ]
+
+    return deduplicate_chunks(results, score_field="score")[:limit]
 
 
 # ==========================================

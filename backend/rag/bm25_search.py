@@ -5,6 +5,7 @@ from rank_bm25 import BM25Okapi
 from sqlalchemy.orm import Session
 
 from app.models import Document, DocumentChunk
+from rag.vector_store import deduplicate_chunks
 
 
 # ==========================================
@@ -52,19 +53,14 @@ def search_bm25(
 
     # Prepare corpus
     chunks = []
-
     corpus = []
+    seen = set()
 
     for chunk, filename in rows:
 
         text = chunk.content or ""
 
-        tokens = tokenize(text)
-
-        if not tokens:
-            continue
-
-        chunks.append({
+        candidate = {
             "document_id": str(chunk.document_id),
             "filename": filename,
             "page": chunk.page_number,
@@ -72,7 +68,28 @@ def search_bm25(
             "text": text,
             "start_index": chunk.start_index,
             "end_index": chunk.end_index
-        })
+        }
+
+        key = None
+
+        validated = deduplicate_chunks([candidate])
+        if validated:
+            key = (
+                validated[0]["document_id"],
+                validated[0]["chunk_index"]
+            )
+
+        tokens = tokenize(text)
+
+        if not tokens:
+            continue
+
+        if key is None or key in seen:
+            continue
+
+        seen.add(key)
+
+        chunks.append(validated[0])
 
         corpus.append(tokens)
 

@@ -97,3 +97,10 @@ class ChatResponse(BaseModel):
     answer: str
 
     sources: list[dict] = []
+
+    citation_validation: dict = {
+        "has_citations": False,
+        "valid_citation_ids": [],
+        "invalid_citation_ids": [],
+        "is_valid": True,
+    }
