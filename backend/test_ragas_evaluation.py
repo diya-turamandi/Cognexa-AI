@@ -531,7 +531,7 @@ class RagasEvaluationTests(unittest.TestCase):
                 {"status": "valid", "is_valid": True},
             ))
             verifier = AsyncMock(
-                side_effect=httpx.ReadTimeout("verifier timed out")
+                side_effect=TimeoutError("verifier timed out")
             )
 
             with patch.dict(os.environ, {

@@ -244,7 +244,7 @@ excluded metric scores are not treated as zero.
 | `RAGAS_KEEP_ALIVE` | `30m` | Evaluator model keep-alive duration |
 | `RAGAS_ANSWER_RELEVANCY_STRICTNESS` | `1` | Generated questions per answer for relevancy |
 | `CLAIM_VERIFIER_MODEL` | `qwen2.5:3b` | Local Ollama model used only when claim verification is explicitly enabled |
-| `CLAIM_VERIFIER_TIMEOUT` | `180` seconds | Per-request timeout for the separate claim verifier |
+| `CLAIM_VERIFIER_TIMEOUT` | `180` seconds | Hard wall-clock deadline for each local verifier request |
 
 The RAGAS HTTP timeout is per evaluator request, not a whole-evaluation
 deadline; RAGAS also uses a per-metric timeout (630 seconds by default).
@@ -271,12 +271,35 @@ as substrings of the cited chunk; missing or invalid quotes downgrade
 support/contradiction to `UNCERTAIN`. This quote check is an audit guard, not a
 semantic entailment proof.
 
-For generated answers, the verifier first segments the answer and associates
-each segment with its literal citation IDs. The local model then attempts to
-split segments into atomic claims and judge each against only its cited
-evidence. The original answer is retained unchanged beside the verification
-record. This operation is opt-in in the evaluation runner; it is not called by
-production chat and does not rewrite user-visible answers.
+For generated answers, the verifier preserves each sentence and every literal
+citation occurrence as a distinct reference ID, including individual IDs
+inside a combined bracket. The local model is asked to split compound clauses
+into atomic claims, return a verbatim `original_span`, and assign only relevant
+citation reference IDs to each claim. The service validates those IDs against
+the original sentence, derives the claim's source IDs from the selected
+references, and includes only those exact evidence chunks on that claim.
+Unsupported mappings, missing citations, and unavailable source IDs become
+`UNCERTAIN`; a citation is never copied automatically to every claim in its
+sentence. Claim IDs must be present and globally unique, and response fields
+and types are validated against a strict JSON shape.
+
+Each segment records whether extraction was marked complete. An incomplete
+segment retains the extracted claims and a required explanation, while the
+overall extraction status becomes `incomplete`. This is a model self-report,
+not independent proof that every factual clause was extracted. Claims retain
+their original sentence, exact source span, citation references, source IDs,
+and mapped evidence text for audit. The original answer is retained unchanged.
+Malformed model output, duplicate or missing IDs, and timeouts remain technical
+failures, not semantic verdicts; evaluation result rows preserve the raw model
+output when available. This operation is opt-in in the evaluation runner; it
+is not called by production chat and does not rewrite user-visible answers.
+
+The verifier cannot prove semantic entailment: an exact quote proves only
+that the quoted text occurs in a cited chunk. Claim splitting and citation
+assignment are model-generated; strict schema checks prevent invalid
+references, but cannot independently prove that a claim is atomic, complete,
+or mapped to the uniquely correct citation. Review the saved original spans,
+claim-specific references, evidence, and extraction-completeness flags.
 
 `claim_verification_dataset.json` has 24 hand-drafted examples, with six
 examples per verdict. Each record contains an ID, scenario, claim, cited source
@@ -287,10 +310,14 @@ provisional. A human must review/correct every label before these measurements
 can support a reliability or production-readiness claim. Model predictions are
 written separately under `evaluation/results/batch10/`.
 
+Use the backend's Python 3.11 virtual environment for these commands. From
+`backend/`, invoke `.\.venv\Scripts\python.exe` explicitly so a global Python
+installation is not selected.
+
 Run a short, label-diverse smoke test first:
 
 ```powershell
-python -m evaluation.evaluate_claim_verifier `
+.\.venv\Scripts\python.exe -m evaluation.evaluate_claim_verifier `
   --example-id supported_paraphrase_frontend `
   --example-id unsupported_wrong_cited_chunk `
   --example-id contradicted_cgpa `
@@ -304,10 +331,10 @@ Only if latency and smoke-test behavior justify it, evaluate the complete
 draft set:
 
 ```powershell
-python -m evaluation.evaluate_claim_verifier `
-  --batch-size 5 `
+.\.venv\Scripts\python.exe -m evaluation.evaluate_claim_verifier `
+  --batch-size 2 `
   --timeout 180 `
-  --output evaluation/results/batch10/verifier-evaluation.json
+  --output evaluation/results/batch10/claim-verification-full-2026-11-29.json
 ```
 
 The evaluator reports accuracy, macro precision/recall/F1, per-verdict
@@ -321,7 +348,7 @@ The RAGAS runner can additionally verify a small answer-generation run with
 `CLAIM_VERIFIER_TIMEOUT`; it does not change chat output:
 
 ```powershell
-python -m evaluation.run_evaluation `
+.\.venv\Scripts\python.exe -m evaluation.run_evaluation `
   --dataset evaluation/batch9_dataset.json `
   --question-id batch9_direct_digital_encoding `
   --metric faithfulness `
@@ -344,27 +371,171 @@ draft labels (accuracy, macro precision/recall/F1: 1.0; false-supported rate:
 four labels remain unreviewed and each class has only one example. The exact
 per-example output is in `evaluation/results/batch10/verifier-smoke.json`.
 
-The complete 24-example evaluation and the end-to-end Batch 9 question probe
-were not run. The smoke latency is close to the timeout, and the answer/RAGAS
-runner cannot start in the available Python environment because
-`langchain_ollama` and `ragas` are not installed. No answer-generation latency
-or Batch 10 RAGAS metric was measured. Consequently, no Batch 8-versus-Batch 10
-RAGAS comparison is available and the seven-question pilot gate was not met.
-Production chat remains unchanged.
+#### Environment and regression results
 
-Batch 10 validation in the available environment:
+The existing `backend/.venv` is Python 3.11.9, created from the installed
+Python 3.11.9 interpreter. It contains `ragas==0.3.9`,
+`langchain-ollama==0.3.10`, `rank-bm25==0.2.2`, and pytest 9.2.0. These match
+the project's declared versions (pytest is available in the venv but is not
+pinned in `requirements.txt`). The environment passes `pip check`. No package
+was installed and no dependency version was changed.
 
-- `python -m unittest test_claim_verification`: **12 passed**. The timeout
-  trace printed during this run is the expected simulated timeout test.
-- `python -m compileall -q app evaluation`: **passed**.
-- `python -m pip check`: **passed** (no broken installed requirements; this
-  does not imply the backend dependencies are installed).
-- `git diff --check`: **passed**.
-- `python -m unittest test_context_selection test_evaluation_dataset`: 25
-  tests ran; **22 passed, 3 errored** because `rank_bm25` is missing for two
-  chat-route tests and `langchain_ollama` is missing when importing the
-  evaluation-dataset tests.
-- `pytest test_claim_verification.py test_ragas_evaluation.py`: **not run**;
-  pytest is not installed. The RAGAS tests and runner also cannot import
-  because `ragas` and `langchain_ollama` are missing. Thus the full backend
-  regression suite and the new runner integration tests remain unverified.
+The earlier import failures were caused by running global Python 3.14.6 while
+the backend venv was not activated; the dependencies were present in `.venv`.
+Use the explicit venv interpreter from `backend/`:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q test_claim_verification.py test_ragas_evaluation.py test_context_selection.py test_evaluation_dataset.py
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m compileall -q app evaluation
+.\.venv\Scripts\python.exe -m pip check
+git diff --check
+```
+
+Final serial validation: **75 passed, 8 subtests passed, 0 failed, 0 skipped,
+0 errors** for the complete backend suite. The four requested focused modules
+passed with 70 tests and 8 subtests. `compileall`, `pip check`, and
+`git diff --check` passed. One earlier attempt ran overlapping pytest
+processes; it produced eight failures due to concurrent access to the shared
+local `backend/qdrant_data` lock. Affected tests were
+`test_answer_generation_failure_does_not_stop_other_questions`,
+`test_claim_verifier_timeout_is_recorded_separately`,
+`test_context_selection_and_question_alignment`,
+`test_empty_context_and_answer_generation_is_handled`,
+`test_evaluation_failure_is_preserved_as_null_scores`,
+`test_metric_failure_does_not_stop_remaining_metrics`,
+`test_resume_of_completed_results_does_not_rewrite_artifacts`, and
+`test_resume_preserves_successful_scores_and_retries_only_missing_metric`.
+The four-module focused run passed sequentially, followed by the full passing
+suite. Avoid concurrent tests that use local Qdrant storage.
+
+#### Complete draft-set evaluation
+
+The full evaluation command was:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.evaluate_claim_verifier `
+  --batch-size 2 `
+  --timeout 180 `
+  --output evaluation/results/batch10/claim-verification-full-2026-11-29.json
+```
+
+The output is
+`evaluation/results/batch10/claim-verification-full-2026-11-29.json`.
+**All gold labels remain assistant-authored and unreviewed**; the metrics
+below are comparisons to provisional labels, not human-grounded performance.
+
+| Metric | Result |
+| --- | ---: |
+| Accuracy | 0.7273 (16/22 scored) |
+| Macro precision | 0.7778 |
+| Macro recall | 0.6667 |
+| Macro F1 | 0.6000 |
+| False-supported rate | 0.1875 (3/16 non-SUPPORTED examples) |
+| Scored / unscored | 22 / 2 |
+| Timed out | 0 |
+
+| Expected verdict | Precision | Recall | F1 | Scored support |
+| --- | ---: | ---: | ---: | ---: |
+| SUPPORTED | 0.6667 | 1.0000 | 0.8000 | 6 |
+| UNSUPPORTED | 0.6667 | 1.0000 | 0.8000 | 6 |
+| CONTRADICTED | 1.0000 | 0.6667 | 0.8000 | 6 |
+| UNCERTAIN | null | 0.0000 | 0.0000 | 4 |
+
+Macro precision omits the `UNCERTAIN` class because it had no predictions, so
+that class's precision is undefined; its zero F1 is included in macro F1.
+
+Confusion matrix (rows are expected verdicts; columns are predictions):
+
+| Expected \ Predicted | SUPPORTED | UNSUPPORTED | CONTRADICTED | UNCERTAIN |
+| --- | ---: | ---: | ---: | ---: |
+| SUPPORTED | 6 | 0 | 0 | 0 |
+| UNSUPPORTED | 0 | 6 | 0 | 0 |
+| CONTRADICTED | 2 | 0 | 4 | 0 |
+| UNCERTAIN | 1 | 3 | 0 | 0 |
+
+Two `UNCERTAIN` cases (`uncertain_duration`, `uncertain_unknown_source`)
+were marked **failed/unscored**, not relabelled as `UNCERTAIN`, because Ollama
+returned duplicate result IDs for that batch. The model predicted no
+`UNCERTAIN` verdicts among the scored claims. These errors and the false
+supported rate demonstrate that the verifier is not reliable enough for
+production use.
+
+Reported total verification time was 2,689.76 seconds (44m 49.76s), with a
+mean batch latency of 224.11 seconds. The configured 180-second HTTPX timeout
+in this run was an inactivity timeout, not a hard wall-clock deadline; a
+completed response could therefore take much longer. This was fixed after the
+run by wrapping each request in an absolute deadline and preserving timeout
+errors as unscored. A post-fix one-example Ollama probe completed in 46.695
+seconds under a 60-second hard deadline; its separate result is
+`evaluation/results/batch10/hard-deadline-probe-2026-11-29.json`.
+
+The full 24-case run was not repeated after the deadline fix because its
+measured 44m 49.76s cost was not reasonable. The first run's results remain
+unchanged and explicitly precede the hard-deadline fix. The original four-case
+smoke result also remains preserved in
+`evaluation/results/batch10/verifier-smoke.json`.
+
+#### Limitations and close recommendation
+
+The dataset is not human-adjudicated; exact quote matching does not prove
+entailment; citation association is segment-level; and claim extraction can
+omit or combine factual clauses. The full run also showed poor handling of
+`UNCERTAIN` and malformed duplicate-ID output. No answer-generation latency or
+Batch 10 RAGAS metric was collected, so there is no comparable Batch 8/10
+RAGAS result. Do not integrate this verifier into production chat or describe
+it as production-ready. Batch 10.1's environment recovery and tests are
+complete, but Batch 10 should remain open pending human review of labels,
+atomic-claim extraction assessment, and improved calibrated model outputs.
+
+The full output path now refuses to overwrite an existing result file. Use a
+new filename for every new run; historical Batch 8, Batch 9, the smoke run,
+and the first full Batch 10 evaluation are preserved.
+
+### Batch 10.2 atomic extraction and citation mapping
+
+The answer verifier now records each citation occurrence separately
+(`segment-*-citation-*`), including source IDs inside a combined citation
+bracket. Its local model is prompted to split coordinated factual clauses,
+provide a verbatim `original_span`, and assign only relevant citation
+occurrences to each claim. The service validates unique segment and claim IDs,
+the exact response schema, claim spans, and that mapped citation references
+exist in the original sentence. It derives source IDs from those references
+and attaches only the corresponding evidence chunks. Missing, invalid, or
+unclear mappings cannot produce `SUPPORTED`; they are reported as
+`UNCERTAIN`. Extraction completeness and its explanation are retained per
+segment, along with the unchanged answer and each claim's sentence, span,
+references, source IDs, and evidence.
+
+Malformed JSON and schema/ID failures remain failed, unscored records. Their
+raw model output is preserved in the evaluation audit record when available.
+Timeouts remain separate. The 24 draft labels were not changed, historical
+results were not overwritten, and production chat/retrieval were not modified.
+
+Validation from `backend/`:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q test_claim_verification.py test_ragas_evaluation.py
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m compileall -q app evaluation
+.\.venv\Scripts\python.exe -m pip check
+git diff --check
+```
+
+The focused verifier/RAGAS run passed **46 tests and 4 subtests**. The serial
+full backend suite passed **83 tests and 10 subtests, with 0 failures, skips,
+or errors**. `compileall`, `pip check`, and `git diff --check` passed.
+
+A bounded one-sentence/two-claim Qwen 2.5 3B probe was attempted with a
+120-second hard deadline. Ollama was reachable, but generation timed out
+before a response could be parsed. It is recorded as unscored in
+`evaluation/results/batch10/atomic-claim-mapping-probe-2026-11-29.json`.
+Therefore the implementation's per-claim mapping behavior is covered by
+controlled unit tests, but actual local-model extraction/mapping improvement
+has not been demonstrated. The full 24-case evaluation was not rerun.
+
+The human review planned for Batch 10.3 can begin with adjudicating the
+assistant-authored, unreviewed dataset labels. Do not treat the timed-out
+probe or unit tests as human-grounded reliability evidence. Review model-
+generated claim completeness and citation assignments separately when
+successful local outputs are available.

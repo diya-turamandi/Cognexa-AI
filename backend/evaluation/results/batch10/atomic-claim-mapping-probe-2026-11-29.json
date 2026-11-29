@@ -1,0 +1,25 @@
+{
+  "probe": "one sentence, two factual claims, separate citations and sources",
+  "model": "qwen2.5:3b",
+  "timeout_seconds": 120,
+  "answer": "The resume lists a CGPA of 7.1/10 [S1], and Unit 12 says digital data is represented by zeros and ones [S2].",
+  "sources": [
+    {
+      "source_id": "S1",
+      "content": "CGPA: 7.1/10"
+    },
+    {
+      "source_id": "S2",
+      "content": "Digital data is typically represented in binary code composed of zeros and ones."
+    }
+  ],
+  "status": "timeout",
+  "result_status": "unscored",
+  "checks": {
+    "two_claims_extracted": null,
+    "distinct_source_mapping": null,
+    "all_mappings_clear": null
+  },
+  "error": "TimeoutError: local verifier request exceeded its configured 120-second wall-clock deadline before a response could be parsed.",
+  "claims": []
+}

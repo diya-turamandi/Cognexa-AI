@@ -174,6 +174,7 @@ def _result_row(
     status: str,
     latency: float,
     error: str | None = None,
+    error_audit: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     return {
         "id": example["id"],
@@ -189,6 +190,7 @@ def _result_row(
         "model_used": prediction.get("model_used", True) if prediction else False,
         "verification_latency_seconds": latency,
         "error": error,
+        "error_audit": error_audit,
         "correct": (
             prediction.get("verdict") == example["expected_verdict"]
             if status == "completed" and prediction
@@ -227,6 +229,10 @@ async def evaluate_dataset(
         examples = examples[:limit]
     if not examples:
         raise ValueError("No claim examples selected")
+    if output_path.exists():
+        raise FileExistsError(
+            f"Refusing to overwrite existing verifier results: {output_path}"
+        )
     rows = []
     batch_latencies = []
     started = time.perf_counter()
@@ -255,7 +261,7 @@ async def evaluate_dataset(
                     "completed",
                     elapsed / len(batch) if batch else 0.0,
                 ))
-        except httpx.TimeoutException as error:
+        except (httpx.TimeoutException, TimeoutError) as error:
             elapsed = round(time.perf_counter() - batch_started, 3)
             batch_latencies.append(elapsed)
             logger.exception("Verifier timed out for batch starting at %s", offset)
@@ -266,6 +272,7 @@ async def evaluate_dataset(
                     "timeout",
                     elapsed / len(batch) if batch else 0.0,
                     f"{type(error).__name__}: {error}",
+                    getattr(error, "audit_record", None),
                 ))
         except Exception as error:
             elapsed = round(time.perf_counter() - batch_started, 3)
@@ -278,6 +285,7 @@ async def evaluate_dataset(
                     "failed",
                     elapsed / len(batch) if batch else 0.0,
                     f"{type(error).__name__}: {error}",
+                    getattr(error, "audit_record", None),
                 ))
         payload = {
             "model": model,

@@ -1303,7 +1303,7 @@ async def evaluate_pipeline(
                         error for error in row["errors"]
                         if error["component"] != "claim_verification"
                     ]
-                except httpx.TimeoutException as error:
+                except (httpx.TimeoutException, TimeoutError) as error:
                     elapsed = round(
                         time.perf_counter() - verification_started,
                         3,
@@ -1339,6 +1339,9 @@ async def evaluate_pipeline(
                         "execution_time_seconds": elapsed,
                         "error": message,
                     }
+                    audit_record = getattr(error, "audit_record", None)
+                    if audit_record is not None:
+                        row["claim_verification"]["audit_record"] = audit_record
                     _record_error(
                         row,
                         "claim_verification",

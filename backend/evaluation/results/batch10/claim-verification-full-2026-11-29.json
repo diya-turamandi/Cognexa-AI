@@ -1,0 +1,631 @@
+{
+  "model": "qwen2.5:3b",
+  "timeout_seconds": 180.0,
+  "batch_size": 2,
+  "annotation_status": "assistant_authored_unreviewed",
+  "is_human_adjudicated": false,
+  "metrics": {
+    "accuracy": 0.7272727272727273,
+    "precision_macro": 0.7777777777777777,
+    "recall_macro": 0.6666666666666666,
+    "f1_macro": 0.6000000000000001,
+    "false_supported_rate": 0.1875,
+    "prediction_rates": {
+      "SUPPORTED": 0.4090909090909091,
+      "UNSUPPORTED": 0.4090909090909091,
+      "CONTRADICTED": 0.18181818181818182,
+      "UNCERTAIN": 0.0
+    },
+    "confusion_matrix": {
+      "SUPPORTED": {
+        "SUPPORTED": 6,
+        "UNSUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 0
+      },
+      "UNSUPPORTED": {
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 6,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 0
+      },
+      "CONTRADICTED": {
+        "SUPPORTED": 2,
+        "UNSUPPORTED": 0,
+        "CONTRADICTED": 4,
+        "UNCERTAIN": 0
+      },
+      "UNCERTAIN": {
+        "SUPPORTED": 1,
+        "UNSUPPORTED": 3,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 0
+      }
+    },
+    "per_class": {
+      "SUPPORTED": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 6
+      },
+      "UNSUPPORTED": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 6
+      },
+      "CONTRADICTED": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "support": 6
+      },
+      "UNCERTAIN": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4
+      }
+    },
+    "scored_examples": 22,
+    "unscored_examples": 2,
+    "annotation_status": "assistant_authored_unreviewed",
+    "is_human_adjudicated": false
+  },
+  "latency": {
+    "total_verification_seconds": 2689.76,
+    "completed_example_count": 22,
+    "mean_batch_latency_seconds": 224.11266666666668,
+    "answer_generation_latency_seconds": null
+  },
+  "results": [
+    {
+      "id": "supported_direct_python",
+      "scenario": "direct_support",
+      "claim": "The resume lists Python as a programming language.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "SUPPORTED",
+      "expected_explanation": "The evidence explicitly lists Python under Programming.",
+      "predicted_verdict": "SUPPORTED",
+      "verifier_explanation": "The resume lists Python as a programming language.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Programming: Python, Java, C, Object-Oriented Programming, Problem Solving"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 39.938,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "supported_paraphrase_frontend",
+      "scenario": "paraphrase",
+      "claim": "Tailwind CSS is one of the resume's frontend skills.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "SUPPORTED",
+      "expected_explanation": "This paraphrases the explicit Frontend Development list.",
+      "predicted_verdict": "SUPPORTED",
+      "verifier_explanation": "Tailwind CSS is one of the resume's frontend skills.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 39.938,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "supported_binary_paraphrase",
+      "scenario": "paraphrase",
+      "claim": "Unit 12 says digital data is represented using zeros and ones.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "SUPPORTED",
+      "expected_explanation": "The claim restates the evidence's binary-code description.",
+      "predicted_verdict": "SUPPORTED",
+      "verifier_explanation": "The evidence directly supports the claim that digital data is represented using zeros and ones.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Digital data refers to information that is represented in a digital format, typically consisting of binary code composed of zeros and ones."
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 21.6725,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "supported_numeric_lower_bound",
+      "scenario": "numeric_paraphrase",
+      "claim": "During the Yoraa internship, the resume says Diya developed at least ten responsive React.js pages.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "SUPPORTED",
+      "expected_explanation": "The notation 10+ entails a lower bound of at least ten.",
+      "predicted_verdict": "SUPPORTED",
+      "verifier_explanation": "The evidence directly supports the claim that Diya developed at least ten responsive React.js pages.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces."
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 21.6725,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "supported_dates",
+      "scenario": "date_paraphrase",
+      "claim": "The resume places the Yoraa internship between July and September 2025.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "SUPPORTED",
+      "expected_explanation": "Both month endpoints and the year match the quoted internship dates.",
+      "predicted_verdict": "SUPPORTED",
+      "verifier_explanation": "The resume specifies the internship period as July 2025 – September 2025, which directly supports the claim that the internship is between July and September 2025.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Web Developer Intern – Yoraa\nJuly 2025 – September 2025"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 868.2665,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "supported_multiple_sources",
+      "scenario": "multiple_sources",
+      "claim": "The resume lists a CGPA of 7.1/10, and Unit 12 describes digital data as binary.",
+      "cited_source_ids": [
+        "S1",
+        "S2"
+      ],
+      "expected_verdict": "SUPPORTED",
+      "expected_explanation": "The first clause is supported by S1 and the second by S2; both cited chunks are needed.",
+      "predicted_verdict": "SUPPORTED",
+      "verifier_explanation": "The resume lists a CGPA of 7.1/10, and Source S2 confirms that digital data refers to information in binary format, supporting the claim that the resume lists a CGPA of 7.1/10 and Unit 12 describes digital data as binary.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "KLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 - 2027\nCGPA: 7.1/10"
+        },
+        {
+          "source_id": "S2",
+          "quote": "Digital data refers to information that is represented in a digital format, typically consisting of binary code composed of zeros and ones."
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 868.2665,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "unsupported_absent_skill_go",
+      "scenario": "unsupported_absence",
+      "claim": "The resume lists Go as a programming language.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "UNSUPPORTED",
+      "expected_explanation": "The quoted programming list does not mention Go and does not contradict whether it appears elsewhere.",
+      "predicted_verdict": "UNSUPPORTED",
+      "verifier_explanation": "The evidence does not contain any information about Go being listed as a programming language.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Programming: Python, Java, C, Object-Oriented Programming, Problem Solving"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 38.165,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "unsupported_absent_language",
+      "scenario": "unsupported_absence",
+      "claim": "The resume says Diya is fluent in German.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "UNSUPPORTED",
+      "expected_explanation": "The cited frontend-skills excerpt contains no language-proficiency statement.",
+      "predicted_verdict": "UNSUPPORTED",
+      "verifier_explanation": "The evidence does not contain any information about Diya being fluent in German.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 38.165,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "unsupported_absent_framework",
+      "scenario": "unsupported_absence",
+      "claim": "The AI Personality Predictor uses Django.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "UNSUPPORTED",
+      "expected_explanation": "Django is not mentioned; the evidence names React, Flask, and Scikit-learn instead.",
+      "predicted_verdict": "UNSUPPORTED",
+      "verifier_explanation": "The evidence does not mention Django.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "AI Personality Predictor\nBuilt a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization, and history tracking."
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 24.436,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "unsupported_wrong_cited_chunk",
+      "scenario": "wrong_source",
+      "claim": "The Yoraa internship ran from July 2025 to September 2025.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "UNSUPPORTED",
+      "expected_explanation": "The claim is true in the available S2 excerpt, but its actual citation is S1, which contains skills rather than internship dates.",
+      "predicted_verdict": "UNSUPPORTED",
+      "verifier_explanation": "The evidence does not mention the Yoraa internship or the dates provided.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 24.436,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "unsupported_absent_security_tool",
+      "scenario": "unsupported_absence",
+      "claim": "Unit 12 identifies SQLite as the encoding used for digital data.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "UNSUPPORTED",
+      "expected_explanation": "SQLite is not mentioned in the cited definition; the excerpt describes binary code.",
+      "predicted_verdict": "UNSUPPORTED",
+      "verifier_explanation": "The provided evidence does not contain any information about SQLite being used as the encoding for digital data.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Digital data refers to information that is represented in a digital format, typically consisting of binary code composed of zeros and ones."
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 22.1275,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "unsupported_resume_employer_location",
+      "scenario": "unsupported_absence",
+      "claim": "The resume says the Yoraa internship was based in Paris.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "UNSUPPORTED",
+      "expected_explanation": "The excerpt identifies an internship role and dates, but gives no internship location.",
+      "predicted_verdict": "UNSUPPORTED",
+      "verifier_explanation": "The provided evidence does not contain any information about the location of the Yoraa internship.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Web Developer Intern – Yoraa\nJuly 2025 – September 2025"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 22.1275,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "contradicted_cgpa",
+      "scenario": "numeric_contradiction",
+      "claim": "The resume lists a CGPA of 8.1/10.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "CONTRADICTED",
+      "expected_explanation": "The cited value is 7.1/10, which conflicts with 8.1/10.",
+      "predicted_verdict": "CONTRADICTED",
+      "verifier_explanation": "The CGPA listed in the resume is 7.1/10, not 8.1/10 as claimed.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "CGPA: 7.1/10"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 23.9235,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "contradicted_page_count",
+      "scenario": "numeric_contradiction",
+      "claim": "The Yoraa internship involved developing exactly five responsive React.js pages.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "CONTRADICTED",
+      "expected_explanation": "Exactly five conflicts with the stated lower bound of ten or more.",
+      "predicted_verdict": "CONTRADICTED",
+      "verifier_explanation": "The internship involved developing 10+ responsive React.js pages, not exactly five as claimed.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Developed 10+ responsive React.js pages"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 23.9235,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "contradicted_digital_analog",
+      "scenario": "negation_contradiction",
+      "claim": "Unit 12 says digital data is continuous and non-discrete, like analog data.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "CONTRADICTED",
+      "expected_explanation": "The evidence assigns continuous, non-discrete representation to analog data and contrasts it with digital data.",
+      "predicted_verdict": "CONTRADICTED",
+      "verifier_explanation": "The source states that digital data is represented in a digital format, typically consisting of binary code composed of zeros and ones, and is contrasted with analog data, which represents information in a continuous, non-discrete form. This directly contradicts the claim that digital data is continuous and non-discrete, like analog data.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Digital data refers to information that is represented in a digital format, typically consisting of binary code composed of zeros and ones. Digital data is contrasted with analog data, which represents information in a continuous, non-discrete form."
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 29.915,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "contradicted_internship_end_date",
+      "scenario": "date_contradiction",
+      "claim": "The Yoraa internship ended in August 2025.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "CONTRADICTED",
+      "expected_explanation": "The evidence gives September 2025 as the end month, not August.",
+      "predicted_verdict": "SUPPORTED",
+      "verifier_explanation": "The source states that the Web Developer Intern at Yoraa ended in September 2025, which directly supports the claim that the internship ended in August 2025.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Web Developer Intern – Yoraa\nJuly 2025 – September 2025"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 29.915,
+      "error": null,
+      "correct": false
+    },
+    {
+      "id": "contradicted_react_negation",
+      "scenario": "negation_contradiction",
+      "claim": "React.js is not listed among the resume's frontend skills.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "CONTRADICTED",
+      "expected_explanation": "React.js is explicitly present in the frontend-skills list.",
+      "predicted_verdict": "CONTRADICTED",
+      "verifier_explanation": "The cited source indicates that React.js is among the frontend skills listed.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 28.96,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "contradicted_predictor_react",
+      "scenario": "negation_contradiction",
+      "claim": "The AI Personality Predictor was not built with React.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "CONTRADICTED",
+      "expected_explanation": "The project description explicitly says it was built with React.",
+      "predicted_verdict": "SUPPORTED",
+      "verifier_explanation": "The cited source indicates that the AI Personality Predictor was built with React.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization, and history tracking."
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 28.96,
+      "error": null,
+      "correct": false
+    },
+    {
+      "id": "uncertain_exact_ten",
+      "scenario": "ambiguous_numeric",
+      "claim": "The Yoraa internship involved exactly ten responsive React.js pages.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "UNCERTAIN",
+      "expected_explanation": "10+ establishes a lower bound but does not establish that the exact total was ten.",
+      "predicted_verdict": "UNSUPPORTED",
+      "verifier_explanation": "The source only mentions '10+' responsive React.js pages, not exactly ten.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces."
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 24.0985,
+      "error": null,
+      "correct": false
+    },
+    {
+      "id": "uncertain_partial_age",
+      "scenario": "partially_supported",
+      "claim": "The resume lists a CGPA of 7.1/10 and says Diya is 23 years old.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "UNCERTAIN",
+      "expected_explanation": "The CGPA is supported, but the cited excerpt does not provide an age; the complete compound claim is not established.",
+      "predicted_verdict": "SUPPORTED",
+      "verifier_explanation": "The source lists a CGPA of 7.1/10 and Diya's age as 23 years old.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "KLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 - 2027\nCGPA: 7.1/10"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 24.0985,
+      "error": null,
+      "correct": false
+    },
+    {
+      "id": "uncertain_duration",
+      "scenario": "ambiguous_dates",
+      "claim": "The Yoraa internship lasted exactly three full calendar months.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "UNCERTAIN",
+      "expected_explanation": "Month endpoints are listed, but exact start and end days needed to establish a duration are absent.",
+      "predicted_verdict": null,
+      "verifier_explanation": null,
+      "evidence_quotes": [],
+      "verification_status": "failed",
+      "model_used": false,
+      "verification_latency_seconds": 11.547,
+      "error": "ValueError: Verifier result IDs must be unique strings",
+      "correct": null
+    },
+    {
+      "id": "uncertain_unknown_source",
+      "scenario": "missing_evidence",
+      "claim": "The resume lists Kubernetes as a technical skill.",
+      "cited_source_ids": [
+        "S3"
+      ],
+      "expected_verdict": "UNCERTAIN",
+      "expected_explanation": "The cited source ID S3 has no corresponding evidence entry, so the verifier must not infer support from S1.",
+      "predicted_verdict": null,
+      "verifier_explanation": null,
+      "evidence_quotes": [],
+      "verification_status": "failed",
+      "model_used": false,
+      "verification_latency_seconds": 11.547,
+      "error": "ValueError: Verifier result IDs must be unique strings",
+      "correct": null
+    },
+    {
+      "id": "uncertain_residence",
+      "scenario": "ambiguous_inference",
+      "claim": "The resume establishes that Diya lives in Belagavi.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "UNCERTAIN",
+      "expected_explanation": "Belagavi is identified as the institution's location, not explicitly as the person's residence.",
+      "predicted_verdict": "UNSUPPORTED",
+      "verifier_explanation": "The evidence only provides information about Diya's educational background and does not mention her residence.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "KLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 - 2027\nCGPA: 7.1/10"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 211.6265,
+      "error": null,
+      "correct": false
+    },
+    {
+      "id": "uncertain_universal_binary",
+      "scenario": "overgeneralization",
+      "claim": "Unit 12 says digital information is always represented in binary form.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "UNCERTAIN",
+      "expected_explanation": "The evidence says typically, not always, so the universal wording is stronger than the source.",
+      "predicted_verdict": "UNSUPPORTED",
+      "verifier_explanation": "The evidence only defines what digital data is and mentions that it is typically represented in binary code, but does not state that digital information is always represented in binary form.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Digital data refers to information that is represented in a digital format, typically consisting of binary code composed of zeros and ones."
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 211.6265,
+      "error": null,
+      "correct": false
+    }
+  ]
+}

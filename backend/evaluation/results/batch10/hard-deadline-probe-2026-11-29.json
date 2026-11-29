@@ -1,0 +1,107 @@
+{
+  "model": "qwen2.5:3b",
+  "timeout_seconds": 60.0,
+  "batch_size": 1,
+  "annotation_status": "assistant_authored_unreviewed",
+  "is_human_adjudicated": false,
+  "metrics": {
+    "accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0,
+    "false_supported_rate": null,
+    "prediction_rates": {
+      "SUPPORTED": 1.0,
+      "UNSUPPORTED": 0.0,
+      "CONTRADICTED": 0.0,
+      "UNCERTAIN": 0.0
+    },
+    "confusion_matrix": {
+      "SUPPORTED": {
+        "SUPPORTED": 1,
+        "UNSUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 0
+      },
+      "UNSUPPORTED": {
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 0
+      },
+      "CONTRADICTED": {
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 0
+      },
+      "UNCERTAIN": {
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 0
+      }
+    },
+    "per_class": {
+      "SUPPORTED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "UNSUPPORTED": {
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "support": 0
+      },
+      "CONTRADICTED": {
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "support": 0
+      },
+      "UNCERTAIN": {
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "support": 0
+      }
+    },
+    "scored_examples": 1,
+    "unscored_examples": 0,
+    "annotation_status": "assistant_authored_unreviewed",
+    "is_human_adjudicated": false
+  },
+  "latency": {
+    "total_verification_seconds": 46.695,
+    "completed_example_count": 1,
+    "mean_batch_latency_seconds": 46.694,
+    "answer_generation_latency_seconds": null
+  },
+  "results": [
+    {
+      "id": "supported_dates",
+      "scenario": "date_paraphrase",
+      "claim": "The resume places the Yoraa internship between July and September 2025.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "SUPPORTED",
+      "expected_explanation": "Both month endpoints and the year match the quoted internship dates.",
+      "predicted_verdict": "SUPPORTED",
+      "verifier_explanation": "The resume specifies the internship period as July 2025 – September 2025, which confirms the claim that the internship is between July and September 2025.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "July 2025 – September 2025"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 46.694,
+      "error": null,
+      "correct": true
+    }
+  ]
+}
