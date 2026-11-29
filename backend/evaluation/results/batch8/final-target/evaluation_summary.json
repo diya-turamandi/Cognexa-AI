@@ -1,0 +1,82 @@
+{
+    "total_evaluated_questions": 1,
+    "successful_evaluations": 0,
+    "failed_evaluations": 1,
+    "successful_questions": 0,
+    "failed_questions": 1,
+    "selected_question_ids": [
+        "skills_list"
+    ],
+    "selected_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+    ],
+    "metric_counts": {
+        "faithfulness": {
+            "valid_scores": 1,
+            "failed": 0,
+            "excluded": 0,
+            "not_run": 0
+        },
+        "answer_relevancy": {
+            "valid_scores": 1,
+            "failed": 0,
+            "excluded": 0,
+            "not_run": 0
+        },
+        "context_precision": {
+            "valid_scores": 1,
+            "failed": 0,
+            "excluded": 0,
+            "not_run": 0
+        },
+        "context_recall": {
+            "valid_scores": 1,
+            "failed": 0,
+            "excluded": 0,
+            "not_run": 0
+        }
+    },
+    "average_scores": {
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.8333333332916666,
+        "context_recall": 1.0
+    },
+    "overall_status": "completed_with_errors",
+    "metric_errors": [],
+    "answer_generation_failures": [],
+    "citation_validation_failures": [
+        {
+            "question_id": "skills_list",
+            "question": "List the skills stated in the resume.",
+            "validation": {
+                "status": "not_required",
+                "has_citations": false,
+                "citation_required": false,
+                "missing_citations": false,
+                "valid_citation_ids": [],
+                "invalid_citation_ids": [],
+                "uncited_claims": [],
+                "is_valid": true,
+                "generation_status": "citation_retry_failed",
+                "rejected_answer_validation": {
+                    "status": "missing",
+                    "has_citations": true,
+                    "citation_required": true,
+                    "missing_citations": true,
+                    "valid_citation_ids": [
+                        "S1"
+                    ],
+                    "invalid_citation_ids": [],
+                    "uncited_claims": [
+                        "Note: The requested information is provided in the document context."
+                    ],
+                    "is_valid": false
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,3072 @@
+[
+    {
+        "question_id": "skills_list",
+        "question": "List the skills stated in the resume.",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "source_document_ids": [
+            "f838dab3-8b6a-4a98-9072-1e6b91cbcccd"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [
+                    1
+                ]
+            }
+        ],
+        "category": "direct_factual",
+        "category_reason": "Retrieves the specific skills grouped in the resume.",
+        "answer_type": "answerable",
+        "generated_answer": "• Programming: Python [S1], Java [S1], C [S1]\n• Frontend Development: React.js [S1], JavaScript [S1], HTML5 [S1], CSS3 [S1], Bootstrap [S1], Tailwind CSS [S1], Responsive UI [S1]\n• Backend Development: Node.js [S1], Express.js [S1], REST APIs [S1], API Integration [S1]\n• Database: MySQL [S1], MongoDB [S1], Data Handling [S1]\n• AI & Machine Learning: Machine Learning [S1], TensorFlow [S1], OpenCV [S1], Scikit-learn [S1], Pandas [S1], NumPy [S1]\n• Developer Tools: Git [S1], GitHub [S1], Postman [S1], Figma [S1], Canva [S1], Salesforce [S1]",
+        "ground_truth": "The resume lists Python, Java, C, HTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS, Node.js, Express.js, REST APIs, MySQL, MongoDB, Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy, Git, GitHub, Postman, Figma, Canva, and Salesforce.",
+        "retrieved_contexts": [
+            "problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio",
+            "HIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:",
+            "ed with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to",
+            "DIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple"
+        ],
+        "source_ids": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+        ],
+        "sources": [
+            {
+                "source_id": "S1",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 3,
+                "score": -6.649456977844238,
+                "rerank_score": -6.649456977844238,
+                "content": "problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio"
+            },
+            {
+                "source_id": "S2",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 2,
+                "score": -9.009885787963867,
+                "rerank_score": -9.009885787963867,
+                "content": "HIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:"
+            },
+            {
+                "source_id": "S3",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 1,
+                "score": -10.07439136505127,
+                "rerank_score": -10.07439136505127,
+                "content": "ed with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to"
+            },
+            {
+                "source_id": "S4",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 0,
+                "score": -10.709158897399902,
+                "rerank_score": -10.709158897399902,
+                "content": "DIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple"
+            }
+        ],
+        "retrieval_diagnostics": {
+            "hybrid_searches": [
+                {
+                    "document_filter_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                    "candidate_count": 4,
+                    "execution_time_seconds": 15.671,
+                    "candidates": [
+                        {
+                            "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                            "filename": "Diya_Turamandi_Concentrix.pdf",
+                            "page": 1,
+                            "chunk_index": 2,
+                            "start_index": 1680,
+                            "end_index": 2670,
+                            "text": "HIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:",
+                            "score": 0.26903371940297555,
+                            "vector_score": 0.26903371940297555,
+                            "bm25_score": 2.3834794014322713,
+                            "rrf_score": 0.03252247488101534,
+                            "rerank_score": null
+                        },
+                        {
+                            "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                            "filename": "Diya_Turamandi_Concentrix.pdf",
+                            "page": 1,
+                            "chunk_index": 3,
+                            "start_index": 2520,
+                            "end_index": 3314,
+                            "text": "problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio",
+                            "score": 0.39600091230302054,
+                            "vector_score": 0.39600091230302054,
+                            "bm25_score": null,
+                            "rrf_score": 0.01639344262295082,
+                            "rerank_score": null
+                        },
+                        {
+                            "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                            "filename": "Diya_Turamandi_Concentrix.pdf",
+                            "page": 1,
+                            "chunk_index": 0,
+                            "start_index": 0,
+                            "end_index": 984,
+                            "text": "DIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple",
+                            "score": 0.2564740432855307,
+                            "vector_score": 0.2564740432855307,
+                            "bm25_score": null,
+                            "rrf_score": 0.015873015873015872,
+                            "rerank_score": null
+                        },
+                        {
+                            "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                            "filename": "Diya_Turamandi_Concentrix.pdf",
+                            "page": 1,
+                            "chunk_index": 1,
+                            "start_index": 834,
+                            "end_index": 1830,
+                            "text": "ed with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to",
+                            "score": 0.20611232252497758,
+                            "vector_score": 0.20611232252497758,
+                            "bm25_score": null,
+                            "rrf_score": 0.015625,
+                            "rerank_score": null
+                        }
+                    ]
+                }
+            ],
+            "reranked_candidates": [
+                {
+                    "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                    "filename": "Diya_Turamandi_Concentrix.pdf",
+                    "page": 1,
+                    "chunk_index": 3,
+                    "start_index": 2520,
+                    "end_index": 3314,
+                    "text": "problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio",
+                    "score": 0.39600091230302054,
+                    "vector_score": 0.39600091230302054,
+                    "bm25_score": null,
+                    "rrf_score": 0.01639344262295082,
+                    "rerank_score": -6.649456977844238
+                },
+                {
+                    "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                    "filename": "Diya_Turamandi_Concentrix.pdf",
+                    "page": 1,
+                    "chunk_index": 2,
+                    "start_index": 1680,
+                    "end_index": 2670,
+                    "text": "HIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:",
+                    "score": 0.26903371940297555,
+                    "vector_score": 0.26903371940297555,
+                    "bm25_score": 2.3834794014322713,
+                    "rrf_score": 0.03252247488101534,
+                    "rerank_score": -9.009885787963867
+                },
+                {
+                    "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                    "filename": "Diya_Turamandi_Concentrix.pdf",
+                    "page": 1,
+                    "chunk_index": 1,
+                    "start_index": 834,
+                    "end_index": 1830,
+                    "text": "ed with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to",
+                    "score": 0.20611232252497758,
+                    "vector_score": 0.20611232252497758,
+                    "bm25_score": null,
+                    "rrf_score": 0.015625,
+                    "rerank_score": -10.07439136505127
+                },
+                {
+                    "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                    "filename": "Diya_Turamandi_Concentrix.pdf",
+                    "page": 1,
+                    "chunk_index": 0,
+                    "start_index": 0,
+                    "end_index": 984,
+                    "text": "DIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple",
+                    "score": 0.2564740432855307,
+                    "vector_score": 0.2564740432855307,
+                    "bm25_score": null,
+                    "rrf_score": 0.015873015873015872,
+                    "rerank_score": -10.709158897399902
+                }
+            ],
+            "selected_context": "[S1]\nFilename: Diya_Turamandi_Concentrix.pdf\nPage: 1\nContent:\nproblem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\n\n[S2]\nFilename: Diya_Turamandi_Concentrix.pdf\nPage: 1\nContent:\nHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:\n\n[S3]\nFilename: Diya_Turamandi_Concentrix.pdf\nPage: 1\nContent:\ned with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\n\n[S4]\nFilename: Diya_Turamandi_Concentrix.pdf\nPage: 1\nContent:\nDIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple",
+            "candidate_counts": {
+                "hybrid": 4,
+                "reranker_scored": 4,
+                "reranked": 4,
+                "selected": 4
+            },
+            "source_document_coverage": {
+                "required_document_ids": [
+                    "f838dab3-8b6a-4a98-9072-1e6b91cbcccd"
+                ],
+                "selected_document_ids": [
+                    "f838dab3-8b6a-4a98-9072-1e6b91cbcccd"
+                ],
+                "missing_document_ids": []
+            },
+            "timings": {
+                "hybrid_search_seconds": 15.671,
+                "reranking_seconds": 3.341,
+                "context_selection_seconds": 0.008
+            }
+        },
+        "citation_validation": {
+            "status": "valid",
+            "has_citations": true,
+            "citation_required": true,
+            "missing_citations": false,
+            "valid_citation_ids": [
+                "S1"
+            ],
+            "invalid_citation_ids": [],
+            "uncited_claims": [],
+            "citation_count": 29,
+            "valid_citation_count": 29,
+            "citation_validity": 1.0,
+            "factual_claim_count": 6,
+            "cited_claim_count": 6,
+            "citation_coverage": 1.0,
+            "semantic_verification": {
+                "status": "not_performed",
+                "reason": "Citation validation checks syntax and selected source IDs, not whether cited text supports each claim."
+            },
+            "is_valid": true
+        },
+        "retrieval": {
+            "status": "success",
+            "execution_time_seconds": 19.019,
+            "context_count": 4,
+            "context_chars": 3763,
+            "selected_context_chars": 4017
+        },
+        "answer_generation": {
+            "status": "success",
+            "execution_time_seconds": 146.485,
+            "error": null,
+            "prompt_chars": 4079,
+            "context_chars": 4017,
+            "context_count": 4
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "success",
+                "score": 0.0,
+                "error": null,
+                "execution_time_seconds": 438.174
+            },
+            "answer_relevancy": {
+                "status": "success",
+                "score": 0.24670416477936782,
+                "error": null,
+                "execution_time_seconds": 127.133
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.24670416477936782,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "short_summary",
+        "question": "Summarize the main subjects covered in Unit 12.",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    1,
+                    2,
+                    4,
+                    6,
+                    8,
+                    18,
+                    20,
+                    22,
+                    32,
+                    35,
+                    37,
+                    39
+                ]
+            }
+        ],
+        "category": "summary",
+        "category_reason": "Requires a concise synthesis of material from several units and sections.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "The document covers digital data and information systems, management information systems and data centres, information security and threats, vulnerability assessment and scanning, network and application security, and mobile and wireless security.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "weather_belagavi_today",
+        "question": "What is the weather in Belagavi today?",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "source_document_ids": [
+            "f838dab3-8b6a-4a98-9072-1e6b91cbcccd"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [
+                    1
+                ]
+            }
+        ],
+        "category": "unanswerable",
+        "category_reason": "Requests current weather, which is not present in the resume.",
+        "answer_type": "unanswerable",
+        "generated_answer": "I couldn't provide a sufficiently cited answer from the selected document context.",
+        "ground_truth": null,
+        "retrieved_contexts": [
+            "DIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple",
+            "HIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:",
+            "ed with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to",
+            "problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio"
+        ],
+        "source_ids": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+        ],
+        "sources": [
+            {
+                "source_id": "S1",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 0,
+                "score": -7.501092910766602,
+                "rerank_score": -7.501092910766602,
+                "content": "DIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple"
+            },
+            {
+                "source_id": "S2",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 2,
+                "score": -11.27546501159668,
+                "rerank_score": -11.27546501159668,
+                "content": "HIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:"
+            },
+            {
+                "source_id": "S3",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 1,
+                "score": -11.286678314208984,
+                "rerank_score": -11.286678314208984,
+                "content": "ed with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to"
+            },
+            {
+                "source_id": "S4",
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "page": 1,
+                "chunk_index": 3,
+                "score": -11.340932846069336,
+                "rerank_score": -11.340932846069336,
+                "content": "problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio"
+            }
+        ],
+        "retrieval_diagnostics": {
+            "hybrid_searches": [
+                {
+                    "document_filter_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                    "candidate_count": 4,
+                    "execution_time_seconds": 1.066,
+                    "candidates": [
+                        {
+                            "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                            "filename": "Diya_Turamandi_Concentrix.pdf",
+                            "page": 1,
+                            "chunk_index": 0,
+                            "start_index": 0,
+                            "end_index": 984,
+                            "text": "DIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple",
+                            "score": 0.20394433160786302,
+                            "vector_score": 0.20394433160786302,
+                            "bm25_score": 1.381280806197827,
+                            "rrf_score": 0.03278688524590164,
+                            "rerank_score": null
+                        },
+                        {
+                            "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                            "filename": "Diya_Turamandi_Concentrix.pdf",
+                            "page": 1,
+                            "chunk_index": 2,
+                            "start_index": 1680,
+                            "end_index": 2670,
+                            "text": "HIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:",
+                            "score": -0.0034391836801098957,
+                            "vector_score": -0.0034391836801098957,
+                            "bm25_score": 1.1917397007161357,
+                            "rrf_score": 0.03200204813108039,
+                            "rerank_score": null
+                        },
+                        {
+                            "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                            "filename": "Diya_Turamandi_Concentrix.pdf",
+                            "page": 1,
+                            "chunk_index": 3,
+                            "start_index": 2520,
+                            "end_index": 3314,
+                            "text": "problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio",
+                            "score": 0.037607985641309356,
+                            "vector_score": 0.037607985641309356,
+                            "bm25_score": null,
+                            "rrf_score": 0.016129032258064516,
+                            "rerank_score": null
+                        },
+                        {
+                            "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                            "filename": "Diya_Turamandi_Concentrix.pdf",
+                            "page": 1,
+                            "chunk_index": 1,
+                            "start_index": 834,
+                            "end_index": 1830,
+                            "text": "ed with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to",
+                            "score": -0.01824989638639797,
+                            "vector_score": -0.01824989638639797,
+                            "bm25_score": null,
+                            "rrf_score": 0.015625,
+                            "rerank_score": null
+                        }
+                    ]
+                }
+            ],
+            "reranked_candidates": [
+                {
+                    "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                    "filename": "Diya_Turamandi_Concentrix.pdf",
+                    "page": 1,
+                    "chunk_index": 0,
+                    "start_index": 0,
+                    "end_index": 984,
+                    "text": "DIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple",
+                    "score": 0.20394433160786302,
+                    "vector_score": 0.20394433160786302,
+                    "bm25_score": 1.381280806197827,
+                    "rrf_score": 0.03278688524590164,
+                    "rerank_score": -7.501092910766602
+                },
+                {
+                    "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                    "filename": "Diya_Turamandi_Concentrix.pdf",
+                    "page": 1,
+                    "chunk_index": 2,
+                    "start_index": 1680,
+                    "end_index": 2670,
+                    "text": "HIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:",
+                    "score": -0.0034391836801098957,
+                    "vector_score": -0.0034391836801098957,
+                    "bm25_score": 1.1917397007161357,
+                    "rrf_score": 0.03200204813108039,
+                    "rerank_score": -11.27546501159668
+                },
+                {
+                    "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                    "filename": "Diya_Turamandi_Concentrix.pdf",
+                    "page": 1,
+                    "chunk_index": 1,
+                    "start_index": 834,
+                    "end_index": 1830,
+                    "text": "ed with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to",
+                    "score": -0.01824989638639797,
+                    "vector_score": -0.01824989638639797,
+                    "bm25_score": null,
+                    "rrf_score": 0.015625,
+                    "rerank_score": -11.286678314208984
+                },
+                {
+                    "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                    "filename": "Diya_Turamandi_Concentrix.pdf",
+                    "page": 1,
+                    "chunk_index": 3,
+                    "start_index": 2520,
+                    "end_index": 3314,
+                    "text": "problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio",
+                    "score": 0.037607985641309356,
+                    "vector_score": 0.037607985641309356,
+                    "bm25_score": null,
+                    "rrf_score": 0.016129032258064516,
+                    "rerank_score": -11.340932846069336
+                }
+            ],
+            "selected_context": "[S1]\nFilename: Diya_Turamandi_Concentrix.pdf\nPage: 1\nContent:\nDIYA TURAMANDI\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio\nPROFESSIONAL SUMMARY\nProgramming Languages\nPython, Java, C\nFrontend\nHTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS\nBackend\nNode.js, Express.js, MySQL, MongoDB, REST APIs\nArtificial Intelligence\nMachine Learning, Pandas, NumPy\nTools\nGit, GitHub, Figma, Canva, Salesforce\nEDUCATION\nKLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 – 2027\nCGPA: 7.1/10\nKLE Independent PU College, Belagavi\nPre-University Education\n2021 – 2023\n85%\nSt. Xavier’s High School, Belagavi\nSSLC\n2009 – 2021\n92%\nINTERNSHIP EXPERIENCE\nWeb Developer Intern – Yoraa\nJuly 2025 – September 2025\n• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces.\n• Collaborated with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple\n\n[S2]\nFilename: Diya_Turamandi_Concentrix.pdf\nPage: 1\nContent:\nHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\norganizational activities.\nWeb Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website.\nBoard Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities.\nACHIEVEMENTS\nRunner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze\nFinal-year Information Science Engineering student with hands-on experience building responsive web applications using React.js, JavaScript,\nHTML, CSS, Node.js, Express.js, and databases. Developed academic projects involving REST APIs, AI/ML integrations, real-time booking\nfeatures, and user-focused interfaces. Interested in Software Developer opportunities, bringing problem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development:\n\n[S3]\nFilename: Diya_Turamandi_Concentrix.pdf\nPage: 1\nContent:\ned with team members to understand requirements, communicate project updates, and resolve development issues.\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines.\nPROJECTS\nHeal Minds – AI-Powered Mental Wellness Platform\n• Developed a Flask platform with online consultation booking and an AI chatbot; implemented real-time facial emotion recognition using\nTensorFlow, OpenCV, and deep learning for personalized mental wellness recommendations.\nAI Personality Predictor\n• Built a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization,\nand history tracking.\nSmart Parking Booking System\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard.\nLEADERSHIP & ACTIVITIES\nPublic Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to\n\n[S4]\nFilename: Diya_Turamandi_Concentrix.pdf\nPage: 1\nContent:\nproblem-solving skills, adaptability, and a strong\nwillingness to learn while building reliable and user-friendly applications.\nFrontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI\nBackend Development: Node.js, Express.js, REST APIs, API Integration\nProgramming: Python, Java, C, Object-Oriented Programming, Problem Solving\nDatabase: MySQL, MongoDB, Data Handling\nAI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy\nDeveloper Tools: Git, GitHub, Postman, Figma, Canva, Salesforce\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\nCORE COMPETENCIES\nTECHNICAL SKILLS\nDIYA TURAMANDI\nSOFTWARE DEVELOPER | FRONTEND & FULL-STACK DEVELOPMENT\n+91 8618657239 | diyaturamandi@gmail.com | GitHub | LinkedIn | Portfolio",
+            "candidate_counts": {
+                "hybrid": 4,
+                "reranker_scored": 4,
+                "reranked": 4,
+                "selected": 4
+            },
+            "source_document_coverage": {
+                "required_document_ids": [
+                    "f838dab3-8b6a-4a98-9072-1e6b91cbcccd"
+                ],
+                "selected_document_ids": [
+                    "f838dab3-8b6a-4a98-9072-1e6b91cbcccd"
+                ],
+                "missing_document_ids": []
+            },
+            "timings": {
+                "hybrid_search_seconds": 1.066,
+                "reranking_seconds": 0.95,
+                "context_selection_seconds": 0.001
+            }
+        },
+        "citation_validation": {
+            "status": "not_required",
+            "has_citations": false,
+            "citation_required": false,
+            "missing_citations": false,
+            "valid_citation_ids": [],
+            "invalid_citation_ids": [],
+            "uncited_claims": [],
+            "citation_count": 0,
+            "valid_citation_count": 0,
+            "citation_validity": null,
+            "factual_claim_count": 0,
+            "cited_claim_count": 0,
+            "citation_coverage": null,
+            "semantic_verification": {
+                "status": "not_performed",
+                "reason": "Citation validation checks syntax and selected source IDs, not whether cited text supports each claim."
+            },
+            "is_valid": true,
+            "generation_status": "citation_retry_failed",
+            "rejected_answer": "- The weather in Belagavi is not provided in the document context. [Not Provided]\n- The document context does not mention the current weather in Belagavi. [Not Provided]",
+            "rejected_answer_validation": {
+                "status": "missing",
+                "has_citations": false,
+                "citation_required": true,
+                "missing_citations": true,
+                "valid_citation_ids": [],
+                "invalid_citation_ids": [],
+                "uncited_claims": [
+                    "The weather in Belagavi is not provided in the document context.",
+                    "[Not Provided]",
+                    "The document context does not mention the current weather in Belagavi.",
+                    "[Not Provided]"
+                ],
+                "citation_count": 0,
+                "valid_citation_count": 0,
+                "citation_validity": null,
+                "factual_claim_count": 4,
+                "cited_claim_count": 0,
+                "citation_coverage": 0.0,
+                "semantic_verification": {
+                    "status": "not_performed",
+                    "reason": "Citation validation checks syntax and selected source IDs, not whether cited text supports each claim."
+                },
+                "is_valid": false
+            }
+        },
+        "retrieval": {
+            "status": "success",
+            "execution_time_seconds": 2.033,
+            "context_count": 4,
+            "context_chars": 3763,
+            "selected_context_chars": 4017
+        },
+        "answer_generation": {
+            "status": "success",
+            "execution_time_seconds": 97.751,
+            "error": null,
+            "prompt_chars": 4080,
+            "context_chars": 4017,
+            "context_count": 4,
+            "citation_fallback": true
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "success",
+                "score": 0.0,
+                "error": null,
+                "execution_time_seconds": 120.863
+            },
+            "answer_relevancy": {
+                "status": "success",
+                "score": -0.0,
+                "error": null,
+                "execution_time_seconds": 13.338
+            },
+            "context_precision": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "RAGAS context precision requires a positive reference answer; this genuinely unanswerable item has no ground-truth answer to compare with retrieved contexts.",
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "RAGAS context recall requires reference content to measure coverage; no ground-truth answer exists for this item.",
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": 0.0,
+        "answer_relevancy": -0.0,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "security_product_vendor",
+        "question": "Which single security-product vendor does the vulnerability-assessment document identify?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    20
+                ]
+            }
+        ],
+        "category": "unanswerable",
+        "category_reason": "The document names multiple scanning tools but does not designate one as its security-product vendor.",
+        "answer_type": "unanswerable",
+        "generated_answer": "",
+        "ground_truth": null,
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "RAGAS context precision requires a positive reference answer; the document does not identify one vendor as the answer.",
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "RAGAS context recall requires reference content to measure coverage; no ground-truth answer exists for this item.",
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "digital_data_encoding",
+        "question": "How does Unit 12 describe the usual representation of digital data?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    1
+                ]
+            }
+        ],
+        "category": "direct_factual",
+        "category_reason": "Asks for the document's specific description of digital data representation.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "It is typically represented in binary code composed of zeros and ones.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "digital_vs_analog",
+        "question": "What distinction does Unit 12 make between digital and analog data?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    1
+                ]
+            }
+        ],
+        "category": "direct_factual",
+        "category_reason": "Tests retrieval of the document's explicit comparison of two data types.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "Digital data is represented in discrete binary form, whereas analog data represents information continuously and non-discretely.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "information_system_components",
+        "question": "Which three components of an information system are listed in Unit 12?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    2
+                ]
+            }
+        ],
+        "category": "direct_factual",
+        "category_reason": "Requires recall of a specific three-item list in the source.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "People, data, and processes.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "transaction_processing_system",
+        "question": "What work does a Transaction Processing System (TPS) handle?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    2,
+                    3
+                ]
+            }
+        ],
+        "category": "direct_factual",
+        "category_reason": "Asks for the stated function of a named information-system type.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "A TPS handles routine, day-to-day transactions and supports operational tasks.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "mis_purpose",
+        "question": "What activities does the document say a Management Information System supports?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    4
+                ]
+            }
+        ],
+        "category": "direct_factual",
+        "category_reason": "Retrieves the specific operational, tactical, and strategic scope stated for MIS.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "It provides management-level decision-makers with tools and information to support operational, tactical, and strategic activities in an organization.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "information_security_principles",
+        "question": "What are the first three core principles of information security listed in Unit 12?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    8
+                ]
+            }
+        ],
+        "category": "direct_factual",
+        "category_reason": "Asks for three explicitly enumerated security principles.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "Confidentiality, integrity, and availability.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "digital_information_summary",
+        "question": "Briefly summarize how Unit 12 describes digital data and its processing into information.",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    1,
+                    2
+                ]
+            }
+        ],
+        "category": "summary",
+        "category_reason": "Requires a short synthesis of the definitions and processing discussion across adjacent sections.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "Digital data is encoded information, typically in binary form. Digital systems store, retrieve, manipulate, and transmit data; information processing transforms data into meaningful information that can support decisions and understanding.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "vulnerability_assessment_summary",
+        "question": "Summarize the main activities and follow-up described for vulnerability assessments.",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    18,
+                    19,
+                    20
+                ]
+            }
+        ],
+        "category": "summary",
+        "category_reason": "Combines the assessment, prioritization, testing, remediation, and follow-up themes across the section.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "The document describes identifying and prioritizing assets and vulnerabilities, assessing risk, using automated scans and manual testing, checking compliance, recommending remediation, adapting assessments to changes, and validating remediation.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "network_security_summary",
+        "question": "Give a concise overview of the network and application security measures covered in Unit 12.",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27
+                ]
+            }
+        ],
+        "category": "summary",
+        "category_reason": "Requires synthesis of several distinct network and application security sections.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "The document covers network controls such as firewalls, IDS/IPS, segmentation, wireless security, and network access control, as well as application practices including authentication, encryption, session management, input validation, security headers, API security, and dependency scanning.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "mis_functions_across_sections",
+        "question": "Summarize how the document says MIS collects and uses information, and name two organizational functions it supports.",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    4,
+                    5
+                ]
+            }
+        ],
+        "category": "multi_chunk",
+        "category_reason": "Combines the MIS definition and early functions with the later functions on the following page.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "MIS gathers data from internal and external sources and processes it into meaningful information for management decisions. Its listed functions include efficient resource allocation, communication facilitation, and security and control; any two of these are acceptable.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "data_center_resilience_efficiency",
+        "question": "Which measures does Unit 12 describe for both data-centre reliability and energy efficiency?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    6,
+                    7
+                ]
+            }
+        ],
+        "category": "multi_chunk",
+        "category_reason": "Requires retrieving reliability measures and efficiency measures from separate parts of the data-centre section.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "Reliability measures include redundancy in critical components and backup or recovery systems. Energy-efficiency measures include liquid or free cooling, virtualization and consolidation, and energy-efficient hardware.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "threat_controls_across_sections",
+        "question": "How does Unit 12 describe a denial-of-service threat and a man-in-the-middle threat, and what protection does it recommend for each?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    12,
+                    13
+                ]
+            }
+        ],
+        "category": "multi_chunk",
+        "category_reason": "Requires matching two threat definitions to their separate recommended controls.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "A denial-of-service attack overwhelms a system or service with traffic; the document recommends DDoS mitigation, firewalls, and capacity for traffic spikes. A man-in-the-middle attack intercepts or alters communications; recommended protections include encryption such as SSL/TLS, secure communication protocols, and caution on public Wi-Fi.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "vulnerability_assessment_workflow",
+        "question": "Describe the document's vulnerability-assessment workflow from asset and risk prioritization through testing and follow-up.",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    18,
+                    19
+                ]
+            }
+        ],
+        "category": "multi_chunk",
+        "category_reason": "Requires combining the assessment sequence and later adaptation, remediation, and validation material.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "Prioritize important assets, assess the impact and likelihood of vulnerabilities, use scheduled automated scanning and expert manual testing, and follow up with remediation, adaptation to changes, and post-remediation validation.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "web_application_defense_summary",
+        "question": "What layered application-security practices does Unit 12 recommend for protecting data and reducing common vulnerabilities?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    26,
+                    27
+                ]
+            }
+        ],
+        "category": "multi_chunk",
+        "category_reason": "Synthesizes practices from the application-security section across multiple chunks.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "The document recommends strong authentication and authorization, encryption of sensitive data in transit and at rest, secure session management, input validation and sanitization, security headers, API security, and dependency scanning.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "mobile_security_summary",
+        "question": "Summarize the mobile-application and device risks described in Unit 12 and give examples of its recommended protections.",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    35,
+                    36,
+                    39,
+                    40
+                ]
+            }
+        ],
+        "category": "multi_chunk",
+        "category_reason": "Requires combining mobile vulnerability examples with later device-management recommendations.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "The document describes risks including insecure data storage, outdated software, vulnerable third-party libraries, unintended data leakage, and device fragmentation. It recommends encryption, security updates, device-management controls such as MDM, and strong authentication.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "cross_document_education_and_system_components",
+        "question": "Which degree and institution are listed in the resume, and which three components does Unit 12 identify for an information system?",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "source_document_ids": [
+            "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [
+                    1
+                ]
+            },
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    2
+                ]
+            }
+        ],
+        "category": "cross_document",
+        "category_reason": "Requires retrieving one personal education fact from the resume and a separate three-part definition from Unit 12.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "The resume lists a B.E. in Information Science Engineering at KLS Gogte Institute of Technology, Belagavi. Unit 12 lists people, data, and processes as information-system components.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "cross_document_internship_and_mis",
+        "question": "What date range does the resume give for the Yoraa internship, and which three resource types does Unit 12 say MIS helps allocate efficiently?",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "source_document_ids": [
+            "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [
+                    1
+                ]
+            },
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    5
+                ]
+            }
+        ],
+        "category": "cross_document",
+        "category_reason": "Combines the resume's internship dates with the separate MIS resource-allocation detail.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "The Yoraa internship ran from July 2025 to September 2025. Unit 12 names financial, human, and technological resources.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "cross_document_project_and_device_management",
+        "question": "Which resume project uses real-time facial emotion recognition, and which two actions does Unit 12 say mobile device management can perform?",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "source_document_ids": [
+            "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [
+                    1
+                ]
+            },
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    40
+                ]
+            }
+        ],
+        "category": "cross_document",
+        "category_reason": "Requires identifying the resume project and combining it with a separate document's MDM actions.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "The project is Heal Minds. Unit 12 says MDM can configure device settings and remotely wipe lost or stolen devices; it also lists other management actions.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "reasoning_ids_vs_ips",
+        "question": "A security control should monitor activity and alert administrators but should not itself block detected threats. Which system matches that role, and how does its counterpart differ?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    22,
+                    28,
+                    32
+                ]
+            }
+        ],
+        "category": "reasoning",
+        "category_reason": "Applies the document's stated difference between detection and prevention to a described requirement.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "An IDS matches the monitoring-and-alerting role. An IPS differs by actively blocking or preventing detected malicious activity.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "reasoning_scan_strategy",
+        "question": "An assessment needs regular detection of known vulnerabilities as an environment changes, while also finding issues automated tools may miss. Which two assessment methods from Unit 12 fit these needs?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    18,
+                    19
+                ]
+            }
+        ],
+        "category": "reasoning",
+        "category_reason": "Maps two stated assessment needs to the corresponding automated and manual methods.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "Use regular scheduled automated vulnerability scans to identify known issues and account for changes, alongside expert manual testing to find vulnerabilities automated tools may miss.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "reasoning_access_control_model",
+        "question": "Which access-control model associates permissions with job roles, and which model makes decisions using user, resource, and environmental attributes?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    13,
+                    14
+                ]
+            }
+        ],
+        "category": "reasoning",
+        "category_reason": "Distinguishes two access-control models using the criteria given in the source.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "Role-Based Access Control (RBAC) associates permissions with job roles. Attribute-Based Access Control (ABAC) uses attributes of the user, resource, and environment.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "reasoning_remote_access",
+        "question": "A remote user needs an encrypted connection to a private network. Which solution and one tunnelling protocol described in Unit 12 meet that need, and how does the document characterize PPTP?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    28
+                ]
+            }
+        ],
+        "category": "reasoning",
+        "category_reason": "Applies the VPN definition and compares protocol properties stated in the source.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "A VPN provides a secure, encrypted tunnel to a private network. IPsec is one suitable protocol because it authenticates and encrypts IP packets; PPTP is described as older and less secure than IPsec and SSL/TLS.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "reasoning_lost_mobile_device",
+        "question": "Based on Unit 12, what two controls can reduce exposure if a mobile device containing sensitive data is lost?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    39,
+                    40
+                ]
+            }
+        ],
+        "category": "reasoning",
+        "category_reason": "Combines the identified risk of exposed mobile data with the document's device-management safeguards.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "Encrypt sensitive data on the device and use MDM to manage device security and remotely wipe a lost or stolen device.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "cve_identifier_absent",
+        "question": "Which CVE identifier does Unit 12 assign to the vulnerabilities it discusses?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30,
+                    31,
+                    32,
+                    33,
+                    34,
+                    35,
+                    36,
+                    37,
+                    38,
+                    39,
+                    40
+                ]
+            }
+        ],
+        "category": "unanswerable",
+        "category_reason": "The source discusses vulnerability types but contains no CVE identifier.",
+        "answer_type": "unanswerable",
+        "generated_answer": "",
+        "ground_truth": null,
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "RAGAS context precision requires a positive reference answer; no CVE identifier is supplied as a ground truth.",
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "RAGAS context recall requires reference content to measure coverage; no CVE identifier exists in the source.",
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "cvss_score_absent",
+        "question": "What CVSS score is assigned to a vulnerability in Unit 12?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30,
+                    31,
+                    32,
+                    33,
+                    34,
+                    35,
+                    36,
+                    37,
+                    38,
+                    39,
+                    40
+                ]
+            }
+        ],
+        "category": "unanswerable",
+        "category_reason": "The document contains no CVSS score or scored vulnerability record.",
+        "answer_type": "unanswerable",
+        "generated_answer": "",
+        "ground_truth": null,
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "RAGAS context precision requires a positive reference answer; the source assigns no CVSS score.",
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "RAGAS context recall requires reference content to measure coverage; no CVSS score exists in the source.",
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "unit12_author_absent",
+        "question": "What person is named as the author of Unit 12?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30,
+                    31,
+                    32,
+                    33,
+                    34,
+                    35,
+                    36,
+                    37,
+                    38,
+                    39,
+                    40
+                ]
+            }
+        ],
+        "category": "unanswerable",
+        "category_reason": "The processed document text contains no author attribution.",
+        "answer_type": "unanswerable",
+        "generated_answer": "",
+        "ground_truth": null,
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "RAGAS context precision requires a positive reference answer; the document provides no author name.",
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "excluded",
+                "score": null,
+                "error": null,
+                "exclusion_reason": "RAGAS context recall requires reference content to measure coverage; no author name exists in the source.",
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "resume_yoraa_pages",
+        "question": "How many responsive React.js pages does the resume say Diya developed during the Yoraa internship?",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "source_document_ids": [
+            "f838dab3-8b6a-4a98-9072-1e6b91cbcccd"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [
+                    1
+                ]
+            }
+        ],
+        "category": "specific_detail",
+        "category_reason": "Targets a less prominent quantified internship detail.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "More than 10 responsive React.js pages.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "resume_heal_minds_technology",
+        "question": "Which technologies does the resume name for facial emotion recognition in Heal Minds?",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "source_document_ids": [
+            "f838dab3-8b6a-4a98-9072-1e6b91cbcccd"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [
+                    1
+                ]
+            }
+        ],
+        "category": "specific_detail",
+        "category_reason": "Asks for the particular technologies used in one project rather than a general skills list.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "The resume names TensorFlow, OpenCV, and deep learning.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "resume_personality_predictor_stack",
+        "question": "Which frontend, backend, and machine-learning library does the resume list for the AI Personality Predictor?",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "source_document_ids": [
+            "f838dab3-8b6a-4a98-9072-1e6b91cbcccd"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [
+                    1
+                ]
+            }
+        ],
+        "category": "specific_detail",
+        "category_reason": "Retrieves an exact project-specific technology combination.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "The project uses React and Flask and is built using Scikit-learn.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "resume_smart_parking_features",
+        "question": "Which three features does the resume mention for the Smart Parking Booking System?",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "source_document_ids": [
+            "f838dab3-8b6a-4a98-9072-1e6b91cbcccd"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [
+                    1
+                ]
+            }
+        ],
+        "category": "specific_detail",
+        "category_reason": "Targets a specific project's less prominent functional details.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "It includes real-time parking bookings, dynamic slot availability, and an admin dashboard.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "resume_leadership_roles",
+        "question": "Which two student-organization roles does the resume list?",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "source_document_ids": [
+            "f838dab3-8b6a-4a98-9072-1e6b91cbcccd"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [
+                    1
+                ]
+            }
+        ],
+        "category": "specific_detail",
+        "category_reason": "Retrieves named extracurricular responsibilities rather than technical skills.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "Public Relations Lead for IEEE Computer Society (IEEE CIS) and Web Coordinator for the ACM Student Chapter.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    {
+        "question_id": "unit12_cloud_scan_tool",
+        "question": "Which tools does Unit 12 name for cloud security scanning?",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "source_document_ids": [
+            "f31ec24a-32c8-4a8c-a480-238e56e45ef7"
+        ],
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [
+                    21
+                ]
+            }
+        ],
+        "category": "specific_detail",
+        "category_reason": "Targets a specific tool named in the document's cloud-scanning section.",
+        "answer_type": "answerable",
+        "generated_answer": "",
+        "ground_truth": "The document names CloudSploit, ScoutSuite, and AWS Config.",
+        "retrieved_contexts": [],
+        "source_ids": [],
+        "sources": [],
+        "retrieval_diagnostics": {},
+        "citation_validation": null,
+        "retrieval": {
+            "status": "pending"
+        },
+        "answer_generation": {
+            "status": "pending",
+            "execution_time_seconds": 0.0,
+            "error": null
+        },
+        "metric_results": {
+            "faithfulness": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "answer_relevancy": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_precision": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            },
+            "context_recall": {
+                "status": "not_run",
+                "score": null,
+                "error": null,
+                "execution_time_seconds": 0.0
+            }
+        },
+        "errors": [],
+        "error": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    }
+]

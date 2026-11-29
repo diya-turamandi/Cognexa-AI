@@ -1,0 +1,49 @@
+{
+    "total_evaluated_questions": 1,
+    "successful_evaluations": 1,
+    "failed_evaluations": 0,
+    "successful_questions": 1,
+    "failed_questions": 0,
+    "selected_question_ids": [
+        "cross_document_education_and_system_components"
+    ],
+    "selected_metrics": [
+        "context_recall",
+        "answer_relevancy"
+    ],
+    "metric_counts": {
+        "faithfulness": {
+            "valid_scores": 0,
+            "failed": 0,
+            "excluded": 0,
+            "not_run": 1
+        },
+        "answer_relevancy": {
+            "valid_scores": 1,
+            "failed": 0,
+            "excluded": 0,
+            "not_run": 0
+        },
+        "context_precision": {
+            "valid_scores": 0,
+            "failed": 0,
+            "excluded": 0,
+            "not_run": 1
+        },
+        "context_recall": {
+            "valid_scores": 1,
+            "failed": 0,
+            "excluded": 0,
+            "not_run": 0
+        }
+    },
+    "average_scores": {
+        "faithfulness": null,
+        "answer_relevancy": 0.8510291615403205,
+        "context_precision": null,
+        "context_recall": 1.0
+    },
+    "overall_status": "completed",
+    "metric_errors": [],
+    "answer_generation_failures": []
+}

@@ -1,0 +1,123 @@
+{
+    "total_evaluated_questions": 3,
+    "successful_evaluations": 0,
+    "failed_evaluations": 3,
+    "successful_questions": 0,
+    "failed_questions": 3,
+    "selected_question_ids": [
+        "skills_list",
+        "short_summary",
+        "weather_belagavi_today"
+    ],
+    "selected_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+    ],
+    "metric_counts": {
+        "faithfulness": {
+            "valid_scores": 0,
+            "failed": 0,
+            "excluded": 0,
+            "not_run": 3
+        },
+        "answer_relevancy": {
+            "valid_scores": 0,
+            "failed": 0,
+            "excluded": 0,
+            "not_run": 3
+        },
+        "context_precision": {
+            "valid_scores": 0,
+            "failed": 0,
+            "excluded": 1,
+            "not_run": 2
+        },
+        "context_recall": {
+            "valid_scores": 0,
+            "failed": 0,
+            "excluded": 1,
+            "not_run": 2
+        }
+    },
+    "average_scores": {
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null
+    },
+    "overall_status": "completed_with_errors",
+    "metric_errors": [],
+    "answer_generation_failures": [
+        {
+            "question_id": "short_summary",
+            "question": "Summarize the main subjects covered in Unit 12.",
+            "error": "ConnectTimeout: ConnectTimeout('')",
+            "execution_time_seconds": 903.18
+        }
+    ],
+    "citation_validation_failures": [
+        {
+            "question_id": "skills_list",
+            "question": "List the skills stated in the resume.",
+            "validation": {
+                "status": "not_required",
+                "has_citations": false,
+                "citation_required": false,
+                "missing_citations": false,
+                "valid_citation_ids": [],
+                "invalid_citation_ids": [],
+                "uncited_claims": [],
+                "is_valid": true,
+                "generation_status": "citation_retry_failed",
+                "rejected_answer": "Here are the skills stated in the resume:\n\n• Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI [S1]\n• Backend Development: Node.js, Express.js, REST APIs, API Integration [S1]\n• Programming: Python, Java, C, Object-Oriented Programming, Problem Solving [S1]\n• Database: MySQL, MongoDB, Data Handling [S1]\n• AI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy [S1]\n• Developer Tools: Git, GitHub, Postman, Figma, Canva, Salesforce [S1]\n\nNote that some skills are mentioned multiple times, but they are listed here only once.",
+                "rejected_answer_validation": {
+                    "status": "missing",
+                    "has_citations": true,
+                    "citation_required": true,
+                    "missing_citations": true,
+                    "valid_citation_ids": [
+                        "S1"
+                    ],
+                    "invalid_citation_ids": [],
+                    "uncited_claims": [
+                        "Here are the skills stated in the resume:",
+                        "Note that some skills are mentioned multiple times, but they are listed here only once."
+                    ],
+                    "is_valid": false
+                }
+            }
+        },
+        {
+            "question_id": "weather_belagavi_today",
+            "question": "What is the weather in Belagavi today?",
+            "validation": {
+                "status": "not_required",
+                "has_citations": false,
+                "citation_required": false,
+                "missing_citations": false,
+                "valid_citation_ids": [],
+                "invalid_citation_ids": [],
+                "uncited_claims": [],
+                "is_valid": true,
+                "generation_status": "citation_retry_failed",
+                "rejected_answer": "I cannot provide weather forecasts. Is there anything else I can help you with? [S1]",
+                "rejected_answer_validation": {
+                    "status": "missing",
+                    "has_citations": true,
+                    "citation_required": true,
+                    "missing_citations": true,
+                    "valid_citation_ids": [
+                        "S1"
+                    ],
+                    "invalid_citation_ids": [],
+                    "uncited_claims": [
+                        "Is there anything else I can help you with?"
+                    ],
+                    "is_valid": false
+                }
+            }
+        }
+    ]
+}

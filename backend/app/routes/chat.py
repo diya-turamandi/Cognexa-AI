@@ -16,7 +16,7 @@ from app.services.chat_service import (
     update_session_title
 )
 
-from app.services.llm_service import generate_answer
+from app.services.llm_service import generate_answer_with_citation_validation
 from app.services.context_service import (
     select_context,
     validate_answer_citations,
@@ -105,12 +105,7 @@ async def chat_with_documents(
                 "The uploaded documents do not contain sufficient "
                 "information to answer this question."
             )
-            citation_validation = {
-                "has_citations": False,
-                "valid_citation_ids": [],
-                "invalid_citation_ids": [],
-                "is_valid": True,
-            }
+            citation_validation = validate_answer_citations(answer, sources)
         else:
             selected_source_ids = [
                 source["source_id"]
@@ -119,16 +114,11 @@ async def chat_with_documents(
 
             # 7. GENERATE AI ANSWER USING OLLAMA
 
-            answer = await generate_answer(
+            answer, citation_validation = await generate_answer_with_citation_validation(
                 question=request.question,
                 context=context,
                 history=history,
                 selected_source_ids=selected_source_ids
-            )
-
-            citation_validation = validate_answer_citations(
-                answer,
-                sources
             )
 
         # 8. SAVE USER MESSAGE

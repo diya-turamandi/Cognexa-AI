@@ -99,8 +99,25 @@ class ChatResponse(BaseModel):
     sources: list[dict] = []
 
     citation_validation: dict = {
+        "status": "not_required",
         "has_citations": False,
+        "citation_required": False,
+        "missing_citations": False,
         "valid_citation_ids": [],
         "invalid_citation_ids": [],
+        "uncited_claims": [],
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "citation_validity": None,
+        "factual_claim_count": 0,
+        "cited_claim_count": 0,
+        "citation_coverage": None,
+        "semantic_verification": {
+            "status": "not_performed",
+            "reason": (
+                "Citation validation checks syntax and selected source IDs, "
+                "not whether cited text supports each claim."
+            ),
+        },
         "is_valid": True,
     }

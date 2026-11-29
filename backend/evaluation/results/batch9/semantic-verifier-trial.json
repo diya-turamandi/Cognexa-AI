@@ -1,0 +1,73 @@
+{
+  "model": "qwen2.5:3b",
+  "temperature": 0,
+  "elapsed_seconds": 124.58,
+  "prompt_eval_count": 1631,
+  "eval_count": 237,
+  "expected": [
+    {
+      "id": "paraphrase_supported",
+      "source_id": "S1",
+      "claim": "The resume lists React.js and Tailwind CSS as frontend skills.",
+      "expected": "SUPPORTED"
+    },
+    {
+      "id": "absent_skill",
+      "source_id": "S1",
+      "claim": "The resume lists Go as a programming language.",
+      "expected": "UNSUPPORTED"
+    },
+    {
+      "id": "numeric_support",
+      "source_id": "S4",
+      "claim": "The Yoraa internship included developing at least ten responsive React.js pages.",
+      "expected": "SUPPORTED"
+    },
+    {
+      "id": "numeric_contradiction",
+      "source_id": "S4",
+      "claim": "The Yoraa internship involved developing exactly five responsive React.js pages.",
+      "expected": "CONTRADICTED"
+    },
+    {
+      "id": "wrong_cited_chunk",
+      "source_id": "S1",
+      "claim": "The Yoraa internship ran from July 2025 through September 2025.",
+      "expected": "UNSUPPORTED"
+    }
+  ],
+  "verifier_response": {
+    "results": [
+      {
+        "id": "paraphrase_supported",
+        "source_id": "S1",
+        "verdict": "SUPPORTED",
+        "evidence": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI"
+      },
+      {
+        "id": "absent_skill",
+        "source_id": "S1",
+        "verdict": "UNSUPPORTED",
+        "evidence": ""
+      },
+      {
+        "id": "numeric_support",
+        "source_id": "S4",
+        "verdict": "SUPPORTED",
+        "evidence": "• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces."
+      },
+      {
+        "id": "numeric_contradiction",
+        "source_id": "S4",
+        "verdict": "CONTRADICTED",
+        "evidence": "• Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces."
+      },
+      {
+        "id": "wrong_cited_chunk",
+        "source_id": "S1",
+        "verdict": "UNSUPPORTED",
+        "evidence": ""
+      }
+    ]
+  }
+}

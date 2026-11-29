@@ -1,0 +1,125 @@
+{
+    "total_evaluated_questions": 2,
+    "successful_evaluations": 1,
+    "failed_evaluations": 1,
+    "successful_questions": 1,
+    "failed_questions": 1,
+    "selected_question_ids": [
+        "skills_list",
+        "weather_belagavi_today"
+    ],
+    "selected_metrics": [
+        "faithfulness",
+        "answer_relevancy"
+    ],
+    "metric_counts": {
+        "faithfulness": {
+            "valid_scores": 2,
+            "failed": 0,
+            "excluded": 0,
+            "not_run": 0
+        },
+        "answer_relevancy": {
+            "valid_scores": 2,
+            "failed": 0,
+            "excluded": 0,
+            "not_run": 0
+        },
+        "context_precision": {
+            "valid_scores": 0,
+            "failed": 0,
+            "excluded": 1,
+            "not_run": 1
+        },
+        "context_recall": {
+            "valid_scores": 0,
+            "failed": 0,
+            "excluded": 1,
+            "not_run": 1
+        }
+    },
+    "average_scores": {
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.12335208238968391,
+        "context_precision": null,
+        "context_recall": null
+    },
+    "quality_metrics": {
+        "citation_validity": {
+            "value": 1.0,
+            "valid_citations": 29,
+            "total_citations": 29
+        },
+        "citation_coverage": {
+            "value": 1.0,
+            "cited_claims": 6,
+            "factual_claims": 6
+        },
+        "unsupported_claim_rate": {
+            "value": null,
+            "status": "not_measured",
+            "reason": "The local verifier trial is not sufficient to establish reliable claim-to-cited-chunk entailment. RAGAS faithfulness does not verify that a claim's cited source supports it."
+        },
+        "fallback_rate": {
+            "value": 0.5,
+            "fallback_questions": 1,
+            "total_questions": 2
+        }
+    },
+    "overall_status": "completed_with_errors",
+    "metric_errors": [],
+    "answer_generation_failures": [],
+    "citation_validation_failures": [
+        {
+            "question_id": "weather_belagavi_today",
+            "question": "What is the weather in Belagavi today?",
+            "validation": {
+                "status": "not_required",
+                "has_citations": false,
+                "citation_required": false,
+                "missing_citations": false,
+                "valid_citation_ids": [],
+                "invalid_citation_ids": [],
+                "uncited_claims": [],
+                "citation_count": 0,
+                "valid_citation_count": 0,
+                "citation_validity": null,
+                "factual_claim_count": 0,
+                "cited_claim_count": 0,
+                "citation_coverage": null,
+                "semantic_verification": {
+                    "status": "not_performed",
+                    "reason": "Citation validation checks syntax and selected source IDs, not whether cited text supports each claim."
+                },
+                "is_valid": true,
+                "generation_status": "citation_retry_failed",
+                "rejected_answer": "- The weather in Belagavi is not provided in the document context. [Not Provided]\n- The document context does not mention the current weather in Belagavi. [Not Provided]",
+                "rejected_answer_validation": {
+                    "status": "missing",
+                    "has_citations": false,
+                    "citation_required": true,
+                    "missing_citations": true,
+                    "valid_citation_ids": [],
+                    "invalid_citation_ids": [],
+                    "uncited_claims": [
+                        "The weather in Belagavi is not provided in the document context.",
+                        "[Not Provided]",
+                        "The document context does not mention the current weather in Belagavi.",
+                        "[Not Provided]"
+                    ],
+                    "citation_count": 0,
+                    "valid_citation_count": 0,
+                    "citation_validity": null,
+                    "factual_claim_count": 4,
+                    "cited_claim_count": 0,
+                    "citation_coverage": 0.0,
+                    "semantic_verification": {
+                        "status": "not_performed",
+                        "reason": "Citation validation checks syntax and selected source IDs, not whether cited text supports each claim."
+                    },
+                    "is_valid": false
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "variant": "chat_claim_json_schema",
+    "question_id": "skills_list",
+    "model": "llama3.2",
+    "temperature": 0,
+    "status": "timeout",
+    "timeout_seconds": 300,
+    "error": "httpx.ReadTimeout",
+    "answer": null
+}

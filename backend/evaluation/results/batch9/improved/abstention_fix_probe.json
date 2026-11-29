@@ -1,0 +1,10 @@
+{
+  "question_id": "weather_belagavi_today",
+  "question": "What is the weather in Belagavi today?",
+  "model": "llama3.2",
+  "timeout_seconds": 120,
+  "context_chars": 4017,
+  "execution_time_seconds": 120.916,
+  "status": "failed",
+  "error": "ReadTimeout: "
+}

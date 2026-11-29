@@ -1,0 +1,65 @@
+{
+    "total_evaluated_questions": 7,
+    "successful_evaluations": 6,
+    "failed_evaluations": 1,
+    "successful_questions": 6,
+    "failed_questions": 1,
+    "selected_question_ids": [
+        "short_summary",
+        "weather_belagavi_today",
+        "security_product_vendor",
+        "digital_data_encoding",
+        "vulnerability_assessment_workflow",
+        "cross_document_education_and_system_components",
+        "reasoning_ids_vs_ips"
+    ],
+    "selected_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+    ],
+    "metric_counts": {
+        "faithfulness": {
+            "valid_scores": 6,
+            "failed": 1,
+            "excluded": 0,
+            "not_run": 0
+        },
+        "answer_relevancy": {
+            "valid_scores": 7,
+            "failed": 0,
+            "excluded": 0,
+            "not_run": 0
+        },
+        "context_precision": {
+            "valid_scores": 5,
+            "failed": 0,
+            "excluded": 2,
+            "not_run": 0
+        },
+        "context_recall": {
+            "valid_scores": 5,
+            "failed": 0,
+            "excluded": 2,
+            "not_run": 0
+        }
+    },
+    "average_scores": {
+        "faithfulness": 0.39999999999999997,
+        "answer_relevancy": 0.3042306107766712,
+        "context_precision": 0.7344444444108518,
+        "context_recall": 0.9
+    },
+    "overall_status": "completed_with_errors",
+    "metric_errors": [
+        {
+            "question_id": "vulnerability_assessment_workflow",
+            "question": "Describe the document's vulnerability-assessment workflow from asset and risk prioritization through testing and follow-up.",
+            "metric": "faithfulness",
+            "error": "TimeoutError: TimeoutError()",
+            "execution_time_seconds": 1133.18
+        }
+    ],
+    "answer_generation_failures": []
+}

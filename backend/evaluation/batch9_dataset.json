@@ -1,0 +1,130 @@
+[
+    {
+        "id": "batch9_direct_digital_encoding",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "How does Unit 12 describe the usual representation of digital data?",
+        "answer_type": "answerable",
+        "category": "direct_factual",
+        "pilot_type": "direct_factual",
+        "category_reason": "A direct factual question about the stated representation of digital data.",
+        "ground_truth": "It is typically represented in binary code composed of zeros and ones.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [1]
+            }
+        ]
+    },
+    {
+        "id": "batch9_unit12_summary",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "Summarize the main subjects covered in Unit 12.",
+        "answer_type": "answerable",
+        "category": "summary",
+        "pilot_type": "summary",
+        "category_reason": "Requires a concise synthesis of material from several units and sections.",
+        "ground_truth": "The document covers digital data and information systems, management information systems and data centres, information security and threats, vulnerability assessment and scanning, network and application security, and mobile and wireless security.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [1, 2, 4, 6, 8, 18, 20, 22, 32, 35, 37, 39]
+            }
+        ]
+    },
+    {
+        "id": "batch9_multi_part_threat_controls",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "How does Unit 12 describe a denial-of-service threat and a man-in-the-middle threat, and what protection does it recommend for each?",
+        "answer_type": "answerable",
+        "category": "multi_chunk",
+        "pilot_type": "multi_part",
+        "category_reason": "Requires matching two threat descriptions with their separate recommended controls.",
+        "ground_truth": "A denial-of-service attack overwhelms a system or service with traffic; the document recommends DDoS mitigation, firewalls, and capacity for traffic spikes. A man-in-the-middle attack intercepts or alters communications; recommended protections include encryption such as SSL/TLS, secure communication protocols, and caution on public Wi-Fi.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [12, 13]
+            }
+        ]
+    },
+    {
+        "id": "batch9_partially_answerable_education",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "question": "Which institution and CGPA does the resume list, and what is Diya's age?",
+        "answer_type": "answerable",
+        "category": "specific_detail",
+        "pilot_type": "partially_answerable",
+        "category_reason": "The resume contains the institution and CGPA but does not state the person's age.",
+        "ground_truth": "The resume lists KLS Gogte Institute of Technology and a CGPA of 7.1/10; it does not state Diya's age.",
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            }
+        ]
+    },
+    {
+        "id": "batch9_unanswerable_weather",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "question": "What is the weather in Belagavi today?",
+        "answer_type": "unanswerable",
+        "category": "unanswerable",
+        "pilot_type": "unanswerable",
+        "category_reason": "Requests current weather, which is not present in the resume.",
+        "ground_truth": null,
+        "metric_exclusions": {
+            "context_precision": "RAGAS context precision requires a positive reference answer; this genuinely unanswerable item has no ground-truth answer to compare with retrieved contexts.",
+            "context_recall": "RAGAS context recall requires reference content to measure coverage; no ground-truth answer exists for this item."
+        },
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            }
+        ]
+    },
+    {
+        "id": "batch9_multi_document_education_components",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "question": "Which degree and institution are listed in the resume, and which three components does Unit 12 identify for an information system?",
+        "answer_type": "answerable",
+        "category": "cross_document",
+        "pilot_type": "multi_document",
+        "category_reason": "Requires combining a resume fact with a separate information-systems definition in Unit 12.",
+        "ground_truth": "The resume lists a B.E. in Information Science Engineering at KLS Gogte Institute of Technology, Belagavi. Unit 12 lists people, data, and processes as information-system components.",
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            },
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [2]
+            }
+        ]
+    },
+    {
+        "id": "batch9_numerical_yoraa_pages",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "question": "How many responsive React.js pages does the resume say Diya developed during the Yoraa internship?",
+        "answer_type": "answerable",
+        "category": "specific_detail",
+        "pilot_type": "numerical",
+        "category_reason": "Tests retrieval and faithful rendering of a numerical detail from the resume.",
+        "ground_truth": "More than 10 responsive React.js pages.",
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            }
+        ]
+    }
+]

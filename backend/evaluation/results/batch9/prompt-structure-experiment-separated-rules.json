@@ -1,0 +1,10 @@
+{
+  "variant": "chat_separated_batch8_rules_no_preamble",
+  "question_id": "skills_list",
+  "model": "llama3.2",
+  "temperature": 0,
+  "elapsed_seconds": 171.231,
+  "prompt_eval_count": 1168,
+  "eval_count": 429,
+  "answer": "• problem-solving skills, adaptability, and a strong willingness to learn (S1)\n• Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI (S1)\n• Backend Development: Node.js, Express.js, REST APIs, API Integration (S1)\n• Programming: Python, Java, C, Object-Oriented Programming, Problem Solving (S1)\n• Database: MySQL, MongoDB, Data Handling (S1)\n• AI & Machine Learning: Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy (S1)\n• Developer Tools: Git, GitHub, Postman, Figma, Canva, Salesforce (S1)\n• Public Relations Lead – IEEE Computer Society (IEEE CIS): Coordinate member communication, support event promotion, and contribute to organizational activities (S2)\n• Web Coordinator – ACM Student Chapter: Supported technical workshops and managed the club website (S2)\n• Board Member – CMS (The Change Makers Society): Participated in awareness campaigns, college events, and team activities (S2)\n• Runner-up: Treasure Hunt, Aura 2025 2nd Place: Laser Maze (S2)\n• Final-year Information Science Engineering student with hands-on experience building responsive web applications (S2)\n• Developed academic projects involving REST APIs, AI/ML integrations, real-time booking features, and user-focused interfaces (S2)\n• Interested in Software Developer opportunities (S2)\n• Adapted to new tools, managed multiple responsibilities, and completed assigned tasks within deadlines (S3)\n• Developed a Flask platform with online consultation booking and an AI chatbot (S3)\n• Implemented real-time facial emotion recognition using TensorFlow, OpenCV, and deep learning (S3)\n• Built a React and Flask AI application using Scikit-learn (S3)\n• Developed REST APIs for real-time predictions, mood analysis, trend visualization, and history tracking (S3)\n• Developed a MERN stack application with real-time parking bookings, dynamic slot availability, and an admin dashboard (S3)"
+}

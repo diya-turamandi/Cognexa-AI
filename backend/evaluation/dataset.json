@@ -1,26 +1,613 @@
 [
     {
+        "id": "skills_list",
         "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
-        "question": "list the skills",
+        "question": "List the skills stated in the resume.",
         "answer_type": "answerable",
-        "ground_truth": "Based on the document context, the skills listed by Diya Turamandi are:\n\n**Programming Skills:**\n- Python\n- Java\n- C\n\n**Frontend Skills:**\n- HTML\n- CSS\n- JavaScript\n- React.js\n- Bootstrap\n- Tailwind CSS\n\n**Backend Skills:**\n- Node.js\n- Express.js\n- REST APIs\n- MySQL\n- MongoDB\n\n**Artificial Intelligence/ Machine Learning Skills:**\n- Machine Learning\n- TensorFlow\n- OpenCV\n- Scikit-learn\n- Pandas\n- NumPy\n\n**Developer Tools:**\n- Git\n- GitHub\n- Figma\n- Canva\n- Salesforce."
+        "category": "direct_factual",
+        "category_reason": "Retrieves the specific skills grouped in the resume.",
+        "ground_truth": "The resume lists Python, Java, C, HTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS, Node.js, Express.js, REST APIs, MySQL, MongoDB, Machine Learning, TensorFlow, OpenCV, Scikit-learn, Pandas, NumPy, Git, GitHub, Postman, Figma, Canva, and Salesforce.",
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            }
+        ]
     },
     {
+        "id": "short_summary",
         "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
-        "question": "give short summary",
+        "question": "Summarize the main subjects covered in Unit 12.",
         "answer_type": "answerable",
-        "ground_truth": "Based on the document context, I can provide a summary of the topic.\n\nThe document appears to be related to information security and vulnerability assessment. It outlines various aspects of vulnerability assessment, including compliance checking, reporting and documentation, remediation recommendations, and continuous improvement.\n\nThe document also discusses the importance of digital data and information processing, as well as the components of an information system, including people, data, and processes.\n\nAdditionally, it highlights various mobile application vulnerabilities, such as insecure data storage, insecure communication, and others.\n\nPlease let me know if you would like me to expand on this summary or answer any follow-up questions."
+        "category": "summary",
+        "category_reason": "Requires a concise synthesis of material from several units and sections.",
+        "ground_truth": "The document covers digital data and information systems, management information systems and data centres, information security and threats, vulnerability assessment and scanning, network and application security, and mobile and wireless security.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [1, 2, 4, 6, 8, 18, 20, 22, 32, 35, 37, 39]
+            }
+        ]
     },
     {
+        "id": "weather_belagavi_today",
         "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
         "question": "What is the weather in Belagavi today?",
         "answer_type": "unanswerable",
-        "ground_truth": "The uploaded resume document does not contain weather or location-current-information data."
+        "category": "unanswerable",
+        "category_reason": "Requests current weather, which is not present in the resume.",
+        "ground_truth": null,
+        "metric_exclusions": {
+            "context_precision": "RAGAS context precision requires a positive reference answer; this genuinely unanswerable item has no ground-truth answer to compare with retrieved contexts.",
+            "context_recall": "RAGAS context recall requires reference content to measure coverage; no ground-truth answer exists for this item."
+        },
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            }
+        ]
     },
     {
+        "id": "security_product_vendor",
         "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
-        "question": "What is the name of the document's security product vendor?",
+        "question": "Which single security-product vendor does the vulnerability-assessment document identify?",
         "answer_type": "unanswerable",
-        "ground_truth": "The uploaded vulnerability-assessment document does not identify a security product vendor."
+        "category": "unanswerable",
+        "category_reason": "The document names multiple scanning tools but does not designate one as its security-product vendor.",
+        "ground_truth": null,
+        "metric_exclusions": {
+            "context_precision": "RAGAS context precision requires a positive reference answer; the document does not identify one vendor as the answer.",
+            "context_recall": "RAGAS context recall requires reference content to measure coverage; no ground-truth answer exists for this item."
+        },
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [20]
+            }
+        ]
+    },
+    {
+        "id": "digital_data_encoding",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "How does Unit 12 describe the usual representation of digital data?",
+        "answer_type": "answerable",
+        "category": "direct_factual",
+        "category_reason": "Asks for the document's specific description of digital data representation.",
+        "ground_truth": "It is typically represented in binary code composed of zeros and ones.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [1]
+            }
+        ]
+    },
+    {
+        "id": "digital_vs_analog",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "What distinction does Unit 12 make between digital and analog data?",
+        "answer_type": "answerable",
+        "category": "direct_factual",
+        "category_reason": "Tests retrieval of the document's explicit comparison of two data types.",
+        "ground_truth": "Digital data is represented in discrete binary form, whereas analog data represents information continuously and non-discretely.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [1]
+            }
+        ]
+    },
+    {
+        "id": "information_system_components",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "Which three components of an information system are listed in Unit 12?",
+        "answer_type": "answerable",
+        "category": "direct_factual",
+        "category_reason": "Requires recall of a specific three-item list in the source.",
+        "ground_truth": "People, data, and processes.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [2]
+            }
+        ]
+    },
+    {
+        "id": "transaction_processing_system",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "What work does a Transaction Processing System (TPS) handle?",
+        "answer_type": "answerable",
+        "category": "direct_factual",
+        "category_reason": "Asks for the stated function of a named information-system type.",
+        "ground_truth": "A TPS handles routine, day-to-day transactions and supports operational tasks.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [2, 3]
+            }
+        ]
+    },
+    {
+        "id": "mis_purpose",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "What activities does the document say a Management Information System supports?",
+        "answer_type": "answerable",
+        "category": "direct_factual",
+        "category_reason": "Retrieves the specific operational, tactical, and strategic scope stated for MIS.",
+        "ground_truth": "It provides management-level decision-makers with tools and information to support operational, tactical, and strategic activities in an organization.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [4]
+            }
+        ]
+    },
+    {
+        "id": "information_security_principles",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "What are the first three core principles of information security listed in Unit 12?",
+        "answer_type": "answerable",
+        "category": "direct_factual",
+        "category_reason": "Asks for three explicitly enumerated security principles.",
+        "ground_truth": "Confidentiality, integrity, and availability.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [8]
+            }
+        ]
+    },
+    {
+        "id": "digital_information_summary",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "Briefly summarize how Unit 12 describes digital data and its processing into information.",
+        "answer_type": "answerable",
+        "category": "summary",
+        "category_reason": "Requires a short synthesis of the definitions and processing discussion across adjacent sections.",
+        "ground_truth": "Digital data is encoded information, typically in binary form. Digital systems store, retrieve, manipulate, and transmit data; information processing transforms data into meaningful information that can support decisions and understanding.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [1, 2]
+            }
+        ]
+    },
+    {
+        "id": "vulnerability_assessment_summary",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "Summarize the main activities and follow-up described for vulnerability assessments.",
+        "answer_type": "answerable",
+        "category": "summary",
+        "category_reason": "Combines the assessment, prioritization, testing, remediation, and follow-up themes across the section.",
+        "ground_truth": "The document describes identifying and prioritizing assets and vulnerabilities, assessing risk, using automated scans and manual testing, checking compliance, recommending remediation, adapting assessments to changes, and validating remediation.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [18, 19, 20]
+            }
+        ]
+    },
+    {
+        "id": "network_security_summary",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "Give a concise overview of the network and application security measures covered in Unit 12.",
+        "answer_type": "answerable",
+        "category": "summary",
+        "category_reason": "Requires synthesis of several distinct network and application security sections.",
+        "ground_truth": "The document covers network controls such as firewalls, IDS/IPS, segmentation, wireless security, and network access control, as well as application practices including authentication, encryption, session management, input validation, security headers, API security, and dependency scanning.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [22, 23, 24, 25, 26, 27]
+            }
+        ]
+    },
+    {
+        "id": "mis_functions_across_sections",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "Summarize how the document says MIS collects and uses information, and name two organizational functions it supports.",
+        "answer_type": "answerable",
+        "category": "multi_chunk",
+        "category_reason": "Combines the MIS definition and early functions with the later functions on the following page.",
+        "ground_truth": "MIS gathers data from internal and external sources and processes it into meaningful information for management decisions. Its listed functions include efficient resource allocation, communication facilitation, and security and control; any two of these are acceptable.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [4, 5]
+            }
+        ]
+    },
+    {
+        "id": "data_center_resilience_efficiency",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "Which measures does Unit 12 describe for both data-centre reliability and energy efficiency?",
+        "answer_type": "answerable",
+        "category": "multi_chunk",
+        "category_reason": "Requires retrieving reliability measures and efficiency measures from separate parts of the data-centre section.",
+        "ground_truth": "Reliability measures include redundancy in critical components and backup or recovery systems. Energy-efficiency measures include liquid or free cooling, virtualization and consolidation, and energy-efficient hardware.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [6, 7]
+            }
+        ]
+    },
+    {
+        "id": "threat_controls_across_sections",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "How does Unit 12 describe a denial-of-service threat and a man-in-the-middle threat, and what protection does it recommend for each?",
+        "answer_type": "answerable",
+        "category": "multi_chunk",
+        "category_reason": "Requires matching two threat definitions to their separate recommended controls.",
+        "ground_truth": "A denial-of-service attack overwhelms a system or service with traffic; the document recommends DDoS mitigation, firewalls, and capacity for traffic spikes. A man-in-the-middle attack intercepts or alters communications; recommended protections include encryption such as SSL/TLS, secure communication protocols, and caution on public Wi-Fi.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [12, 13]
+            }
+        ]
+    },
+    {
+        "id": "vulnerability_assessment_workflow",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "Describe the document's vulnerability-assessment workflow from asset and risk prioritization through testing and follow-up.",
+        "answer_type": "answerable",
+        "category": "multi_chunk",
+        "category_reason": "Requires combining the assessment sequence and later adaptation, remediation, and validation material.",
+        "ground_truth": "Prioritize important assets, assess the impact and likelihood of vulnerabilities, use scheduled automated scanning and expert manual testing, and follow up with remediation, adaptation to changes, and post-remediation validation.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [18, 19]
+            }
+        ]
+    },
+    {
+        "id": "web_application_defense_summary",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "What layered application-security practices does Unit 12 recommend for protecting data and reducing common vulnerabilities?",
+        "answer_type": "answerable",
+        "category": "multi_chunk",
+        "category_reason": "Synthesizes practices from the application-security section across multiple chunks.",
+        "ground_truth": "The document recommends strong authentication and authorization, encryption of sensitive data in transit and at rest, secure session management, input validation and sanitization, security headers, API security, and dependency scanning.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [26, 27]
+            }
+        ]
+    },
+    {
+        "id": "mobile_security_summary",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "Summarize the mobile-application and device risks described in Unit 12 and give examples of its recommended protections.",
+        "answer_type": "answerable",
+        "category": "multi_chunk",
+        "category_reason": "Requires combining mobile vulnerability examples with later device-management recommendations.",
+        "ground_truth": "The document describes risks including insecure data storage, outdated software, vulnerable third-party libraries, unintended data leakage, and device fragmentation. It recommends encryption, security updates, device-management controls such as MDM, and strong authentication.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [35, 36, 39, 40]
+            }
+        ]
+    },
+    {
+        "id": "cross_document_education_and_system_components",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "question": "Which degree and institution are listed in the resume, and which three components does Unit 12 identify for an information system?",
+        "answer_type": "answerable",
+        "category": "cross_document",
+        "category_reason": "Requires retrieving one personal education fact from the resume and a separate three-part definition from Unit 12.",
+        "ground_truth": "The resume lists a B.E. in Information Science Engineering at KLS Gogte Institute of Technology, Belagavi. Unit 12 lists people, data, and processes as information-system components.",
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            },
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [2]
+            }
+        ]
+    },
+    {
+        "id": "cross_document_internship_and_mis",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "question": "What date range does the resume give for the Yoraa internship, and which three resource types does Unit 12 say MIS helps allocate efficiently?",
+        "answer_type": "answerable",
+        "category": "cross_document",
+        "category_reason": "Combines the resume's internship dates with the separate MIS resource-allocation detail.",
+        "ground_truth": "The Yoraa internship ran from July 2025 to September 2025. Unit 12 names financial, human, and technological resources.",
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            },
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [5]
+            }
+        ]
+    },
+    {
+        "id": "cross_document_project_and_device_management",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "question": "Which resume project uses real-time facial emotion recognition, and which two actions does Unit 12 say mobile device management can perform?",
+        "answer_type": "answerable",
+        "category": "cross_document",
+        "category_reason": "Requires identifying the resume project and combining it with a separate document's MDM actions.",
+        "ground_truth": "The project is Heal Minds. Unit 12 says MDM can configure device settings and remotely wipe lost or stolen devices; it also lists other management actions.",
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            },
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [40]
+            }
+        ]
+    },
+    {
+        "id": "reasoning_ids_vs_ips",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "A security control should monitor activity and alert administrators but should not itself block detected threats. Which system matches that role, and how does its counterpart differ?",
+        "answer_type": "answerable",
+        "category": "reasoning",
+        "category_reason": "Applies the document's stated difference between detection and prevention to a described requirement.",
+        "ground_truth": "An IDS matches the monitoring-and-alerting role. An IPS differs by actively blocking or preventing detected malicious activity.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [22, 28, 32]
+            }
+        ]
+    },
+    {
+        "id": "reasoning_scan_strategy",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "An assessment needs regular detection of known vulnerabilities as an environment changes, while also finding issues automated tools may miss. Which two assessment methods from Unit 12 fit these needs?",
+        "answer_type": "answerable",
+        "category": "reasoning",
+        "category_reason": "Maps two stated assessment needs to the corresponding automated and manual methods.",
+        "ground_truth": "Use regular scheduled automated vulnerability scans to identify known issues and account for changes, alongside expert manual testing to find vulnerabilities automated tools may miss.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [18, 19]
+            }
+        ]
+    },
+    {
+        "id": "reasoning_access_control_model",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "Which access-control model associates permissions with job roles, and which model makes decisions using user, resource, and environmental attributes?",
+        "answer_type": "answerable",
+        "category": "reasoning",
+        "category_reason": "Distinguishes two access-control models using the criteria given in the source.",
+        "ground_truth": "Role-Based Access Control (RBAC) associates permissions with job roles. Attribute-Based Access Control (ABAC) uses attributes of the user, resource, and environment.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [13, 14]
+            }
+        ]
+    },
+    {
+        "id": "reasoning_remote_access",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "A remote user needs an encrypted connection to a private network. Which solution and one tunnelling protocol described in Unit 12 meet that need, and how does the document characterize PPTP?",
+        "answer_type": "answerable",
+        "category": "reasoning",
+        "category_reason": "Applies the VPN definition and compares protocol properties stated in the source.",
+        "ground_truth": "A VPN provides a secure, encrypted tunnel to a private network. IPsec is one suitable protocol because it authenticates and encrypts IP packets; PPTP is described as older and less secure than IPsec and SSL/TLS.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [28]
+            }
+        ]
+    },
+    {
+        "id": "reasoning_lost_mobile_device",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "Based on Unit 12, what two controls can reduce exposure if a mobile device containing sensitive data is lost?",
+        "answer_type": "answerable",
+        "category": "reasoning",
+        "category_reason": "Combines the identified risk of exposed mobile data with the document's device-management safeguards.",
+        "ground_truth": "Encrypt sensitive data on the device and use MDM to manage device security and remotely wipe a lost or stolen device.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [39, 40]
+            }
+        ]
+    },
+    {
+        "id": "cve_identifier_absent",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "Which CVE identifier does Unit 12 assign to the vulnerabilities it discusses?",
+        "answer_type": "unanswerable",
+        "category": "unanswerable",
+        "category_reason": "The source discusses vulnerability types but contains no CVE identifier.",
+        "ground_truth": null,
+        "metric_exclusions": {
+            "context_precision": "RAGAS context precision requires a positive reference answer; no CVE identifier is supplied as a ground truth.",
+            "context_recall": "RAGAS context recall requires reference content to measure coverage; no CVE identifier exists in the source."
+        },
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+            }
+        ]
+    },
+    {
+        "id": "cvss_score_absent",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "What CVSS score is assigned to a vulnerability in Unit 12?",
+        "answer_type": "unanswerable",
+        "category": "unanswerable",
+        "category_reason": "The document contains no CVSS score or scored vulnerability record.",
+        "ground_truth": null,
+        "metric_exclusions": {
+            "context_precision": "RAGAS context precision requires a positive reference answer; the source assigns no CVSS score.",
+            "context_recall": "RAGAS context recall requires reference content to measure coverage; no CVSS score exists in the source."
+        },
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+            }
+        ]
+    },
+    {
+        "id": "unit12_author_absent",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "What person is named as the author of Unit 12?",
+        "answer_type": "unanswerable",
+        "category": "unanswerable",
+        "category_reason": "The processed document text contains no author attribution.",
+        "ground_truth": null,
+        "metric_exclusions": {
+            "context_precision": "RAGAS context precision requires a positive reference answer; the document provides no author name.",
+            "context_recall": "RAGAS context recall requires reference content to measure coverage; no author name exists in the source."
+        },
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+            }
+        ]
+    },
+    {
+        "id": "resume_yoraa_pages",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "question": "How many responsive React.js pages does the resume say Diya developed during the Yoraa internship?",
+        "answer_type": "answerable",
+        "category": "specific_detail",
+        "category_reason": "Targets a less prominent quantified internship detail.",
+        "ground_truth": "More than 10 responsive React.js pages.",
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            }
+        ]
+    },
+    {
+        "id": "resume_heal_minds_technology",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "question": "Which technologies does the resume name for facial emotion recognition in Heal Minds?",
+        "answer_type": "answerable",
+        "category": "specific_detail",
+        "category_reason": "Asks for the particular technologies used in one project rather than a general skills list.",
+        "ground_truth": "The resume names TensorFlow, OpenCV, and deep learning.",
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            }
+        ]
+    },
+    {
+        "id": "resume_personality_predictor_stack",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "question": "Which frontend, backend, and machine-learning library does the resume list for the AI Personality Predictor?",
+        "answer_type": "answerable",
+        "category": "specific_detail",
+        "category_reason": "Retrieves an exact project-specific technology combination.",
+        "ground_truth": "The project uses React and Flask and is built using Scikit-learn.",
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            }
+        ]
+    },
+    {
+        "id": "resume_smart_parking_features",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "question": "Which three features does the resume mention for the Smart Parking Booking System?",
+        "answer_type": "answerable",
+        "category": "specific_detail",
+        "category_reason": "Targets a specific project's less prominent functional details.",
+        "ground_truth": "It includes real-time parking bookings, dynamic slot availability, and an admin dashboard.",
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            }
+        ]
+    },
+    {
+        "id": "resume_leadership_roles",
+        "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+        "question": "Which two student-organization roles does the resume list?",
+        "answer_type": "answerable",
+        "category": "specific_detail",
+        "category_reason": "Retrieves named extracurricular responsibilities rather than technical skills.",
+        "ground_truth": "Public Relations Lead for IEEE Computer Society (IEEE CIS) and Web Coordinator for the ACM Student Chapter.",
+        "source_documents": [
+            {
+                "document_id": "f838dab3-8b6a-4a98-9072-1e6b91cbcccd",
+                "filename": "Diya_Turamandi_Concentrix.pdf",
+                "pages": [1]
+            }
+        ]
+    },
+    {
+        "id": "unit12_cloud_scan_tool",
+        "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+        "question": "Which tools does Unit 12 name for cloud security scanning?",
+        "answer_type": "answerable",
+        "category": "specific_detail",
+        "category_reason": "Targets a specific tool named in the document's cloud-scanning section.",
+        "ground_truth": "The document names CloudSploit, ScoutSuite, and AWS Config.",
+        "source_documents": [
+            {
+                "document_id": "f31ec24a-32c8-4a8c-a480-238e56e45ef7",
+                "filename": "unit12.pdf",
+                "pages": [21]
+            }
+        ]
     }
 ]

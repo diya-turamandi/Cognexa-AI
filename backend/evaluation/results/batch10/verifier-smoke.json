@@ -1,0 +1,176 @@
+{
+  "model": "qwen2.5:3b",
+  "timeout_seconds": 180.0,
+  "batch_size": 4,
+  "annotation_status": "assistant_authored_unreviewed",
+  "is_human_adjudicated": false,
+  "metrics": {
+    "accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0,
+    "false_supported_rate": 0.0,
+    "prediction_rates": {
+      "SUPPORTED": 0.25,
+      "UNSUPPORTED": 0.25,
+      "CONTRADICTED": 0.25,
+      "UNCERTAIN": 0.25
+    },
+    "confusion_matrix": {
+      "SUPPORTED": {
+        "SUPPORTED": 1,
+        "UNSUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 0
+      },
+      "UNSUPPORTED": {
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 1,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 0
+      },
+      "CONTRADICTED": {
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 0,
+        "CONTRADICTED": 1,
+        "UNCERTAIN": 0
+      },
+      "UNCERTAIN": {
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "UNCERTAIN": 1
+      }
+    },
+    "per_class": {
+      "SUPPORTED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "UNSUPPORTED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "CONTRADICTED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "UNCERTAIN": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      }
+    },
+    "scored_examples": 4,
+    "unscored_examples": 0,
+    "annotation_status": "assistant_authored_unreviewed",
+    "is_human_adjudicated": false
+  },
+  "latency": {
+    "total_verification_seconds": 138.64,
+    "completed_example_count": 4,
+    "mean_batch_latency_seconds": 138.63,
+    "answer_generation_latency_seconds": null
+  },
+  "results": [
+    {
+      "id": "supported_paraphrase_frontend",
+      "scenario": "paraphrase",
+      "claim": "Tailwind CSS is one of the resume's frontend skills.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "SUPPORTED",
+      "expected_explanation": "This paraphrases the explicit Frontend Development list.",
+      "predicted_verdict": "SUPPORTED",
+      "verifier_explanation": "The evidence mentions Tailwind CSS as one of the frontend skills.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 34.6575,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "unsupported_wrong_cited_chunk",
+      "scenario": "wrong_source",
+      "claim": "The Yoraa internship ran from July 2025 to September 2025.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "UNSUPPORTED",
+      "expected_explanation": "The claim is true in the available S2 excerpt, but its actual citation is S1, which contains skills rather than internship dates.",
+      "predicted_verdict": "UNSUPPORTED",
+      "verifier_explanation": "The evidence does not provide information about the internship duration.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 34.6575,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "contradicted_cgpa",
+      "scenario": "numeric_contradiction",
+      "claim": "The resume lists a CGPA of 8.1/10.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "CONTRADICTED",
+      "expected_explanation": "The cited value is 7.1/10, which conflicts with 8.1/10.",
+      "predicted_verdict": "CONTRADICTED",
+      "verifier_explanation": "The evidence states a CGPA of 7.1/10, not 8.1/10.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "KLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 - 2027\nCGPA: 7.1/10"
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 34.6575,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "uncertain_exact_ten",
+      "scenario": "ambiguous_numeric",
+      "claim": "The Yoraa internship involved exactly ten responsive React.js pages.",
+      "cited_source_ids": [
+        "S1"
+      ],
+      "expected_verdict": "UNCERTAIN",
+      "expected_explanation": "10+ establishes a lower bound but does not establish that the exact total was ten.",
+      "predicted_verdict": "UNCERTAIN",
+      "verifier_explanation": "The evidence mentions developing 10+ responsive React.js pages, but does not specify the exact number.",
+      "evidence_quotes": [
+        {
+          "source_id": "S1",
+          "quote": "Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces."
+        }
+      ],
+      "verification_status": "completed",
+      "model_used": true,
+      "verification_latency_seconds": 34.6575,
+      "error": null,
+      "correct": true
+    }
+  ]
+}
