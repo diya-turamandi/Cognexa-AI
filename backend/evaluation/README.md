@@ -539,3 +539,215 @@ assistant-authored, unreviewed dataset labels. Do not treat the timed-out
 probe or unit tests as human-grounded reliability evidence. Review model-
 generated claim completeness and citation assignments separately when
 successful local outputs are available.
+
+### Batch 10.3 human-review worksheet
+
+`claim_verification_review.json` is a separate review worksheet. The original
+`claim_verification_dataset.json` remains unchanged. The worksheet reproduces
+all 24 source examples and their assistant-authored provisional labels, breaks
+compound claims into proposed atomic claims, records source spans and cited
+IDs per claim, and includes exact evidence quotes and a rationale. The source
+dataset supplied claims rather than generated answers, so its entries set
+`original_answer` to null instead of presenting the source claim as a generated
+answer. Two additional cases are explicitly marked `synthetic_challenge`; they
+cover a sentence with separately cited supported and contradicted claims and
+an uncited claim.
+
+The audit recommends 18 of the 24 source examples for direct adjudication.
+Five require a reviewer to resolve partial-support or UNSUPPORTED/UNCERTAIN
+boundaries; `uncertain_unknown_source` has no supplied S3 evidence and cannot
+be adjudicated for claim support from this record. The two synthetic cases are
+also ready for review. These are preparation counts, not completed human
+reviews. The Batch 10.4 worksheet still has 29/29 claim statuses `PENDING`
+and every `reviewer_decision` is null. No labels are human ground truth.
+
+The worksheet validator checks source-record preservation, complete and unique
+example/claim IDs, verdict enums, exact claim spans, valid source ID syntax,
+claim-to-citation/evidence mapping, exact quote membership, evidence for
+proposed support/contradiction, and explicit review status/decision metadata.
+These structural checks do not establish that the proposed semantic verdict is
+correct. In particular, a quote match is not entailment. For `UNSUPPORTED`,
+reviewers should distinguish “not established by the cited evidence” from
+“proven false”; use only the IDs attached to a claim and do not treat an
+available but uncited chunk as support.
+
+Review instructions:
+
+1. Review every proposed atomic claim against the exact cited evidence and
+   source span. Correct the split or citation mapping if it does not preserve
+   the original statement.
+2. Select one verdict per claim: `SUPPORTED`, `UNSUPPORTED`,
+   `CONTRADICTED`, or `UNCERTAIN`. Record a concise rationale and exact
+   evidence for support or contradiction. Keep missing or ambiguous evidence
+   distinct from a semantic verdict.
+3. Resolve the flagged examples explicitly. Do not infer the contents of
+   missing source S3, or use uncited S2 to support
+   `unsupported_wrong_cited_chunk`.
+4. Preserve this pending worksheet. Record actual decisions in a separate
+   adjudicated copy, and only then set reviewer identity, review time, review
+   status, and approved verdict. Do not mark any record reviewed merely because
+   it was prepared or checked by an automated validator.
+
+Validate the worksheet and run its focused tests from `backend/`:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.claim_review_dataset
+.\.venv\Scripts\python.exe -m pytest -q test_claim_review_dataset.py test_claim_verification.py
+```
+
+Batch 10.3 validation completed with **40 focused tests and 4 subtests
+passed**; the serial backend suite passed **91 tests and 10 subtests**, with
+zero failures, skips, or errors. The focused run emitted a non-fatal Qdrant
+client destructor warning during Python shutdown after pytest had passed.
+`python -m compileall -q app evaluation`, `python -m pip check`, and
+`git diff --check` passed. No Ollama evaluation was run for this
+review-preparation batch. The worksheet remains pending and is ready for human
+review, not human-adjudicated ground truth.
+
+### Batch 10.4 adjudication workflow
+
+The review worksheet now has an explicit `review_status` on each atomic claim
+and an aggregate status on its example and dataset. `expected_verdict` is an
+assistant-proposed, unreviewed candidate; the original provisional example
+label remains separately recorded as `source_provisional_label`. Each claim
+also records `original_answer_segment` and where it came from. For the 24
+source examples, the source data supplied claims rather than generated
+answers, so these segments are from `source_claim`, not invented answers.
+Synthetic examples use `challenge_answer`.
+
+Allowed review statuses and their meaning:
+
+| Status | Meaning |
+| --- | --- |
+| `PENDING` | No reviewer decision has been recorded; `reviewer_decision` must be null. |
+| `APPROVED` | Reviewer explicitly accepts the proposed verdict; the decision must state the same valid verdict. |
+| `REJECTED` | Reviewer rejects the proposal and records a different, corrected verdict. |
+| `NEEDS_DISCUSSION` | Review is ambiguous or disputed; no semantic verdict is assigned. |
+| `INSUFFICIENT_EVIDENCE` | The reviewer cannot adjudicate from the supplied evidence; no semantic verdict is assigned. |
+
+`NEEDS_DISCUSSION` and `INSUFFICIENT_EVIDENCE` are review outcomes, not
+verdicts. They must not be changed into `UNCERTAIN` automatically. Technical
+evaluation failures and timeouts remain only in evaluation result records and
+must never be entered as review statuses. The `case_classification` field
+separates ambiguous cases, the missing-S3 evidence-mapping issue, ordinary
+adjudication candidates, and synthetic challenges.
+
+#### Reviewer procedure
+
+1. Copy the pending worksheet so the prepared baseline stays intact:
+
+   ```powershell
+   Copy-Item evaluation\claim_verification_review.json `
+     evaluation\claim_verification_review_adjudication.json
+   ```
+
+2. Review every claim independently. It is atomic only if it expresses one
+   independently checkable proposition. Split coordinated facts, preserve
+   negation, numbers, dates, named entities, and qualifiers, and do not drop
+   any part of the original segment. If a safe split is unclear, use
+   `NEEDS_DISCUSSION`.
+3. Use only evidence belonging to the claim's cited source IDs. With multiple
+   citations, record each relevant source separately; the combined evidence
+   must support the complete claim. Do not use an available but uncited chunk
+   to repair a wrong citation.
+4. Apply the verdicts consistently:
+   - `SUPPORTED`: cited text entails the complete claim, including its scope,
+     quantities, dates, and qualifiers.
+   - `CONTRADICTED`: cited text directly conflicts with the claim.
+   - `UNSUPPORTED`: cited text does not establish the claim; this does not
+     prove the claim false elsewhere.
+   - `UNCERTAIN`: the cited evidence is partial, ambiguous, or does not settle
+     the claim. If no usable evidence was supplied for adjudication, record
+     `INSUFFICIENT_EVIDENCE` as the review status instead.
+5. To approve, set `review_status` to `APPROVED` and fill `reviewer_decision`
+   with `action: "APPROVE"`, the same verdict as `expected_verdict`, reviewer
+   identity, timezone-aware ISO 8601 `reviewed_at`, rationale, notes, and exact
+   quoted evidence for `SUPPORTED`/`CONTRADICTED`.
+6. To reject a proposal, use `REJECTED`, `action: "REJECT"`, and a corrected
+   verdict different from `expected_verdict`. For unresolved ambiguity use
+   `NEEDS_DISCUSSION` and a null verdict; for evidence that cannot be assessed
+   use `INSUFFICIENT_EVIDENCE` and a null verdict. Both require reviewer
+   identity, timestamp, rationale, and notes.
+7. Keep each example's aggregate `review_status` and the dataset aggregate in
+   sync with its claim statuses. The validator rejects stale summaries,
+   missing decisions, invalid verdicts, non-existent evidence sources, and
+   non-verbatim quotes. It also checks that the original provisional labels
+   still match the unchanged source dataset.
+
+Aggregate status gives `PENDING` precedence while any claim is pending,
+followed by `NEEDS_DISCUSSION`, `INSUFFICIENT_EVIDENCE`, `REJECTED`, and then
+`APPROVED`. A rejected claim means the proposal was not accepted; its corrected
+verdict is what the reviewed export evaluates.
+
+An example reviewer decision has this shape:
+
+```json
+{
+  "action": "APPROVE",
+  "verdict": "SUPPORTED",
+  "evidence": [
+    {
+      "source_id": "S1",
+      "relation": "supports",
+      "quote": "Programming: Python",
+      "note": "The cited excerpt explicitly lists Python."
+    }
+  ],
+  "rationale": "The evidence entails the complete atomic claim.",
+  "reviewer": "reviewer name or assigned ID",
+  "reviewed_at": "2026-11-29T12:00:00+00:00",
+  "notes": "Any additional reviewer context."
+}
+```
+
+#### Validate and export
+
+Run the worksheet validator and focused tests from `backend/`:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.claim_review_dataset `
+  --review evaluation\claim_verification_review_adjudication.json
+.\.venv\Scripts\python.exe -m pytest -q test_claim_review_dataset.py test_claim_verification.py
+```
+
+Export only after every claim is `APPROVED` or `REJECTED` and has a valid
+reviewer decision:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.claim_review_dataset `
+  --review evaluation\claim_verification_review_adjudication.json `
+  --export-reviewed evaluation\reviewed_datasets\batch10-claim-verification-adjudicated.json
+```
+
+Export refuses pending, discussion, or insufficient-evidence claims; refuses
+to overwrite the source or review worksheet; refuses existing output files;
+and refuses destinations under `evaluation/results/`. It writes a separate
+dataset with each human verdict as `expected_verdict`, preserves original and
+atomic provisional labels under `provisional_labels`, and includes reviewer
+identity, timestamp, notes, evidence, and review status. The evaluator accepts
+this explicit `human_adjudicated` provenance and carries it into metrics and
+result metadata; use a new results path for any later run, for example
+`evaluation/results/batch10-human-reviewed/`. Draft-label results remain
+marked `assistant_authored_unreviewed`.
+
+The current worksheet still has **29/29 claims `PENDING`**. No human decision
+was entered and no reviewed dataset was exported. The exporter is structurally
+safe, but software validation cannot authenticate that a real human supplied
+the reviewer identity or decision. Actual human inspection and sign-off are
+still required before a human-adjudicated dataset exists.
+
+Batch 10.4 validation run:
+
+- `.\.venv\Scripts\python.exe -m evaluation.claim_review_dataset` — passed;
+  26 examples, 29 claims, all 29 `PENDING`.
+- `.\.venv\Scripts\python.exe -m pytest -q test_claim_review_dataset.py test_claim_verification.py`
+  — **39 passed, 4 subtests passed**.
+- `.\.venv\Scripts\python.exe -m pytest -q` — **98 passed, 10 subtests
+  passed**; no failures, skips, or errors. This was the full serial backend
+  suite.
+- `.\.venv\Scripts\python.exe -m compileall -q app evaluation` — passed.
+- `.\.venv\Scripts\python.exe -m pip check` — passed; no broken requirements.
+- `git diff --check` — passed.
+
+No Ollama evaluation was run. The review worksheet remains a pending
+adjudication aid, not ground truth, and no reviewed dataset was exported.

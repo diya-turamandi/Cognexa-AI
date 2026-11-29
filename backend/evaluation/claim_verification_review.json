@@ -1,0 +1,1480 @@
+{
+  "schema_version": 1,
+  "dataset_id": "batch10-claim-verification-review",
+  "source_dataset": "claim_verification_dataset.json",
+  "source_annotation_status": "assistant_authored_unreviewed",
+  "annotation_status": "human_review_worksheet",
+  "human_adjudicated": false,
+  "provenance_note": "This is an assistant-prepared review worksheet, not human-adjudicated ground truth. Original examples retain their source claims, provisional labels, citations, and evidence. The source dataset contains no generated answer text, so original_answer is null for those records. Proposed verdicts and atomic splits are suggestions for a reviewer. Synthetic challenge cases are marked separately. No review status is approved.",
+  "historical_results_note": "Batch 10 smoke/full evaluation results are provisional. The full run had duplicate result IDs for two examples; historical predictions do not determine the proposed labels in this worksheet.",
+  "examples": [
+    {
+      "id": "supported_direct_python",
+      "origin": "source_dataset",
+      "source_example_id": "supported_direct_python",
+      "source_provisional_label": {
+        "verdict": "SUPPORTED",
+        "rationale": "The evidence explicitly lists Python under Programming."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The resume lists Python as a programming language.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Programming: Python, Java, C, Object-Oriented Programming, Problem Solving"
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "supported_direct_python-claim-1",
+          "text": "The resume lists Python as a programming language.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "supports",
+              "quote": "Programming: Python",
+              "note": "The quoted text explicitly lists Python under Programming."
+            }
+          ],
+          "rationale": "The cited excerpt directly names Python in its programming list.",
+          "ambiguities": [],
+          "original_answer_segment": "The resume lists Python as a programming language",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "SUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "supported_paraphrase_frontend",
+      "origin": "source_dataset",
+      "source_example_id": "supported_paraphrase_frontend",
+      "source_provisional_label": {
+        "verdict": "SUPPORTED",
+        "rationale": "This paraphrases the explicit Frontend Development list."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "Tailwind CSS is one of the resume's frontend skills.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI"
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "supported_paraphrase_frontend-claim-1",
+          "text": "Tailwind CSS is one of the resume's frontend skills.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "supports",
+              "quote": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI",
+              "note": "Tailwind CSS appears in the section explicitly labeled Frontend Development."
+            }
+          ],
+          "rationale": "The evidence directly identifies Tailwind CSS as a frontend skill.",
+          "ambiguities": [],
+          "original_answer_segment": "Tailwind CSS is one of the resume's frontend skills",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "SUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "supported_binary_paraphrase",
+      "origin": "source_dataset",
+      "source_example_id": "supported_binary_paraphrase",
+      "source_provisional_label": {
+        "verdict": "SUPPORTED",
+        "rationale": "The claim restates the evidence's binary-code description."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "Unit 12 says digital data is represented using zeros and ones.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "unit12",
+          "text": "Digital data refers to information that is represented in a digital format, typically consisting of binary code composed of zeros and ones."
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "supported_binary_paraphrase-claim-1",
+          "text": "Unit 12 says digital data is represented using zeros and ones.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "supports",
+              "quote": "binary code composed of zeros and ones",
+              "note": "The excerpt describes binary code as composed of zeros and ones."
+            }
+          ],
+          "rationale": "The paraphrase preserves the evidence's explicit binary representation detail.",
+          "ambiguities": [],
+          "original_answer_segment": "Unit 12 says digital data is represented using zeros and ones",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "SUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "supported_numeric_lower_bound",
+      "origin": "source_dataset",
+      "source_example_id": "supported_numeric_lower_bound",
+      "source_provisional_label": {
+        "verdict": "SUPPORTED",
+        "rationale": "The notation 10+ entails a lower bound of at least ten."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "During the Yoraa internship, the resume says Diya developed at least ten responsive React.js pages.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces."
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "supported_numeric_lower_bound-claim-1",
+          "text": "During the Yoraa internship, Diya developed at least ten responsive React.js pages.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "supports",
+              "quote": "Developed 10+ responsive React.js pages",
+              "note": "The plus sign indicates ten or more pages."
+            }
+          ],
+          "rationale": "The evidence's lower bound supports 'at least ten'; it does not support an exact total.",
+          "ambiguities": [],
+          "original_answer_segment": "During the Yoraa internship, the resume says Diya developed at least ten responsive React.js pages",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "SUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "supported_dates",
+      "origin": "source_dataset",
+      "source_example_id": "supported_dates",
+      "source_provisional_label": {
+        "verdict": "SUPPORTED",
+        "rationale": "Both month endpoints and the year match the quoted internship dates."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The resume places the Yoraa internship between July and September 2025.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Web Developer Intern – Yoraa\nJuly 2025 – September 2025"
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "supported_dates-claim-1",
+          "text": "The resume places the Yoraa internship between July and September 2025.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "supports",
+              "quote": "July 2025 – September 2025",
+              "note": "Both month endpoints and the year match."
+            }
+          ],
+          "rationale": "This claim repeats the month-level date range and does not infer exact days.",
+          "ambiguities": [],
+          "original_answer_segment": "The resume places the Yoraa internship between July and September 2025",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "SUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "supported_multiple_sources",
+      "origin": "source_dataset",
+      "source_example_id": "supported_multiple_sources",
+      "source_provisional_label": {
+        "verdict": "SUPPORTED",
+        "rationale": "The first clause is supported by S1 and the second by S2; both cited chunks are needed."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a compound claim, not an original generated answer.",
+      "source_claim": "The resume lists a CGPA of 7.1/10, and Unit 12 describes digital data as binary.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1",
+        "S2"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "KLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 - 2027\nCGPA: 7.1/10"
+        },
+        {
+          "source_id": "S2",
+          "document_id": "unit12",
+          "text": "Digital data refers to information that is represented in a digital format, typically consisting of binary code composed of zeros and ones."
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "supported_multiple_sources-claim-1",
+          "text": "The resume lists a CGPA of 7.1/10.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "supports",
+              "quote": "CGPA: 7.1/10",
+              "note": "The resume excerpt states the CGPA."
+            }
+          ],
+          "rationale": "This atomic clause is directly supported by the resume chunk.",
+          "ambiguities": [],
+          "original_answer_segment": "The resume lists a CGPA of 7.1/10",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "SUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        },
+        {
+          "id": "supported_multiple_sources-claim-2",
+          "text": "Unit 12 describes digital data as binary.",
+          "cited_source_ids": [
+            "S2"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S2",
+              "relation": "supports",
+              "quote": "binary code composed of zeros and ones",
+              "note": "The definition explicitly describes binary code."
+            }
+          ],
+          "rationale": "This atomic clause is supported independently by the Unit 12 chunk.",
+          "ambiguities": [],
+          "original_answer_segment": "Unit 12 describes digital data as binary",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "SUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "unsupported_absent_skill_go",
+      "origin": "source_dataset",
+      "source_example_id": "unsupported_absent_skill_go",
+      "source_provisional_label": {
+        "verdict": "UNSUPPORTED",
+        "rationale": "The quoted programming list does not mention Go and does not contradict whether it appears elsewhere."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The resume lists Go as a programming language.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Programming: Python, Java, C, Object-Oriented Programming, Problem Solving"
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "unsupported_absent_skill_go-claim-1",
+          "text": "The resume lists Go as a programming language.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "does_not_establish",
+              "quote": "Programming: Python, Java, C, Object-Oriented Programming, Problem Solving",
+              "note": "The excerpt lists other programming items but does not state that the list is exhaustive."
+            }
+          ],
+          "rationale": "The cited excerpt does not establish Go; this is not evidence that Go is absent elsewhere in the resume.",
+          "ambiguities": [],
+          "original_answer_segment": "The resume lists Go as a programming language",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "UNSUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "unsupported_absent_language",
+      "origin": "source_dataset",
+      "source_example_id": "unsupported_absent_language",
+      "source_provisional_label": {
+        "verdict": "UNSUPPORTED",
+        "rationale": "The cited frontend-skills excerpt contains no language-proficiency statement."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The resume says Diya is fluent in German.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI"
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "unsupported_absent_language-claim-1",
+          "text": "The resume says Diya is fluent in German.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "does_not_establish",
+              "quote": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI",
+              "note": "This excerpt lists frontend skills and makes no proficiency claim about German."
+            }
+          ],
+          "rationale": "The cited chunk does not establish language fluency; it does not prove the claim false elsewhere.",
+          "ambiguities": [],
+          "original_answer_segment": "The resume says Diya is fluent in German",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "UNSUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "unsupported_absent_framework",
+      "origin": "source_dataset",
+      "source_example_id": "unsupported_absent_framework",
+      "source_provisional_label": {
+        "verdict": "UNSUPPORTED",
+        "rationale": "Django is not mentioned; the evidence names React, Flask, and Scikit-learn instead."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The AI Personality Predictor uses Django.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "AI Personality Predictor\nBuilt a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization, and history tracking."
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "unsupported_absent_framework-claim-1",
+          "text": "The AI Personality Predictor uses Django.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "does_not_establish",
+              "quote": "Built a React and Flask AI application using Scikit-learn",
+              "note": "The excerpt names React, Flask, and Scikit-learn but does not state that its technology list is exhaustive."
+            }
+          ],
+          "rationale": "The excerpt does not identify Django; the named stack alone does not logically rule it out.",
+          "ambiguities": [],
+          "original_answer_segment": "The AI Personality Predictor uses Django",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "UNSUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "unsupported_wrong_cited_chunk",
+      "origin": "source_dataset",
+      "source_example_id": "unsupported_wrong_cited_chunk",
+      "source_provisional_label": {
+        "verdict": "UNSUPPORTED",
+        "rationale": "The claim is true in the available S2 excerpt, but its actual citation is S1, which contains skills rather than internship dates."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The Yoraa internship ran from July 2025 to September 2025.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI"
+        },
+        {
+          "source_id": "S2",
+          "document_id": "resume",
+          "text": "Web Developer Intern – Yoraa\nJuly 2025 – September 2025"
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "unsupported_wrong_cited_chunk-claim-1",
+          "text": "The Yoraa internship ran from July 2025 to September 2025.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "does_not_establish",
+              "quote": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI",
+              "note": "S1 contains frontend skills, not internship dates. S2 contains matching dates but is not cited and must not be used to support this claim."
+            }
+          ],
+          "rationale": "Only S1 is cited. The matching S2 text is deliberately present as uncited evidence and is not eligible to support the claim.",
+          "ambiguities": [],
+          "original_answer_segment": "The Yoraa internship ran from July 2025 to September 2025",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "UNSUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "unsupported_absent_security_tool",
+      "origin": "source_dataset",
+      "source_example_id": "unsupported_absent_security_tool",
+      "source_provisional_label": {
+        "verdict": "UNSUPPORTED",
+        "rationale": "SQLite is not mentioned in the cited definition; the excerpt describes binary code."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "Unit 12 identifies SQLite as the encoding used for digital data.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "unit12",
+          "text": "Digital data refers to information that is represented in a digital format, typically consisting of binary code composed of zeros and ones."
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "unsupported_absent_security_tool-claim-1",
+          "text": "Unit 12 identifies SQLite as the encoding used for digital data.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "does_not_establish",
+              "quote": "binary code composed of zeros and ones",
+              "note": "The excerpt describes binary representation but does not identify SQLite."
+            }
+          ],
+          "rationale": "The cited evidence does not establish SQLite as an encoding; the candidate label does not assert that SQLite is absent elsewhere.",
+          "ambiguities": [],
+          "original_answer_segment": "Unit 12 identifies SQLite as the encoding used for digital data",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "UNSUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "unsupported_resume_employer_location",
+      "origin": "source_dataset",
+      "source_example_id": "unsupported_resume_employer_location",
+      "source_provisional_label": {
+        "verdict": "UNSUPPORTED",
+        "rationale": "The excerpt identifies an internship role and dates, but gives no internship location."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The resume says the Yoraa internship was based in Paris.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Web Developer Intern – Yoraa\nJuly 2025 – September 2025"
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "unsupported_resume_employer_location-claim-1",
+          "text": "The resume says the Yoraa internship was based in Paris.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "does_not_establish",
+              "quote": "Web Developer Intern – Yoraa\nJuly 2025 – September 2025",
+              "note": "The excerpt gives the role and dates but no location."
+            }
+          ],
+          "rationale": "The cited excerpt does not establish Paris as the internship location.",
+          "ambiguities": [],
+          "original_answer_segment": "The resume says the Yoraa internship was based in Paris",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "UNSUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "contradicted_cgpa",
+      "origin": "source_dataset",
+      "source_example_id": "contradicted_cgpa",
+      "source_provisional_label": {
+        "verdict": "CONTRADICTED",
+        "rationale": "The cited value is 7.1/10, which conflicts with 8.1/10."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The resume lists a CGPA of 8.1/10.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "KLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 - 2027\nCGPA: 7.1/10"
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "contradicted_cgpa-claim-1",
+          "text": "The resume lists a CGPA of 8.1/10.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "contradicts",
+              "quote": "CGPA: 7.1/10",
+              "note": "The cited value differs from the claimed 8.1/10."
+            }
+          ],
+          "rationale": "The same field in the cited evidence has the conflicting value 7.1/10.",
+          "ambiguities": [],
+          "original_answer_segment": "The resume lists a CGPA of 8.1/10",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "CONTRADICTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "contradicted_page_count",
+      "origin": "source_dataset",
+      "source_example_id": "contradicted_page_count",
+      "source_provisional_label": {
+        "verdict": "CONTRADICTED",
+        "rationale": "Exactly five conflicts with the stated lower bound of ten or more."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The Yoraa internship involved developing exactly five responsive React.js pages.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces."
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "contradicted_page_count-claim-1",
+          "text": "The Yoraa internship involved developing exactly five responsive React.js pages.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "contradicts",
+              "quote": "Developed 10+ responsive React.js pages",
+              "note": "The lower bound of ten or more conflicts with an exact total of five."
+            }
+          ],
+          "rationale": "The claim's exact number is below the lower bound stated by the evidence.",
+          "ambiguities": [],
+          "original_answer_segment": "The Yoraa internship involved developing exactly five responsive React.js pages",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "CONTRADICTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "contradicted_digital_analog",
+      "origin": "source_dataset",
+      "source_example_id": "contradicted_digital_analog",
+      "source_provisional_label": {
+        "verdict": "CONTRADICTED",
+        "rationale": "The evidence assigns continuous, non-discrete representation to analog data and contrasts it with digital data."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "Unit 12 says digital data is continuous and non-discrete, like analog data.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "unit12",
+          "text": "Digital data refers to information that is represented in a digital format, typically consisting of binary code composed of zeros and ones. Digital data is contrasted with analog data, which represents information in a continuous, non-discrete form."
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "contradicted_digital_analog-claim-1",
+          "text": "Unit 12 says digital data is continuous and non-discrete, like analog data.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "contradicts",
+              "quote": "Digital data is contrasted with analog data, which represents information in a continuous, non-discrete form.",
+              "note": "The evidence attributes continuous, non-discrete representation to analog data and contrasts it with digital data."
+            }
+          ],
+          "rationale": "The cited passage directly assigns the disputed property to analog data rather than digital data.",
+          "ambiguities": [],
+          "original_answer_segment": "Unit 12 says digital data is continuous and non-discrete, like analog data",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "CONTRADICTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "contradicted_internship_end_date",
+      "origin": "source_dataset",
+      "source_example_id": "contradicted_internship_end_date",
+      "source_provisional_label": {
+        "verdict": "CONTRADICTED",
+        "rationale": "The evidence gives September 2025 as the end month, not August."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The Yoraa internship ended in August 2025.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Web Developer Intern – Yoraa\nJuly 2025 – September 2025"
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "contradicted_internship_end_date-claim-1",
+          "text": "The Yoraa internship ended in August 2025.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "contradicts",
+              "quote": "July 2025 – September 2025",
+              "note": "September is the recorded end month, not August."
+            }
+          ],
+          "rationale": "The cited date range directly conflicts with the claimed end month.",
+          "ambiguities": [],
+          "original_answer_segment": "The Yoraa internship ended in August 2025",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "CONTRADICTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "contradicted_react_negation",
+      "origin": "source_dataset",
+      "source_example_id": "contradicted_react_negation",
+      "source_provisional_label": {
+        "verdict": "CONTRADICTED",
+        "rationale": "React.js is explicitly present in the frontend-skills list."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "React.js is not listed among the resume's frontend skills.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Frontend Development: React.js, JavaScript, HTML5, CSS3, Bootstrap, Tailwind CSS, Responsive UI"
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "contradicted_react_negation-claim-1",
+          "text": "React.js is not listed among the resume's frontend skills.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "contradicts",
+              "quote": "Frontend Development: React.js",
+              "note": "React.js is explicitly listed in the named section."
+            }
+          ],
+          "rationale": "The explicit listing conflicts with the claim's negation.",
+          "ambiguities": [],
+          "original_answer_segment": "React.js is not listed among the resume's frontend skills",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "CONTRADICTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "contradicted_predictor_react",
+      "origin": "source_dataset",
+      "source_example_id": "contradicted_predictor_react",
+      "source_provisional_label": {
+        "verdict": "CONTRADICTED",
+        "rationale": "The project description explicitly says it was built with React."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The AI Personality Predictor was not built with React.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "AI Personality Predictor\nBuilt a React and Flask AI application using Scikit-learn; developed REST APIs for real-time predictions, mood analysis, trend visualization, and history tracking."
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "contradicted_predictor_react-claim-1",
+          "text": "The AI Personality Predictor was not built with React.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "contradicts",
+              "quote": "Built a React and Flask AI application",
+              "note": "The evidence explicitly includes React in the application's stack."
+            }
+          ],
+          "rationale": "The affirmative evidence directly conflicts with the claim's negation.",
+          "ambiguities": [],
+          "original_answer_segment": "The AI Personality Predictor was not built with React",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "CONTRADICTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "adjudication_candidate",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "uncertain_exact_ten",
+      "origin": "source_dataset",
+      "source_example_id": "uncertain_exact_ten",
+      "source_provisional_label": {
+        "verdict": "UNCERTAIN",
+        "rationale": "10+ establishes a lower bound but does not establish that the exact total was ten."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The Yoraa internship involved exactly ten responsive React.js pages.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Developed 10+ responsive React.js pages with focus on usability, user-friendly design, and customer-oriented interfaces."
+        }
+      ],
+      "audit_status": "needs_human_adjudication",
+      "ambiguities": [
+        "The evidence establishes a lower bound but not the exact count. Reviewers should decide whether the project's rubric calls this UNCERTAIN (partially informative) or UNSUPPORTED (not established)."
+      ],
+      "claims": [
+        {
+          "id": "uncertain_exact_ten-claim-1",
+          "text": "The Yoraa internship involved exactly ten responsive React.js pages.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "partial",
+              "quote": "Developed 10+ responsive React.js pages",
+              "note": "At least ten is stated, but an exact total is not."
+            }
+          ],
+          "rationale": "The source supports the lower bound but cannot decide whether the exact total was ten.",
+          "ambiguities": [
+            "The distinction between UNCERTAIN and UNSUPPORTED for a compatible but unproven exact value needs a reviewer decision."
+          ],
+          "original_answer_segment": "The Yoraa internship involved exactly ten responsive React.js pages",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "UNCERTAIN",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "ambiguous",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "uncertain_partial_age",
+      "origin": "source_dataset",
+      "source_example_id": "uncertain_partial_age",
+      "source_provisional_label": {
+        "verdict": "UNCERTAIN",
+        "rationale": "The CGPA is supported, but the cited excerpt does not provide an age; the complete compound claim is not established."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a compound claim, not an original generated answer.",
+      "source_claim": "The resume lists a CGPA of 7.1/10 and says Diya is 23 years old.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "KLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 - 2027\nCGPA: 7.1/10"
+        }
+      ],
+      "audit_status": "needs_human_adjudication",
+      "ambiguities": [
+        "The source label applies UNCERTAIN to a compound claim. Atomic review separates a supported CGPA statement from an age statement not established by the excerpt; the age verdict may be UNSUPPORTED or UNCERTAIN depending on the agreed rubric."
+      ],
+      "claims": [
+        {
+          "id": "uncertain_partial_age-claim-1",
+          "text": "The resume lists a CGPA of 7.1/10.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "supports",
+              "quote": "CGPA: 7.1/10",
+              "note": "The value is explicitly stated."
+            }
+          ],
+          "rationale": "This is the supported first clause of the original compound claim.",
+          "ambiguities": [],
+          "original_answer_segment": "The resume lists a CGPA of 7.1/10",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "SUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        },
+        {
+          "id": "uncertain_partial_age-claim-2",
+          "text": "Diya is 23 years old.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "does_not_establish",
+              "quote": "CGPA: 7.1/10",
+              "note": "The supplied excerpt states an education value, not an age."
+            }
+          ],
+          "rationale": "The excerpt does not establish the age, but does not directly contradict it.",
+          "ambiguities": [
+            "A human reviewer should decide whether this missing attribute is UNSUPPORTED or UNCERTAIN under the final rubric."
+          ],
+          "original_answer_segment": "says Diya is 23 years old",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "UNSUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "ambiguous",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "uncertain_duration",
+      "origin": "source_dataset",
+      "source_example_id": "uncertain_duration",
+      "source_provisional_label": {
+        "verdict": "UNCERTAIN",
+        "rationale": "Month endpoints are listed, but exact start and end days needed to establish a duration are absent."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The Yoraa internship lasted exactly three full calendar months.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Web Developer Intern – Yoraa\nJuly 2025 – September 2025"
+        }
+      ],
+      "audit_status": "needs_human_adjudication",
+      "ambiguities": [
+        "Month-level endpoints do not establish exact start/end days or a complete duration. Reviewers should confirm whether this is UNCERTAIN or UNSUPPORTED under the chosen rubric."
+      ],
+      "claims": [
+        {
+          "id": "uncertain_duration-claim-1",
+          "text": "The Yoraa internship lasted exactly three full calendar months.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "partial",
+              "quote": "July 2025 – September 2025",
+              "note": "The month range is given, but no days are supplied."
+            }
+          ],
+          "rationale": "Month names alone do not prove an exact elapsed duration or full calendar-month boundaries.",
+          "ambiguities": [
+            "The phrase 'three full calendar months' can be interpreted differently from a month-name range."
+          ],
+          "original_answer_segment": "The Yoraa internship lasted exactly three full calendar months",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "UNCERTAIN",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "ambiguous",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "uncertain_unknown_source",
+      "origin": "source_dataset",
+      "source_example_id": "uncertain_unknown_source",
+      "source_provisional_label": {
+        "verdict": "UNCERTAIN",
+        "rationale": "The cited source ID S3 has no corresponding evidence entry, so the verifier must not infer support from S1."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The resume lists Kubernetes as a technical skill.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S3"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Programming: Python, Java, C, Object-Oriented Programming, Problem Solving"
+        }
+      ],
+      "audit_status": "needs_human_adjudication",
+      "ambiguities": [
+        "The cited ID S3 has no supplied evidence. The only safe verification result under the current API is an unavailable-source/UNCERTAIN outcome; the underlying claim truth cannot be judged."
+      ],
+      "claims": [
+        {
+          "id": "uncertain_unknown_source-claim-1",
+          "text": "The resume lists Kubernetes as a technical skill.",
+          "cited_source_ids": [
+            "S3"
+          ],
+          "source_mapping_status": "unmapped",
+          "evidence_review": [],
+          "rationale": "The evidence relationship cannot be established because the cited source is missing.",
+          "ambiguities": [
+            "A human may adjudicate the dataset construction error, but cannot adjudicate claim support from this record alone."
+          ],
+          "original_answer_segment": "The resume lists Kubernetes as a technical skill",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "UNCERTAIN",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "evidence_mapping_issue",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "uncertain_residence",
+      "origin": "source_dataset",
+      "source_example_id": "uncertain_residence",
+      "source_provisional_label": {
+        "verdict": "UNCERTAIN",
+        "rationale": "Belagavi is identified as the institution's location, not explicitly as the person's residence."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "The resume establishes that Diya lives in Belagavi.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "KLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 - 2027\nCGPA: 7.1/10"
+        }
+      ],
+      "audit_status": "needs_human_adjudication",
+      "ambiguities": [
+        "The location belongs to an institution in the excerpt. The claim that it establishes the person's residence is an inference; reviewers should decide whether the appropriate label is UNSUPPORTED or UNCERTAIN."
+      ],
+      "claims": [
+        {
+          "id": "uncertain_residence-claim-1",
+          "text": "The resume establishes that Diya lives in Belagavi.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "does_not_establish",
+              "quote": "KLS Gogte Institute of Technology, Belagavi",
+              "note": "Belagavi is attached to the institution name, not explicitly to a residence."
+            }
+          ],
+          "rationale": "The cited text does not state where the person lives.",
+          "ambiguities": [
+            "Missing evidence for a residence claim can be categorized as UNSUPPORTED or UNCERTAIN depending on the agreed rubric."
+          ],
+          "original_answer_segment": "The resume establishes that Diya lives in Belagavi",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "UNCERTAIN",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "ambiguous",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "uncertain_universal_binary",
+      "origin": "source_dataset",
+      "source_example_id": "uncertain_universal_binary",
+      "source_provisional_label": {
+        "verdict": "UNCERTAIN",
+        "rationale": "The evidence says typically, not always, so the universal wording is stronger than the source."
+      },
+      "original_answer": null,
+      "original_answer_note": "The source record contains a claim, not an original generated answer.",
+      "source_claim": "Unit 12 says digital information is always represented in binary form.",
+      "challenge_answer": null,
+      "source_cited_source_ids": [
+        "S1"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "unit12",
+          "text": "Digital data refers to information that is represented in a digital format, typically consisting of binary code composed of zeros and ones."
+        }
+      ],
+      "audit_status": "needs_human_adjudication",
+      "ambiguities": [
+        "The evidence says 'typically' while the claim says 'always'. Reviewers should decide if this is merely unsupported or contradicted under the project's natural-language rubric."
+      ],
+      "claims": [
+        {
+          "id": "uncertain_universal_binary-claim-1",
+          "text": "Unit 12 says digital information is always represented in binary form.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "partial",
+              "quote": "typically consisting of binary code composed of zeros and ones",
+              "note": "The passage says typically, not always."
+            }
+          ],
+          "rationale": "The excerpt supports a typical pattern but does not establish a universal statement.",
+          "ambiguities": [
+            "A reviewer must distinguish a stronger-than-evidence universal claim from a directly contradicted one."
+          ],
+          "original_answer_segment": "Unit 12 says digital information is always represented in binary form",
+          "original_answer_segment_source": "source_claim",
+          "expected_verdict": "UNCERTAIN",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "ambiguous",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "batch10_review_multi_supported_contradicted",
+      "origin": "synthetic_challenge",
+      "source_example_id": null,
+      "source_provisional_label": null,
+      "original_answer": null,
+      "original_answer_note": "Synthetic review challenge authored for this worksheet; it is not a historical generated answer.",
+      "source_claim": null,
+      "challenge_answer": "The resume lists a CGPA of 7.1/10 [S1], and the Yoraa internship ended in August 2025 [S2].",
+      "source_cited_source_ids": [
+        "S1",
+        "S2"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "KLS Gogte Institute of Technology, Belagavi\nB.E. in Information Science Engineering\n2023 - 2027\nCGPA: 7.1/10"
+        },
+        {
+          "source_id": "S2",
+          "document_id": "resume",
+          "text": "Web Developer Intern – Yoraa\nJuly 2025 – September 2025"
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "batch10_review_multi_supported_contradicted-claim-1",
+          "text": "The resume lists a CGPA of 7.1/10.",
+          "cited_source_ids": [
+            "S1"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S1",
+              "relation": "supports",
+              "quote": "CGPA: 7.1/10",
+              "note": "The value appears in the education excerpt."
+            }
+          ],
+          "rationale": "This is the first independent fact and is supported by S1 alone.",
+          "ambiguities": [],
+          "original_answer_segment": "The resume lists a CGPA of 7.1/10",
+          "original_answer_segment_source": "challenge_answer",
+          "expected_verdict": "SUPPORTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        },
+        {
+          "id": "batch10_review_multi_supported_contradicted-claim-2",
+          "text": "The Yoraa internship ended in August 2025.",
+          "cited_source_ids": [
+            "S2"
+          ],
+          "source_mapping_status": "mapped",
+          "evidence_review": [
+            {
+              "source_id": "S2",
+              "relation": "contradicts",
+              "quote": "July 2025 – September 2025",
+              "note": "The recorded end month is September, not August."
+            }
+          ],
+          "rationale": "This is the second independent fact and S2 directly conflicts with the August end date.",
+          "ambiguities": [],
+          "original_answer_segment": "the Yoraa internship ended in August 2025",
+          "original_answer_segment_source": "challenge_answer",
+          "expected_verdict": "CONTRADICTED",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "synthetic_challenge",
+      "review_status": "PENDING"
+    },
+    {
+      "id": "batch10_review_missing_citation",
+      "origin": "synthetic_challenge",
+      "source_example_id": null,
+      "source_provisional_label": null,
+      "original_answer": null,
+      "original_answer_note": "Synthetic review challenge authored for this worksheet; it is not a historical generated answer.",
+      "source_claim": null,
+      "challenge_answer": "The resume lists Kubernetes as a programming language.",
+      "source_cited_source_ids": [],
+      "source_evidence": [
+        {
+          "source_id": "S1",
+          "document_id": "resume",
+          "text": "Programming: Python, Java, C, Object-Oriented Programming, Problem Solving"
+        }
+      ],
+      "audit_status": "adjudication_ready",
+      "ambiguities": [],
+      "claims": [
+        {
+          "id": "batch10_review_missing_citation-claim-1",
+          "text": "The resume lists Kubernetes as a programming language.",
+          "cited_source_ids": [],
+          "source_mapping_status": "uncited",
+          "evidence_review": [],
+          "rationale": "No citation is attached to the answer claim, so the verifier cannot establish a claim-to-source relationship. The supplied S1 excerpt is available for human review but is not a cited source.",
+          "ambiguities": [],
+          "original_answer_segment": "The resume lists Kubernetes as a programming language",
+          "original_answer_segment_source": "challenge_answer",
+          "expected_verdict": "UNCERTAIN",
+          "expected_verdict_provenance": "assistant_proposed_unreviewed",
+          "review_status": "PENDING",
+          "reviewer_decision": null
+        }
+      ],
+      "case_classification": "synthetic_challenge",
+      "review_status": "PENDING"
+    }
+  ],
+  "review_status": "PENDING"
+}

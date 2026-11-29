@@ -3,8 +3,10 @@ import asyncio
 import json
 import logging
 import os
+import re
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -38,10 +40,24 @@ def load_claim_dataset(path: Path = DATASET_PATH) -> dict[str, Any]:
         dataset = json.load(file)
     if not isinstance(dataset, dict):
         raise ValueError("Claim verification dataset must be a JSON object")
-    if dataset.get("annotation_status") != "assistant_authored_unreviewed":
-        raise ValueError(
-            "This evaluator only accepts the explicitly unreviewed Batch 10 draft set"
-        )
+    annotation_status = dataset.get("annotation_status")
+    human_adjudicated = annotation_status == "human_adjudicated"
+    if annotation_status == "assistant_authored_unreviewed":
+        if dataset.get("human_adjudicated", False) is not False:
+            raise ValueError("Provisional labels must not be marked human-adjudicated")
+    elif human_adjudicated:
+        if dataset.get("human_adjudicated") is not True:
+            raise ValueError("Human-adjudicated datasets require explicit provenance")
+        if not isinstance(dataset.get("annotation_note"), str) or not dataset[
+            "annotation_note"
+        ].strip():
+            raise ValueError("Human-adjudicated datasets require a provenance note")
+        if not isinstance(dataset.get("source_review_worksheet"), str) or not dataset[
+            "source_review_worksheet"
+        ].strip():
+            raise ValueError("Human-adjudicated datasets must identify their review worksheet")
+    else:
+        raise ValueError("Claim dataset annotation_status is not an allowed provenance")
     examples = dataset.get("examples")
     if not isinstance(examples, list) or not examples:
         raise ValueError("Claim verification dataset must contain examples")
@@ -67,14 +83,120 @@ def load_claim_dataset(path: Path = DATASET_PATH) -> dict[str, Any]:
             raise ValueError(f"Claim {example_id} cited_source_ids must be a list")
         if not isinstance(example["evidence"], list):
             raise ValueError(f"Claim {example_id} evidence must be a list")
-        if example.get("expected_verdict") not in VERDICT_LABELS:
+        expected_verdict = example.get("expected_verdict")
+        if not isinstance(expected_verdict, str) or expected_verdict not in VERDICT_LABELS:
             raise ValueError(f"Claim {example_id} has an invalid expected verdict")
         if not isinstance(example["explanation"], str) or not example["explanation"].strip():
             raise ValueError(f"Claim {example_id} requires a label explanation")
+        if human_adjudicated:
+            _validate_human_example(example, example_id)
     return dataset
 
 
-def classification_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def _validate_human_example(example: dict[str, Any], example_id: str) -> None:
+    review_status = example.get("review_status")
+    if not isinstance(review_status, str) or review_status not in {"APPROVED", "REJECTED"}:
+        raise ValueError(f"Human-adjudicated claim {example_id} is not resolved")
+    if example.get("human_verdict") != example.get("expected_verdict"):
+        raise ValueError(f"Human-adjudicated claim {example_id} must retain its human verdict")
+    provisional_labels = example.get("provisional_labels")
+    if not isinstance(provisional_labels, dict):
+        raise ValueError(f"Human-adjudicated claim {example_id} must retain provisional labels")
+    atomic_provisional_verdict = provisional_labels.get("atomic_expected_verdict")
+    if (
+        not isinstance(atomic_provisional_verdict, str)
+        or atomic_provisional_verdict not in VERDICT_LABELS
+    ):
+        raise ValueError(f"Human-adjudicated claim {example_id} has invalid provisional label")
+    source_verdict = provisional_labels.get("source_example_verdict")
+    if source_verdict is not None and (
+        not isinstance(source_verdict, str) or source_verdict not in VERDICT_LABELS
+    ):
+        raise ValueError(f"Human-adjudicated claim {example_id} has invalid source label")
+
+    reviewer = example.get("reviewer")
+    if not isinstance(reviewer, str) or not reviewer.strip():
+        raise ValueError(f"Human-adjudicated claim {example_id} needs reviewer identity")
+    reviewed_at = example.get("reviewed_at")
+    if not isinstance(reviewed_at, str) or not reviewed_at.strip():
+        raise ValueError(f"Human-adjudicated claim {example_id} needs reviewed_at")
+    try:
+        parsed_timestamp = datetime.fromisoformat(reviewed_at.replace("Z", "+00:00"))
+    except ValueError as error:
+        raise ValueError(
+            f"Human-adjudicated claim {example_id} has invalid reviewed_at"
+        ) from error
+    if parsed_timestamp.tzinfo is None or parsed_timestamp.utcoffset() is None:
+        raise ValueError(
+            f"Human-adjudicated claim {example_id} reviewed_at needs a timezone"
+        )
+    if not isinstance(example.get("reviewer_notes"), str) or not example[
+        "reviewer_notes"
+    ].strip():
+        raise ValueError(f"Human-adjudicated claim {example_id} needs reviewer notes")
+
+    cited_ids = example["cited_source_ids"]
+    if any(
+        not isinstance(source_id, str)
+        or not re.fullmatch(r"S[1-5]", source_id)
+        for source_id in cited_ids
+    ):
+        raise ValueError(f"Human-adjudicated claim {example_id} has invalid cited source IDs")
+    evidence = example["evidence"]
+    evidence_by_id = {}
+    for evidence_item in evidence:
+        if not isinstance(evidence_item, dict):
+            raise ValueError(f"Human-adjudicated claim {example_id} has invalid evidence")
+        source_id = evidence_item.get("source_id")
+        text = evidence_item.get("text")
+        if (
+            not isinstance(source_id, str)
+            or not re.fullmatch(r"S[1-5]", source_id)
+            or source_id not in cited_ids
+            or not isinstance(text, str)
+            or not text.strip()
+        ):
+            raise ValueError(f"Human-adjudicated claim {example_id} has invalid evidence source")
+        if source_id in evidence_by_id:
+            raise ValueError(f"Human-adjudicated claim {example_id} repeats an evidence source")
+        evidence_by_id[source_id] = text
+
+    reviewer_evidence = example.get("reviewer_evidence")
+    if not isinstance(reviewer_evidence, list):
+        raise ValueError(f"Human-adjudicated claim {example_id} needs reviewer evidence records")
+    relations = set()
+    for evidence_item in reviewer_evidence:
+        if not isinstance(evidence_item, dict):
+            raise ValueError(f"Human-adjudicated claim {example_id} has invalid reviewer evidence")
+        source_id = evidence_item.get("source_id")
+        quote = evidence_item.get("quote")
+        relation = evidence_item.get("relation")
+        if not isinstance(source_id, str) or source_id not in evidence_by_id or not isinstance(
+            quote, str
+        ):
+            raise ValueError(f"Human-adjudicated claim {example_id} cites missing evidence")
+        if quote not in evidence_by_id[source_id]:
+            raise ValueError(f"Human-adjudicated claim {example_id} has a non-verbatim quote")
+        if not isinstance(relation, str):
+            raise ValueError(f"Human-adjudicated claim {example_id} has invalid evidence relation")
+        if relation not in {"supports", "contradicts", "does_not_establish", "partial"}:
+            raise ValueError(f"Human-adjudicated claim {example_id} has invalid evidence relation")
+        relations.add(relation)
+    verdict = example["expected_verdict"]
+    required_relation = {
+        "SUPPORTED": "supports",
+        "CONTRADICTED": "contradicts",
+    }.get(verdict)
+    if required_relation and required_relation not in relations:
+        raise ValueError(
+            f"Human-adjudicated claim {example_id} needs {required_relation} evidence"
+        )
+
+
+def classification_metrics(
+    rows: list[dict[str, Any]],
+    annotation_status: str = "assistant_authored_unreviewed",
+) -> dict[str, Any]:
     scored = [
         row
         for row in rows
@@ -163,8 +285,8 @@ def classification_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "per_class": per_class,
         "scored_examples": scored_count,
         "unscored_examples": len(rows) - scored_count,
-        "annotation_status": "assistant_authored_unreviewed",
-        "is_human_adjudicated": False,
+        "annotation_status": annotation_status,
+        "is_human_adjudicated": annotation_status == "human_adjudicated",
     }
 
 
@@ -292,8 +414,8 @@ async def evaluate_dataset(
             "timeout_seconds": timeout_seconds,
             "batch_size": batch_size,
             "annotation_status": dataset["annotation_status"],
-            "is_human_adjudicated": False,
-            "metrics": classification_metrics(rows),
+            "is_human_adjudicated": dataset.get("human_adjudicated", False) is True,
+            "metrics": classification_metrics(rows, dataset["annotation_status"]),
             "latency": {
                 "total_verification_seconds": round(time.perf_counter() - started, 3),
                 "completed_example_count": sum(
@@ -314,7 +436,7 @@ async def evaluate_dataset(
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Evaluate the local claim verifier against the separate draft label set."
+        description="Evaluate the local claim verifier against a provisional or adjudicated label set."
     )
     parser.add_argument("--dataset", type=Path, default=DATASET_PATH)
     parser.add_argument("--output", type=Path, default=RESULTS_DIR / "verifier_evaluation.json")
