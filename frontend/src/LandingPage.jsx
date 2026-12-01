@@ -3,32 +3,45 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  BrainCircuit,
+  BadgeCheck,
   Check,
+  FileSearch,
   FileText,
+  Layers3,
   Menu,
+  MessagesSquare,
   Search,
   ShieldCheck,
-  Sparkles,
   X,
 } from "lucide-react";
+import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
 const FEATURES = [
   {
+    icon: FileSearch,
+    title: "Document intelligence",
+    description: "Turn dense PDFs into searchable, page-aware passages while keeping the original source close.",
+  },
+  {
     icon: Search,
     title: "Hybrid retrieval",
-    description: "Combine semantic vectors with BM25 keyword search to surface useful passages.",
+    description: "Bring semantic vectors and BM25 keyword search together to find relevant material.",
   },
   {
-    icon: ShieldCheck,
+    icon: BadgeCheck,
     title: "Answers with evidence",
-    description: "Review source IDs, document names, page numbers, and citation checks beside answers.",
+    description: "Review source IDs, document names, page numbers, and citation checks beside every answer.",
   },
   {
-    icon: BrainCircuit,
-    title: "Local-first AI",
-    description: "Generate grounded answers with Ollama while your document index stays on your machine.",
+    icon: Layers3,
+    title: "Intelligent reranking",
+    description: "A cross-encoder reranks retrieved candidates so stronger evidence reaches the context.",
+  },
+  {
+    icon: MessagesSquare,
+    title: "Context-aware conversations",
+    description: "Keep document-scoped sessions and persistent chat history in your workspace.",
   },
 ];
 
@@ -67,10 +80,7 @@ function LandingPage({ documents, health, theme, onToggleTheme, onEnterWorkspace
     <div className="landing-page">
       <header className="landing-nav-wrap">
         <nav className="landing-nav" aria-label="Main navigation">
-          <a className="brand-lockup" href="#top" aria-label="Cognexa AI home">
-            <span className="brand-mark"><BrainCircuit size={22} /></span>
-            <span>Cognexa<span className="brand-period">.</span><small>DOCUMENT INTELLIGENCE</small></span>
-          </a>
+          <Logo href="#top" subtitle />
           <div className={`landing-links ${menuOpen ? "landing-links-open" : ""}`}>
             <a href="#features" onClick={goToFeatures}>Features</a>
             <a href="#workflow" onClick={() => setMenuOpen(false)}>How it works</a>
@@ -104,7 +114,7 @@ function LandingPage({ documents, health, theme, onToggleTheme, onEnterWorkspace
         <section className="landing-hero">
           <div className="landing-hero-copy">
             <div className="eyebrow"><span className={`status-dot ${serviceOnline ? "status-online" : ""}`} /> YOUR PRIVATE KNOWLEDGE WORKSPACE</div>
-            <h1>Your Documents.<br />Your Knowledge.<br /><span>One Intelligent Workspace.</span></h1>
+            <h1>Understand your<br />documents.<br /><span>Ask with evidence.</span></h1>
             <p className="landing-lede">
               Transform documents into searchable knowledge. Ask questions, discover relevant information, and get AI-generated answers backed by source citations.
             </p>
@@ -143,7 +153,7 @@ function LandingPage({ documents, health, theme, onToggleTheme, onEnterWorkspace
                   {documents.length > 3 && <p className="preview-more">+ {documents.length - 3} more documents</p>}
                 </aside>
                 <div className="preview-assistant">
-                  <div className="preview-assistant-icon"><Sparkles size={16} /></div>
+                  <div className="preview-assistant-icon"><Logo compact /></div>
                   <span className="preview-kicker">DOCUMENT-GROUNDED ASSISTANT</span>
                   <h2>Start with your sources.</h2>
                   <p>Ask a question to retrieve passages from your documents and build a cited answer.</p>
@@ -218,10 +228,7 @@ function LandingPage({ documents, health, theme, onToggleTheme, onEnterWorkspace
       </main>
 
       <footer className="landing-footer">
-        <a className="brand-lockup" href="#top" aria-label="Cognexa AI home">
-          <span className="brand-mark"><BrainCircuit size={20} /></span>
-          <span>Cognexa<span className="brand-period">.</span><small>DOCUMENT INTELLIGENCE</small></span>
-        </a>
+        <Logo href="#top" subtitle />
         <p>Private document intelligence, built for your work.</p>
         <div><a href="#features" onClick={goToFeatures}>Features</a><a href="#workflow">How it works</a><a href="https://github.com/diya-turamandi/Cognexa-AI" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13} /></a></div>
         <small>© {CURRENT_YEAR} Cognexa AI</small>

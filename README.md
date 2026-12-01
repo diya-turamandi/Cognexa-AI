@@ -15,7 +15,8 @@ Cognexa AI is a local-first AI document intelligence application for uploading P
 - Stable source IDs and citation validation
 - Persistent chat history and document-associated sessions
 - Claim-verification and RAG evaluation infrastructure
-- Responsive public landing page and persistent light/dark theme
+- Responsive public landing page, reusable Cognexa network logo, and dark-by-default persistent theme
+- Two-way landing/workspace navigation with refresh and browser-history support
 - React workspace with dashboard, document library, assistant, and chat history
 
 ## Architecture

@@ -2,16 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/cognexa.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cognexa AI - Document Intelligence</title>
     <script>
       try {
-        const theme = localStorage.getItem("cognexa.theme") === "dark" ? "dark" : "light";
+        const theme = localStorage.getItem("cognexa.theme") === "light" ? "light" : "dark";
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
       } catch {
-        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.theme = "dark";
       }
     </script>
   </head>

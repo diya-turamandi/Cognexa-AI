@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
   ArrowUpRight,
-  BrainCircuit,
   CheckCircle2,
   ChevronRight,
   Clock3,
   FileText,
   Files,
   History,
+  House,
   LayoutDashboard,
   LoaderCircle,
   Menu,
@@ -34,18 +34,25 @@ import {
   uploadDocument,
 } from "./api";
 import LandingPage from "./LandingPage";
+import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
 const ACTIVE_SESSION_KEY = "cognexa.activeSessionId";
-const WORKSPACE_VISITED_KEY = "cognexa.hasEnteredWorkspace";
 const THEME_KEY = "cognexa.theme";
 
 const NAVIGATION = [
+  { name: "Home", icon: House },
   { name: "Dashboard", icon: LayoutDashboard },
   { name: "My Documents", icon: Files },
   { name: "AI Assistant", icon: MessageSquare },
   { name: "Chat History", icon: History },
 ];
+
+function getPageFromLocation() {
+  return new URLSearchParams(window.location.search).get("view") === "workspace"
+    ? "Dashboard"
+    : "Landing";
+}
 
 function formatFileSize(bytes) {
   if (!bytes) return "0 KB";
@@ -63,11 +70,7 @@ function formatDate(value) {
 }
 
 function App() {
-  const [activePage, setActivePage] = useState(() =>
-    localStorage.getItem(WORKSPACE_VISITED_KEY) === "true" || localStorage.getItem(ACTIVE_SESSION_KEY)
-      ? "Dashboard"
-      : "Landing"
-  );
+  const [activePage, setActivePage] = useState(getPageFromLocation);
   const [theme, setTheme] = useState(() =>
     document.documentElement.dataset.theme === "dark" ? "dark" : "light"
   );
@@ -142,6 +145,15 @@ function App() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    const handleHistoryNavigation = () => {
+      setActivePage(getPageFromLocation());
+      setSidebarOpen(false);
+    };
+    window.addEventListener("popstate", handleHistoryNavigation);
+    return () => window.removeEventListener("popstate", handleHistoryNavigation);
+  }, []);
 
   useEffect(() => {
     chatEnd.current?.scrollIntoView({ behavior: "smooth" });
@@ -299,9 +311,20 @@ function App() {
   const totalPages = documents.reduce((total, document) => total + (document.page_count || 0), 0);
   const totalChunks = documents.reduce((total, document) => total + (document.chunk_count || 0), 0);
   const storageUsed = documents.reduce((total, document) => total + (document.file_size || 0), 0);
+  const navigateTo = (view, page = "Dashboard") => {
+    const url = new URL(window.location.href);
+    if (view === "workspace") {
+      url.searchParams.set("view", "workspace");
+    } else {
+      url.searchParams.delete("view");
+    }
+    url.hash = "";
+    window.history.pushState({ view }, "", url);
+    setActivePage(view === "workspace" ? page : "Landing");
+    setSidebarOpen(false);
+  };
   const enterWorkspace = () => {
-    localStorage.setItem(WORKSPACE_VISITED_KEY, "true");
-    setActivePage("Dashboard");
+    navigateTo("workspace");
   };
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
@@ -342,10 +365,37 @@ function App() {
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-1 xl:grid-cols-[1.35fr_0.65fr] gap-6">
-        <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
-          <SectionHeading title="Upload knowledge" description="Add a PDF to the document-grounded assistant." icon={UploadCloud} />
+      <div className="dashboard-feature-grid">
+        <section className="ask-evidence-panel">
+          <div className="ask-evidence-copy">
+            <div className="ask-evidence-brand"><Logo compact /></div>
+            <p className="ask-evidence-eyebrow">YOUR DOCUMENT-GROUNDED ASSISTANT</p>
+            <h2>Ask with evidence.</h2>
+            <p className="ask-evidence-description">Explore your documents with hybrid retrieval, then review the passages behind every answer.</p>
+            <div className="ask-evidence-stats">
+              <span><strong>{documents.length}</strong> documents</span>
+              <span><strong>{totalChunks}</strong> indexed passages</span>
+            </div>
+            <button type="button" onClick={() => setActivePage("AI Assistant")} className="ask-evidence-button">
+              Open AI Assistant <ArrowUpRight size={17} />
+            </button>
+          </div>
+          <div className="knowledge-visual" aria-hidden="true">
+            <div className="knowledge-visual-orbit orbit-outer" />
+            <div className="knowledge-visual-orbit orbit-inner" />
+            <div className="knowledge-document document-one"><FileText size={18} /><span>PDF</span></div>
+            <div className="knowledge-document document-two"><FileText size={17} /><span>PDF</span></div>
+            <div className="knowledge-search-node"><Search size={20} /></div>
+            <div className="knowledge-source-node source-node-one" />
+            <div className="knowledge-source-node source-node-two" />
+            <div className="knowledge-source-node source-node-three" />
+            <div className="knowledge-result-label"><span />{documents.length ? "LIBRARY READY" : "UPLOAD TO BEGIN"}</div>
+          </div>
+        </section>
+        <section className="upload-secondary-panel">
+          <SectionHeading title="Upload PDF" description="Add a source to your library." icon={UploadCloud} />
           <DropZone
+            compact
             uploading={uploading}
             progress={uploadProgress}
             onBrowse={() => fileInput.current?.click()}
@@ -354,18 +404,7 @@ function App() {
               handleUpload(event.dataTransfer.files[0]);
             }}
           />
-        </div>
-        <div className="rounded-2xl p-6 text-white bg-gradient-to-br from-[#17152b] via-[#32235f] to-[#6250a2] flex flex-col justify-between">
-          <div>
-            <div className="bg-white/10 w-12 h-12 rounded-xl flex items-center justify-center mb-6"><BrainCircuit size={24} /></div>
-            <p className="text-purple-200 text-xs tracking-widest font-semibold">DOCUMENT-GROUNDED AI</p>
-            <h2 className="text-2xl font-bold mt-3">Ask with evidence.</h2>
-            <p className="text-purple-100/80 text-sm mt-4 leading-6">Search the library and receive answers with verified source citations.</p>
-          </div>
-          <button onClick={() => setActivePage("AI Assistant")} className="mt-8 flex items-center justify-between bg-white text-[#32235f] px-5 py-3 rounded-xl text-sm font-semibold">
-            Open AI Assistant <ArrowUpRight size={17} />
-          </button>
-        </div>
+        </section>
       </div>
       <div className="mt-8 bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
         <SectionHeading title="Recent documents" description="Latest indexed PDFs" action="View all" onAction={() => setActivePage("My Documents")} />
@@ -400,12 +439,12 @@ function App() {
         <div className="mt-5 flex-1 overflow-y-auto">
           <p className="text-xs text-gray-400 font-semibold px-2 mb-3">RECENT CHATS</p>
           {sessions.map((session) => (
-            <div key={session.id} className={`group rounded-xl mb-1 flex items-center ${activeSession?.id === session.id ? "bg-purple-50" : "hover:bg-gray-50"}`}>
-              <button onClick={() => openSession(session.id)} className="flex-1 text-left px-3 py-3 min-w-0">
+            <div key={session.id} className={`chat-session-row group rounded-xl mb-1 flex items-center ${activeSession?.id === session.id ? "bg-purple-50" : "hover:bg-gray-50"}`}>
+              <button onClick={() => openSession(session.id)} className="chat-session-open flex-1 text-left px-3 py-3 min-w-0">
                 <p className="text-sm font-medium truncate">{session.title || "New Chat"}</p>
                 <p className="text-xs text-gray-400 mt-1">{formatDate(session.updated_at)}</p>
               </button>
-              <button onClick={() => handleDeleteSession(session.id)} className="p-2 mr-1 text-gray-300 opacity-0 group-hover:opacity-100 hover:text-red-500" title="Delete chat"><Trash2 size={15} /></button>
+              <button onClick={() => handleDeleteSession(session.id)} className="p-2 mr-1 text-gray-300 opacity-0 group-hover:opacity-100 hover:text-red-500" title="Delete chat" aria-label={`Delete ${session.title || "chat"}`}><Trash2 size={15} /></button>
             </div>
           ))}
         </div>
@@ -428,7 +467,7 @@ function App() {
           {messages.length === 0 ? (
             <div className="h-full flex items-center justify-center text-center">
               <div className="max-w-md">
-                <div className="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-5"><BrainCircuit className="text-purple-600" size={30} /></div>
+                <div className="assistant-empty-logo"><Logo compact /></div>
                 <h1 className="text-2xl font-bold">What would you like to know?</h1>
                 <p className="text-gray-500 mt-3 text-sm leading-6">Ask a grounded question. Cognexa will cite the document evidence supporting its answer.</p>
                 {documents.length === 0 && <button onClick={() => setActivePage("My Documents")} className="mt-5 text-purple-600 text-sm font-semibold">Upload a document first</button>}
@@ -467,9 +506,9 @@ function App() {
         {loadingData ? <LoadingState /> : sessions.length === 0 ? (
           <EmptyState title="No conversations yet" description="Create a chat to start asking questions about your documents." />
         ) : (
-          <div className="divide-y divide-gray-100">
+          <div className="chat-history-list divide-y divide-gray-100">
             {sessions.map((session) => (
-              <div key={session.id} className="flex items-center justify-between gap-4 py-4">
+              <div key={session.id} className="chat-history-row flex items-center justify-between gap-4 py-4">
                 <button
                   type="button"
                   className="min-w-0 flex-1 text-left"
@@ -506,22 +545,22 @@ function App() {
       {sidebarOpen && <button type="button" aria-label="Close workspace navigation" onClick={() => setSidebarOpen(false)} className="fixed inset-0 bg-black/30 z-40 lg:hidden" />}
       <aside className={`fixed lg:sticky top-0 left-0 z-50 w-64 h-screen bg-white border-r border-gray-100 flex flex-col transition-transform ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
         <div className="p-6 flex items-center justify-between">
-          <div className="flex items-center gap-3"><div className="bg-purple-600 text-white w-10 h-10 rounded-xl flex items-center justify-center"><BrainCircuit size={24} /></div><div><h2 className="font-bold text-xl">Cognexa<span className="text-purple-600">.</span></h2><p className="text-xs text-gray-400">Document Intelligence</p></div></div>
+          <Logo subtitle onClick={() => navigateTo("landing")} />
           <button className="lg:hidden" aria-label="Close workspace navigation" onClick={() => setSidebarOpen(false)}><X /></button>
         </div>
         <div className="px-4 mt-5">
           <p className="text-xs text-gray-400 font-semibold tracking-widest px-3 mb-4">WORKSPACE</p>
           {NAVIGATION.map((item) => {
             const Icon = item.icon;
-            return <button key={item.name} onClick={() => { setActivePage(item.name); setSidebarOpen(false); }} className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl mb-2 text-sm font-medium transition ${activePage === item.name ? "bg-purple-50 text-purple-700" : "text-gray-500 hover:bg-gray-50"}`}><Icon size={19} />{item.name}</button>;
+            return <button key={item.name} aria-current={activePage === item.name ? "page" : undefined} onClick={() => item.name === "Home" ? navigateTo("landing") : (setActivePage(item.name), setSidebarOpen(false))} className={`workspace-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl mb-2 text-sm font-medium transition ${activePage === item.name ? "bg-purple-50 text-purple-700" : "text-gray-500 hover:bg-gray-50"}`}><Icon size={19} />{item.name}</button>;
           })}
         </div>
-        <div className="mt-auto p-5"><div className="bg-purple-50 rounded-2xl p-4"><SparklesIcon /><h3 className="font-semibold text-sm mt-3">Keep learning.</h3><p className="text-xs text-gray-500 mt-2 leading-5">Your knowledge base is ready to explore.</p></div></div>
+        <div className="mt-auto p-5"><div className="bg-purple-50 rounded-2xl p-4"><Logo compact className="sidebar-card-logo" /><h3 className="font-semibold text-sm mt-3">Keep learning.</h3><p className="text-xs text-gray-500 mt-2 leading-5">Your knowledge base is ready to explore.</p></div></div>
       </aside>
       <main className="flex-1 min-w-0">
         <header className="h-20 bg-white border-b border-gray-100 flex items-center justify-between px-5 md:px-8 sticky top-0 z-30">
           <div className="flex items-center gap-4"><button className="lg:hidden" aria-label="Open workspace navigation" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)}><Menu /></button><div><p className="text-sm font-semibold">{activePage}</p><p className="text-xs text-gray-400">Cognexa AI Workspace</p></div></div>
-          <div className="flex items-center gap-3"><div className="hidden sm:flex items-center gap-2 text-xs text-gray-500"><span className={`w-2 h-2 rounded-full ${health.status === "healthy" ? "bg-green-500" : "bg-red-400"}`} />{health.status === "checking" ? "Checking services" : health.status === "healthy" ? "Services connected" : "Service unavailable"}</div><ThemeToggle compact theme={theme} onToggle={toggleTheme} /><div className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold">AI</div></div>
+          <div className="flex items-center gap-3"><div className="hidden sm:flex items-center gap-2 text-xs text-gray-500"><span className={`w-2 h-2 rounded-full ${health.status === "healthy" ? "bg-green-500" : "bg-red-400"}`} />{health.status === "checking" ? "Checking services" : health.status === "healthy" ? "Services connected" : "Service unavailable"}</div><ThemeToggle compact theme={theme} onToggle={toggleTheme} /><Logo className="workspace-header-logo" /></div>
         </header>
         <div className="p-5 md:p-8 max-w-[1500px] mx-auto">
           {activePage === "Dashboard" && renderDashboard()}
@@ -536,14 +575,12 @@ function App() {
   );
 }
 
-function SparklesIcon() { return <div className="text-purple-600"><BrainCircuit size={20} /></div>; }
-
 function PageHeading({ eyebrow, title, description, action, onAction, actionDisabled }) {
   return <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4"><div>{eyebrow && <div className="flex items-center gap-2 text-sm text-purple-600 mb-3"><ShieldCheck size={16} />{eyebrow}</div>}<h1 className="text-3xl font-bold text-gray-900">{title}</h1><p className="text-gray-500 mt-2">{description}</p></div>{action && <button onClick={onAction} disabled={actionDisabled} className="bg-purple-600 text-white rounded-xl px-5 py-3 flex items-center justify-center gap-2 disabled:opacity-60"><Plus size={18} />{action}</button>}</div>;
 }
 
 function SectionHeading({ title, description, icon: Icon, action, onAction }) {
-  return <div className="flex justify-between items-center mb-6"><div><h2 className="font-bold text-lg">{title}</h2><p className="text-gray-400 text-sm mt-1">{description}</p></div>{action ? <button onClick={onAction} className="text-purple-600 text-sm font-semibold flex items-center gap-1">{action}<ChevronRight size={16} /></button> : Icon ? <div className="bg-purple-50 p-3 rounded-xl"><Icon className="text-purple-600" /></div> : null}</div>;
+  return <div className="section-heading flex justify-between items-center mb-6"><div><h2 className="font-bold text-lg">{title}</h2><p className="text-gray-400 text-sm mt-1">{description}</p></div>{action ? <button onClick={onAction} className="text-purple-600 text-sm font-semibold flex items-center gap-1">{action}<ChevronRight size={16} /></button> : Icon ? <div className="bg-purple-50 p-3 rounded-xl"><Icon className="text-purple-600" /></div> : null}</div>;
 }
 
 function StatCard({ title, value, icon: Icon, color, subtitle }) {
@@ -551,16 +588,21 @@ function StatCard({ title, value, icon: Icon, color, subtitle }) {
   return <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm"><div className={`p-3 rounded-xl w-fit ${colors[color]}`}><Icon size={21} /></div><h3 className="text-2xl font-bold mt-5">{value}</h3><p className="font-medium text-sm mt-1">{title}</p><p className="text-xs text-gray-400 mt-2">{subtitle}</p></div>;
 }
 
-function DropZone({ uploading, progress, onBrowse, onDrop }) {
-  return <div onDragOver={(event) => event.preventDefault()} onDrop={onDrop} className="border-2 border-dashed border-purple-200 rounded-2xl bg-purple-50/40 p-8 text-center"><div className="mx-auto w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center mb-4"><UploadCloud size={26} className="text-purple-600" /></div><h3 className="font-semibold text-gray-800">Drag and drop your PDF here</h3><p className="text-gray-400 text-sm mt-2">PDF format · Maximum 15 MB</p><button onClick={onBrowse} disabled={uploading} className="mt-5 bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-medium text-sm disabled:opacity-60">{uploading ? `Processing ${progress}%` : "Browse Files"}</button></div>;
+function DropZone({ uploading, progress, onBrowse, onDrop, compact = false }) {
+  return <div onDragOver={(event) => event.preventDefault()} onDrop={onDrop} className={`document-dropzone ${compact ? "document-dropzone-compact" : ""}`}>
+    <div className="dropzone-icon"><UploadCloud size={compact ? 22 : 26} className="text-purple-600" /></div>
+    <h3 className="font-semibold text-gray-800">Drag and drop your PDF here</h3>
+    <p className="text-gray-400 text-sm mt-2">PDF format · Maximum 15 MB</p>
+    <button onClick={onBrowse} disabled={uploading} className="mt-5 bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-medium text-sm disabled:opacity-60">{uploading ? `Processing ${progress}%` : "Browse Files"}</button>
+  </div>;
 }
 
 function EmptyState({ title, description }) {
-  return <div className="text-center py-12"><div className="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mx-auto mb-4"><FileText className="text-purple-400" size={25} /></div><h3 className="font-semibold text-gray-700">{title}</h3><p className="text-sm text-gray-400 mt-2">{description}</p></div>;
+  return <div className="text-center py-12"><div className="empty-state-mark"><Logo compact /></div><h3 className="font-semibold text-gray-700">{title}</h3><p className="text-sm text-gray-400 mt-2">{description}</p></div>;
 }
 
 function LoadingState() {
-  return <div className="py-12 flex justify-center"><LoaderCircle className="animate-spin text-purple-600" /></div>;
+  return <div className="loading-state" role="status" aria-label="Loading Cognexa workspace"><Logo compact /><LoaderCircle className="animate-spin text-purple-600" /></div>;
 }
 
 function ErrorBanner({ message }) {
@@ -568,7 +610,7 @@ function ErrorBanner({ message }) {
 }
 
 function DocumentList({ documents, onSelect, onDelete }) {
-  return <div className="divide-y divide-gray-100">{documents.map((document) => <div key={document.id} className="py-4 flex items-center justify-between gap-3"><button onClick={() => onSelect(document)} className="flex items-center gap-4 min-w-0 text-left"><div className="bg-red-50 p-3 rounded-xl"><FileText className="text-red-500" size={22} /></div><div className="min-w-0"><h3 className="font-semibold text-sm truncate">{document.filename}</h3><p className="text-xs text-gray-400 mt-1">{document.page_count} pages · {formatFileSize(document.file_size)} · {formatDate(document.uploaded_at)}</p></div></button><div className="flex items-center gap-3 shrink-0"><span className={`hidden sm:flex text-xs items-center gap-1 ${document.status === "processed" ? "text-green-600" : "text-amber-600"}`}><CheckCircle2 size={14} />{document.status || "processed"}</span><button onClick={() => onDelete(document.id)} className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg" title="Delete document"><Trash2 size={17} /></button></div></div>)}</div>;
+  return <div className="document-list divide-y divide-gray-100">{documents.map((document) => <div key={document.id} className="document-row py-4 flex items-center justify-between gap-3"><button onClick={() => onSelect(document)} className="flex items-center gap-4 min-w-0 text-left"><div className="bg-red-50 p-3 rounded-xl"><FileText className="text-red-500" size={22} /></div><div className="min-w-0"><h3 className="font-semibold text-sm truncate">{document.filename}</h3><p className="text-xs text-gray-400 mt-1">{document.page_count} pages · {formatFileSize(document.file_size)} · {formatDate(document.uploaded_at)}</p></div></button><div className="flex items-center gap-3 shrink-0"><span className={`hidden sm:flex text-xs items-center gap-1 ${document.status === "processed" ? "text-green-600" : "text-amber-600"}`}><CheckCircle2 size={14} />{document.status || "processed"}</span><button onClick={() => onDelete(document.id)} className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg" title="Delete document" aria-label={`Delete ${document.filename}`}><Trash2 size={17} /></button></div></div>)}</div>;
 }
 
 function ChatMessage({ message }) {
