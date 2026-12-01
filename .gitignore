@@ -9,6 +9,8 @@ venv/
 # Environment variables
 .env
 .env.*
+!.env.example
+!backend/.env.example
 
 # Uploaded documents
 backend/uploads/

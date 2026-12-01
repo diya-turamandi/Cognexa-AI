@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "dataset_id": "batch10-claim-verification-review",
   "source_dataset": "claim_verification_dataset.json",
   "source_annotation_status": "assistant_authored_unreviewed",
@@ -54,12 +54,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "SUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "supported_paraphrase_frontend",
@@ -107,12 +108,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "SUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "supported_binary_paraphrase",
@@ -160,12 +162,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "SUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "supported_numeric_lower_bound",
@@ -213,12 +216,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "SUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "supported_dates",
@@ -266,12 +270,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "SUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "supported_multiple_sources",
@@ -325,8 +330,9 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "SUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         },
         {
           "id": "supported_multiple_sources-claim-2",
@@ -349,12 +355,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "SUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "unsupported_absent_skill_go",
@@ -402,12 +409,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "UNSUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "unsupported_absent_language",
@@ -455,12 +463,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "UNSUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "unsupported_absent_framework",
@@ -508,12 +517,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "UNSUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "unsupported_wrong_cited_chunk",
@@ -566,12 +576,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "UNSUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "unsupported_absent_security_tool",
@@ -619,12 +630,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "UNSUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "unsupported_resume_employer_location",
@@ -672,12 +684,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "UNSUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "contradicted_cgpa",
@@ -725,12 +738,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "CONTRADICTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "contradicted_page_count",
@@ -778,12 +792,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "CONTRADICTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "contradicted_digital_analog",
@@ -831,12 +846,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "CONTRADICTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "contradicted_internship_end_date",
@@ -884,12 +900,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "CONTRADICTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "contradicted_react_negation",
@@ -937,12 +954,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "CONTRADICTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "contradicted_predictor_react",
@@ -990,12 +1008,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "CONTRADICTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "adjudication_candidate",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "uncertain_exact_ten",
@@ -1047,12 +1066,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "UNCERTAIN",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "ambiguous",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "uncertain_partial_age",
@@ -1102,8 +1122,9 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "SUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         },
         {
           "id": "uncertain_partial_age-claim-2",
@@ -1128,12 +1149,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "UNSUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "ambiguous",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "uncertain_duration",
@@ -1185,12 +1207,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "UNCERTAIN",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "ambiguous",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "uncertain_unknown_source",
@@ -1235,12 +1258,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "UNCERTAIN",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "evidence_mapping_issue",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "uncertain_residence",
@@ -1292,12 +1316,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "UNCERTAIN",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "ambiguous",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "uncertain_universal_binary",
@@ -1349,12 +1374,13 @@
           "original_answer_segment_source": "source_claim",
           "expected_verdict": "UNCERTAIN",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "ambiguous",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "batch10_review_multi_supported_contradicted",
@@ -1405,8 +1431,9 @@
           "original_answer_segment_source": "challenge_answer",
           "expected_verdict": "SUPPORTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         },
         {
           "id": "batch10_review_multi_supported_contradicted-claim-2",
@@ -1429,12 +1456,13 @@
           "original_answer_segment_source": "challenge_answer",
           "expected_verdict": "CONTRADICTED",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "synthetic_challenge",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     },
     {
       "id": "batch10_review_missing_citation",
@@ -1468,13 +1496,15 @@
           "original_answer_segment_source": "challenge_answer",
           "expected_verdict": "UNCERTAIN",
           "expected_verdict_provenance": "assistant_proposed_unreviewed",
-          "review_status": "PENDING",
-          "reviewer_decision": null
+          "reviewer_annotations": [],
+          "adjudication_status": "PENDING",
+          "adjudication": null
         }
       ],
       "case_classification": "synthetic_challenge",
-      "review_status": "PENDING"
+      "adjudication_status": "PENDING"
     }
   ],
-  "review_status": "PENDING"
+  "annotation_schema_version": 2,
+  "adjudication_status": "PENDING"
 }

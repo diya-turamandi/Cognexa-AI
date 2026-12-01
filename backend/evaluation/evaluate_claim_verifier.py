@@ -46,8 +46,12 @@ def load_claim_dataset(path: Path = DATASET_PATH) -> dict[str, Any]:
         if dataset.get("human_adjudicated", False) is not False:
             raise ValueError("Provisional labels must not be marked human-adjudicated")
     elif human_adjudicated:
+        if dataset.get("schema_version") != 1:
+            raise ValueError("Human-adjudicated datasets require export schema version 1")
         if dataset.get("human_adjudicated") is not True:
             raise ValueError("Human-adjudicated datasets require explicit provenance")
+        if dataset.get("annotation_schema_version") != 2:
+            raise ValueError("Human-adjudicated datasets require annotation schema version 2")
         if not isinstance(dataset.get("annotation_note"), str) or not dataset[
             "annotation_note"
         ].strip():
@@ -63,6 +67,7 @@ def load_claim_dataset(path: Path = DATASET_PATH) -> dict[str, Any]:
         raise ValueError("Claim verification dataset must contain examples")
 
     seen_ids = set()
+    seen_annotation_ids = set()
     for example in examples:
         if not isinstance(example, dict):
             raise ValueError("Claim examples must be objects")
@@ -89,16 +94,194 @@ def load_claim_dataset(path: Path = DATASET_PATH) -> dict[str, Any]:
         if not isinstance(example["explanation"], str) or not example["explanation"].strip():
             raise ValueError(f"Claim {example_id} requires a label explanation")
         if human_adjudicated:
-            _validate_human_example(example, example_id)
+            _validate_human_example(example, example_id, seen_annotation_ids)
+    if human_adjudicated:
+        excluded_examples = dataset.get("excluded_examples")
+        if not isinstance(excluded_examples, list):
+            raise ValueError(
+                "Human-adjudicated datasets must include excluded_examples."
+            )
+        for example in excluded_examples:
+            _validate_excluded_human_example(example, seen_annotation_ids)
+            excluded_id = example.get("id")
+            if not isinstance(excluded_id, str) or not excluded_id.strip():
+                raise ValueError("Excluded human claims require a non-empty id")
+            if excluded_id in seen_ids:
+                raise ValueError(f"Duplicate human claim id: {excluded_id}")
+            seen_ids.add(excluded_id)
+        if dataset.get("scoreable_claim_count") != len(examples):
+            raise ValueError("Human dataset scoreable_claim_count is inconsistent")
+        if dataset.get("excluded_not_applicable_count") != len(excluded_examples):
+            raise ValueError("Human dataset excluded claim count is inconsistent")
+        if dataset.get("reviewed_claim_count") != len(examples) + len(excluded_examples):
+            raise ValueError("Human dataset reviewed_claim_count is inconsistent")
     return dataset
 
 
-def _validate_human_example(example: dict[str, Any], example_id: str) -> None:
-    review_status = example.get("review_status")
-    if not isinstance(review_status, str) or review_status not in {"APPROVED", "REJECTED"}:
+HUMAN_DISPOSITIONS = {
+    "SUPPORTED",
+    "CONTRADICTED",
+    "NOT_ENOUGH_INFORMATION",
+    "NOT_APPLICABLE",
+    "NEEDS_ADJUDICATION",
+}
+HUMAN_DISPOSITION_VERDICTS = {
+    "SUPPORTED": "SUPPORTED",
+    "CONTRADICTED": "CONTRADICTED",
+    "NOT_ENOUGH_INFORMATION": "UNCERTAIN",
+}
+
+
+def _validate_human_timestamp(value: Any, prefix: str) -> None:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{prefix} needs a timestamp")
+    try:
+        parsed_timestamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as error:
+        raise ValueError(f"{prefix} has invalid timestamp") from error
+    if parsed_timestamp.tzinfo is None or parsed_timestamp.utcoffset() is None:
+        raise ValueError(f"{prefix} timestamp needs a timezone")
+
+
+def _validate_human_evidence(
+    evidence_records: Any,
+    *,
+    evidence_by_id: dict[str, str],
+    cited_ids: set[str],
+    prefix: str,
+) -> set[str]:
+    if not isinstance(evidence_records, list):
+        raise ValueError(f"{prefix} evidence must be a list")
+    relations = set()
+    for evidence_item in evidence_records:
+        if not isinstance(evidence_item, dict):
+            raise ValueError(f"{prefix} has invalid evidence")
+        source_id = evidence_item.get("source_id")
+        quote = evidence_item.get("quote")
+        relation = evidence_item.get("relation")
+        if not isinstance(source_id, str) or source_id not in cited_ids:
+            raise ValueError(f"{prefix} evidence references an uncited source")
+        if not isinstance(relation, str) or relation not in {
+            "supports",
+            "contradicts",
+            "does_not_establish",
+            "partial",
+            "unavailable",
+        }:
+            raise ValueError(f"{prefix} evidence has invalid relation")
+        if relation == "unavailable":
+            if quote is not None or source_id in evidence_by_id:
+                raise ValueError(f"{prefix} has invalid unavailable evidence")
+        elif (
+            not isinstance(quote, str)
+            or not quote
+            or source_id not in evidence_by_id
+            or quote not in evidence_by_id[source_id]
+        ):
+            raise ValueError(f"{prefix} evidence quote is not exact source text")
+        if not isinstance(evidence_item.get("note"), str) or not evidence_item[
+            "note"
+        ].strip():
+            raise ValueError(f"{prefix} evidence requires a note")
+        relations.add(relation)
+    return relations
+
+
+def _validate_human_annotation(
+    annotation: Any,
+    *,
+    prefix: str,
+    seen_annotation_ids: set[str],
+    evidence_by_id: dict[str, str],
+    cited_ids: set[str],
+) -> str:
+    if not isinstance(annotation, dict):
+        raise ValueError(f"{prefix} must be an object")
+    annotation_id = annotation.get("annotation_id")
+    if not isinstance(annotation_id, str) or not annotation_id.strip():
+        raise ValueError(f"{prefix} requires an annotation_id")
+    if annotation_id in seen_annotation_ids:
+        raise ValueError(f"Duplicate reviewer annotation id: {annotation_id}")
+    seen_annotation_ids.add(annotation_id)
+    reviewer_id = annotation.get("reviewer_id")
+    if not isinstance(reviewer_id, str) or not reviewer_id.strip():
+        raise ValueError(f"{prefix} requires reviewer identity")
+    _validate_human_timestamp(annotation.get("reviewed_at"), prefix)
+    disposition = annotation.get("disposition")
+    if not isinstance(disposition, str) or disposition not in HUMAN_DISPOSITIONS:
+        raise ValueError(f"{prefix} has invalid disposition")
+    if not isinstance(annotation.get("rationale"), str) or not annotation[
+        "rationale"
+    ].strip():
+        raise ValueError(f"{prefix} requires reviewer rationale")
+    relations = _validate_human_evidence(
+        annotation.get("evidence"),
+        evidence_by_id=evidence_by_id,
+        cited_ids=cited_ids,
+        prefix=prefix,
+    )
+    if disposition == "SUPPORTED" and "supports" not in relations:
+        raise ValueError(f"{prefix} SUPPORTED disposition needs support evidence")
+    if disposition == "CONTRADICTED" and "contradicts" not in relations:
+        raise ValueError(f"{prefix} CONTRADICTED disposition needs contradicting evidence")
+    if "supports" in relations and "contradicts" in relations and disposition != (
+        "NEEDS_ADJUDICATION"
+    ):
+        raise ValueError(f"{prefix} conflicting evidence needs adjudication")
+    if disposition == "NOT_ENOUGH_INFORMATION" and (
+        "supports" in relations or "contradicts" in relations
+    ):
+        raise ValueError(f"{prefix} evidence does not support NOT_ENOUGH_INFORMATION")
+    if disposition == "NEEDS_ADJUDICATION" and not annotation["rationale"].strip():
+        raise ValueError(f"{prefix} needs an escalation rationale")
+    return reviewer_id
+
+
+def _validate_human_example(
+    example: dict[str, Any],
+    example_id: str,
+    seen_annotation_ids: set[str],
+) -> None:
+    if not isinstance(example.get("adjudication_status"), str) or example.get(
+        "adjudication_status"
+    ) not in {"REVIEWED", "RESOLVED"}:
         raise ValueError(f"Human-adjudicated claim {example_id} is not resolved")
+    disposition = example.get("reviewer_disposition")
+    if not isinstance(disposition, str) or disposition not in HUMAN_DISPOSITIONS:
+        raise ValueError(f"Human-adjudicated claim {example_id} has invalid disposition")
+    expected_verdict = HUMAN_DISPOSITION_VERDICTS.get(disposition)
+    if expected_verdict != example.get("expected_verdict"):
+        raise ValueError(
+            f"Human-adjudicated claim {example_id} has invalid disposition mapping"
+        )
     if example.get("human_verdict") != example.get("expected_verdict"):
         raise ValueError(f"Human-adjudicated claim {example_id} must retain its human verdict")
+    if example.get("annotation_schema_version") != 2:
+        raise ValueError(f"Human-adjudicated claim {example_id} has invalid schema version")
+    origin = example.get("origin")
+    if not isinstance(origin, str) or origin not in {
+        "source_dataset",
+        "synthetic_challenge",
+    }:
+        raise ValueError(f"Human-adjudicated claim {example_id} has invalid origin")
+    if not isinstance(example.get("example_id"), str) or not example["example_id"]:
+        raise ValueError(f"Human-adjudicated claim {example_id} needs example_id")
+    if example.get("claim_id") != example_id:
+        raise ValueError(f"Human-adjudicated claim {example_id} lost its claim ID")
+    if not isinstance(example.get("original_answer_segment"), str) or not example[
+        "original_answer_segment"
+    ].strip():
+        raise ValueError(f"Human-adjudicated claim {example_id} needs original segment")
+    if origin == "source_dataset":
+        if example.get("source_example_id") != example["example_id"]:
+            raise ValueError(f"Human claim {example_id} lost its source example ID")
+        if example.get("original_answer_segment_source") != "source_claim":
+            raise ValueError(f"Human claim {example_id} has invalid source provenance")
+    elif example.get("source_example_id") is not None:
+        raise ValueError(f"Synthetic claim {example_id} must not claim a source example ID")
+    elif example.get("original_answer_segment_source") != "challenge_answer":
+        raise ValueError(f"Synthetic claim {example_id} has invalid answer provenance")
+
     provisional_labels = example.get("provisional_labels")
     if not isinstance(provisional_labels, dict):
         raise ValueError(f"Human-adjudicated claim {example_id} must retain provisional labels")
@@ -113,27 +296,6 @@ def _validate_human_example(example: dict[str, Any], example_id: str) -> None:
         not isinstance(source_verdict, str) or source_verdict not in VERDICT_LABELS
     ):
         raise ValueError(f"Human-adjudicated claim {example_id} has invalid source label")
-
-    reviewer = example.get("reviewer")
-    if not isinstance(reviewer, str) or not reviewer.strip():
-        raise ValueError(f"Human-adjudicated claim {example_id} needs reviewer identity")
-    reviewed_at = example.get("reviewed_at")
-    if not isinstance(reviewed_at, str) or not reviewed_at.strip():
-        raise ValueError(f"Human-adjudicated claim {example_id} needs reviewed_at")
-    try:
-        parsed_timestamp = datetime.fromisoformat(reviewed_at.replace("Z", "+00:00"))
-    except ValueError as error:
-        raise ValueError(
-            f"Human-adjudicated claim {example_id} has invalid reviewed_at"
-        ) from error
-    if parsed_timestamp.tzinfo is None or parsed_timestamp.utcoffset() is None:
-        raise ValueError(
-            f"Human-adjudicated claim {example_id} reviewed_at needs a timezone"
-        )
-    if not isinstance(example.get("reviewer_notes"), str) or not example[
-        "reviewer_notes"
-    ].strip():
-        raise ValueError(f"Human-adjudicated claim {example_id} needs reviewer notes")
 
     cited_ids = example["cited_source_ids"]
     if any(
@@ -160,37 +322,188 @@ def _validate_human_example(example: dict[str, Any], example_id: str) -> None:
         if source_id in evidence_by_id:
             raise ValueError(f"Human-adjudicated claim {example_id} repeats an evidence source")
         evidence_by_id[source_id] = text
+    source_evidence = example.get("source_evidence")
+    if not isinstance(source_evidence, list):
+        raise ValueError(f"Human-adjudicated claim {example_id} needs source_evidence")
+    source_evidence_by_id = {}
+    for source_item in source_evidence:
+        if not isinstance(source_item, dict) or not isinstance(
+            source_item.get("source_id"), str
+        ) or not re.fullmatch(r"S[1-5]", source_item.get("source_id")) or not isinstance(
+            source_item.get("text"), str
+        ) or not source_item["text"].strip():
+            raise ValueError(f"Human-adjudicated claim {example_id} has invalid source_evidence")
+        if source_item["source_id"] in source_evidence_by_id:
+            raise ValueError(f"Human claim {example_id} repeats source_evidence")
+        source_evidence_by_id[source_item["source_id"]] = source_item["text"]
+    for source_id, text in evidence_by_id.items():
+        if source_evidence_by_id.get(source_id) != text:
+            raise ValueError(f"Human claim {example_id} evidence differs from source evidence")
 
-    reviewer_evidence = example.get("reviewer_evidence")
-    if not isinstance(reviewer_evidence, list):
-        raise ValueError(f"Human-adjudicated claim {example_id} needs reviewer evidence records")
-    relations = set()
-    for evidence_item in reviewer_evidence:
-        if not isinstance(evidence_item, dict):
-            raise ValueError(f"Human-adjudicated claim {example_id} has invalid reviewer evidence")
-        source_id = evidence_item.get("source_id")
-        quote = evidence_item.get("quote")
-        relation = evidence_item.get("relation")
-        if not isinstance(source_id, str) or source_id not in evidence_by_id or not isinstance(
-            quote, str
-        ):
-            raise ValueError(f"Human-adjudicated claim {example_id} cites missing evidence")
-        if quote not in evidence_by_id[source_id]:
-            raise ValueError(f"Human-adjudicated claim {example_id} has a non-verbatim quote")
-        if not isinstance(relation, str):
-            raise ValueError(f"Human-adjudicated claim {example_id} has invalid evidence relation")
-        if relation not in {"supports", "contradicts", "does_not_establish", "partial"}:
-            raise ValueError(f"Human-adjudicated claim {example_id} has invalid evidence relation")
-        relations.add(relation)
-    verdict = example["expected_verdict"]
-    required_relation = {
-        "SUPPORTED": "supports",
-        "CONTRADICTED": "contradicts",
-    }.get(verdict)
-    if required_relation and required_relation not in relations:
-        raise ValueError(
-            f"Human-adjudicated claim {example_id} needs {required_relation} evidence"
+    annotations = example.get("reviewer_annotations")
+    if not isinstance(annotations, list) or not annotations:
+        raise ValueError(f"Human-adjudicated claim {example_id} has no reviewer annotations")
+    annotation_reviewer_ids = []
+    for index, annotation in enumerate(annotations):
+        annotation_reviewer_ids.append(
+            _validate_human_annotation(
+                annotation,
+                prefix=f"Human claim {example_id} annotation {index}",
+                seen_annotation_ids=seen_annotation_ids,
+                evidence_by_id=evidence_by_id,
+                cited_ids=set(cited_ids),
+            )
         )
+    if len(annotation_reviewer_ids) != len(set(annotation_reviewer_ids)):
+        raise ValueError(f"Human-adjudicated claim {example_id} repeats a reviewer")
+    if example.get("reviewer_ids") != annotation_reviewer_ids:
+        raise ValueError(f"Human-adjudicated claim {example_id} reviewer IDs do not match")
+    provenance = example.get("decision_provenance")
+    if not isinstance(provenance, str) or provenance not in {
+        "single_reviewer",
+        "reviewer_agreement",
+        "independent_adjudicator",
+    }:
+        raise ValueError(f"Human-adjudicated claim {example_id} has invalid decision provenance")
+    adjudication = example.get("adjudication")
+    dispositions = {item["disposition"] for item in annotations}
+    if provenance == "single_reviewer" and (
+        len(annotations) != 1
+        or adjudication is not None
+        or dispositions != {disposition}
+    ):
+        raise ValueError(f"Human claim {example_id} has invalid single-review provenance")
+    if provenance == "reviewer_agreement" and (
+        len(annotations) < 2
+        or len(dispositions) != 1
+        or adjudication is not None
+        or dispositions != {disposition}
+    ):
+        raise ValueError(f"Human claim {example_id} has invalid agreement provenance")
+    if provenance == "independent_adjudicator":
+        if not isinstance(adjudication, dict):
+            raise ValueError(f"Human claim {example_id} is missing adjudication provenance")
+        needs_resolution = (
+            "NEEDS_ADJUDICATION" in dispositions or len(dispositions) > 1
+        )
+        if not needs_resolution:
+            raise ValueError(f"Human claim {example_id} has unnecessary adjudicator provenance")
+        if adjudication.get("disposition") != disposition:
+            raise ValueError(f"Human claim {example_id} has inconsistent final disposition")
+        if adjudication.get("adjudicator_id") != example.get("adjudicator_id"):
+            raise ValueError(f"Human claim {example_id} has inconsistent adjudicator identity")
+        if adjudication.get("review_annotation_ids") != [
+            item["annotation_id"] for item in annotations
+        ]:
+            raise ValueError(f"Human claim {example_id} adjudication omits reviewer annotations")
+        _validate_human_timestamp(
+            adjudication.get("adjudicated_at"),
+            f"Human claim {example_id} adjudication",
+        )
+        if not isinstance(adjudication.get("rationale"), str) or not adjudication[
+            "rationale"
+        ].strip():
+            raise ValueError(f"Human claim {example_id} needs adjudication rationale")
+        adjudication_relations = _validate_human_evidence(
+            adjudication.get("evidence"),
+            evidence_by_id=evidence_by_id,
+            cited_ids=set(cited_ids),
+            prefix=f"Human claim {example_id} adjudication",
+        )
+        if disposition == "SUPPORTED" and "supports" not in adjudication_relations:
+            raise ValueError(f"Human claim {example_id} adjudication needs support evidence")
+        if disposition == "CONTRADICTED" and "contradicts" not in adjudication_relations:
+            raise ValueError(
+                f"Human claim {example_id} adjudication needs contradicting evidence"
+            )
+        if adjudication.get("adjudicator_id") in annotation_reviewer_ids:
+            raise ValueError(f"Human claim {example_id} adjudicator is not independent")
+    final_relations = _validate_human_evidence(
+        example.get("reviewer_evidence"),
+        evidence_by_id=evidence_by_id,
+        cited_ids=set(cited_ids),
+        prefix=f"Human claim {example_id} final decision",
+    )
+    if disposition == "SUPPORTED" and "supports" not in final_relations:
+        raise ValueError(f"Human claim {example_id} final decision needs support evidence")
+    if disposition == "CONTRADICTED" and "contradicts" not in final_relations:
+        raise ValueError(
+            f"Human claim {example_id} final decision needs contradicting evidence"
+        )
+
+
+def _validate_excluded_human_example(
+    example: Any,
+    seen_annotation_ids: set[str],
+) -> None:
+    if not isinstance(example, dict):
+        raise ValueError("Excluded human claims must be objects")
+    if example.get("reviewer_disposition") != "NOT_APPLICABLE":
+        raise ValueError("Excluded human claims must have NOT_APPLICABLE disposition")
+    if example.get("expected_verdict") is not None:
+        raise ValueError("NOT_APPLICABLE claims must not have a verifier verdict")
+    if example.get("annotation_schema_version") != 2:
+        raise ValueError("Excluded human claim has invalid schema version")
+    if not isinstance(example.get("adjudication_status"), str) or example.get(
+        "adjudication_status"
+    ) not in {"REVIEWED", "RESOLVED"}:
+        raise ValueError("Excluded human claim is not genuinely reviewed")
+    if not isinstance(example.get("reviewer_annotations"), list) or not example[
+        "reviewer_annotations"
+    ]:
+        raise ValueError("Excluded human claim has no reviewer annotations")
+    origin = example.get("origin")
+    if not isinstance(origin, str) or origin not in {
+        "source_dataset",
+        "synthetic_challenge",
+    }:
+        raise ValueError("Excluded human claim has invalid origin")
+    if not isinstance(example.get("example_id"), str) or not example["example_id"]:
+        raise ValueError("Excluded human claim needs example_id")
+    if example.get("claim_id") != example.get("id"):
+        raise ValueError("Excluded human claim lost its claim ID")
+    if origin == "source_dataset":
+        if example.get("source_example_id") != example["example_id"]:
+            raise ValueError("Excluded source claim lost its source example ID")
+        if example.get("original_answer_segment_source") != "source_claim":
+            raise ValueError("Excluded source claim has invalid source provenance")
+    elif (
+        example.get("source_example_id") is not None
+        or example.get("original_answer_segment_source") != "challenge_answer"
+    ):
+        raise ValueError("Excluded synthetic claim has invalid provenance")
+    evidence = example.get("evidence")
+    if not isinstance(evidence, list):
+        raise ValueError("Excluded human claim has invalid evidence")
+    cited_source_ids = example.get("cited_source_ids")
+    if not isinstance(cited_source_ids, list) or any(
+        not isinstance(source_id, str) or not re.fullmatch(r"S[1-5]", source_id)
+        for source_id in cited_source_ids
+    ):
+        raise ValueError("Excluded human claim has invalid cited source IDs")
+    cited_ids = set(cited_source_ids)
+    evidence_by_id = {}
+    for item in evidence:
+        if (
+            not isinstance(item, dict)
+            or item.get("source_id") not in cited_ids
+            or not isinstance(item.get("text"), str)
+        ):
+            raise ValueError("Excluded human claim has invalid evidence mapping")
+        evidence_by_id[item["source_id"]] = item["text"]
+    reviewer_ids = []
+    for index, annotation in enumerate(example["reviewer_annotations"]):
+        reviewer_ids.append(
+            _validate_human_annotation(
+                annotation,
+                prefix=f"Excluded claim annotation {index}",
+                seen_annotation_ids=seen_annotation_ids,
+                evidence_by_id=evidence_by_id,
+                cited_ids=cited_ids,
+            )
+        )
+    if example.get("reviewer_ids") != reviewer_ids:
+        raise ValueError("Excluded human claim reviewer IDs do not match")
 
 
 def classification_metrics(

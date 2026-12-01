@@ -1,5 +1,7 @@
 
 from fastapi import APIRouter, Depends, HTTPException
+import httpx
+import os
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 
@@ -160,10 +162,36 @@ async def chat_with_documents(
         db.rollback()
         raise
 
+    except httpx.TimeoutException:
+        db.rollback()
+        raise HTTPException(
+            status_code=504,
+            detail="The local Ollama request timed out. Try a shorter question or increase the timeout.",
+        )
+
+    except httpx.ConnectError:
+        db.rollback()
+        raise HTTPException(
+            status_code=503,
+            detail="Ollama is unavailable. Start Ollama and ensure it is running on "
+                   f"{os.getenv('OLLAMA_BASE_URL', 'http://localhost:11434')}.",
+        )
+
+    except httpx.HTTPStatusError as exc:
+        db.rollback()
+        status_code = exc.response.status_code
+        if status_code == 404:
+            detail = (
+                f"Ollama model '{os.getenv('OLLAMA_MODEL', 'llama3.2')}' is not downloaded. "
+                "Run `ollama pull` for the configured model."
+            )
+        else:
+            detail = "Ollama returned an error while generating the answer."
+        raise HTTPException(status_code=502, detail=detail)
+
     except Exception as e:
         db.rollback()
-
         raise HTTPException(
             status_code=500,
-            detail=f"Chat processing failed: {str(e)}"
+            detail="Chat processing failed. Please check backend logs.",
         )

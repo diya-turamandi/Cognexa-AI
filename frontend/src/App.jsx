@@ -1,759 +1,456 @@
-
-import { useState, useEffect, useRef } from "react";
-
+import { useEffect, useRef, useState } from "react";
 import {
-  LayoutDashboard,
-  Files,
-  MessageSquare,
-  UploadCloud,
-  Search,
-  Bell,
-  Plus,
-  Sparkles,
-  Clock3,
-  HardDrive,
-  ArrowUpRight,
-  Menu,
-  X,
-  Send,
-  BookOpen,
-  CheckCircle2,
   AlertCircle,
-  LoaderCircle,
+  ArrowUpRight,
+  BrainCircuit,
+  CheckCircle2,
   ChevronRight,
   FileText,
-  Trash2,
-  BrainCircuit,
+  Files,
+  LayoutDashboard,
+  LoaderCircle,
+  Menu,
+  MessageSquare,
+  Plus,
+  Search,
+  Send,
   ShieldCheck,
+  Trash2,
+  UploadCloud,
+  X,
 } from "lucide-react";
+import {
+  checkBackend,
+  createSession,
+  deleteDocument,
+  deleteSession,
+  getDocumentChunks,
+  getDocuments,
+  getSession,
+  getSessions,
+  sendChatMessage,
+  uploadDocument,
+} from "./api";
 
-import { uploadDocument, checkBackend } from "./api";
-
-const navigation = [
+const NAVIGATION = [
   { name: "Dashboard", icon: LayoutDashboard },
   { name: "My Documents", icon: Files },
   { name: "AI Assistant", icon: MessageSquare },
 ];
 
+function formatFileSize(bytes) {
+  if (!bytes) return "0 KB";
+  return bytes >= 1024 * 1024
+    ? `${(bytes / (1024 * 1024)).toFixed(2)} MB`
+    : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+function formatDate(value) {
+  if (!value) return "Unknown";
+  return new Intl.DateTimeFormat(undefined, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(value));
+}
+
 function App() {
   const [activePage, setActivePage] = useState("Dashboard");
   const [documents, setDocuments] = useState([]);
+  const [sessions, setSessions] = useState([]);
+  const [selectedDocument, setSelectedDocument] = useState(null);
+  const [selectedChunks, setSelectedChunks] = useState([]);
+  const [activeSession, setActiveSession] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [chatInput, setChatInput] = useState("");
   const [search, setSearch] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [chatLoading, setChatLoading] = useState(false);
+  const [loadingData, setLoadingData] = useState(true);
   const [backendOnline, setBackendOnline] = useState(false);
   const [error, setError] = useState("");
-  const [selectedDocument, setSelectedDocument] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-
   const fileInput = useRef(null);
+  const chatEnd = useRef(null);
+
+  const loadData = async () => {
+    try {
+      const [documentData, sessionData] = await Promise.all([
+        getDocuments(),
+        getSessions(),
+      ]);
+      setDocuments(documentData.documents || []);
+      setSessions(sessionData || []);
+      setError("");
+    } catch (err) {
+      setError(err.response?.data?.detail || "Could not load workspace data.");
+    } finally {
+      setLoadingData(false);
+    }
+  };
 
   useEffect(() => {
     checkBackend()
       .then(() => setBackendOnline(true))
       .catch(() => setBackendOnline(false));
+    loadData();
   }, []);
+
+  useEffect(() => {
+    chatEnd.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, chatLoading]);
 
   const handleUpload = async (file) => {
     if (!file) return;
-
     setError("");
-
     if (!file.name.toLowerCase().endsWith(".pdf")) {
       setError("Please upload a PDF file.");
       return;
     }
-
     if (file.size > 15 * 1024 * 1024) {
       setError("File size must be less than 15 MB.");
       return;
     }
 
     setUploading(true);
-
+    setUploadProgress(0);
     try {
-      const result = await uploadDocument(file);
-
-      const newDocument = {
-        ...result.document,
-        extracted_text: result.extracted_text,
-        pages: result.pages,
-        uploadedAt: new Date().toLocaleDateString(),
-      };
-
-      setDocuments((previous) => [
-        newDocument,
-        ...previous,
-      ]);
-
+      await uploadDocument(file, (event) => {
+        if (event.total) setUploadProgress(Math.round((event.loaded * 100) / event.total));
+      });
+      await loadData();
+      setUploadProgress(100);
       setActivePage("My Documents");
-
     } catch (err) {
-      setError(
-        err.response?.data?.detail ||
-        "Upload failed. Check your backend connection."
-      );
+      setError(err.response?.data?.detail || "Upload failed. Check the backend and try again.");
     } finally {
       setUploading(false);
+      if (fileInput.current) fileInput.current.value = "";
+    }
+  };
 
-      if (fileInput.current) {
-        fileInput.current.value = "";
+  const handleDeleteDocument = async (documentId) => {
+    if (!window.confirm("Delete this document and its indexed content?")) return;
+    try {
+      await deleteDocument(documentId);
+      await loadData();
+      setSelectedDocument(null);
+    } catch (err) {
+      setError(err.response?.data?.detail || "Could not delete the document.");
+    }
+  };
+
+  const openDocument = async (document) => {
+    setSelectedDocument(document);
+    setSelectedChunks([]);
+    try {
+      const result = await getDocumentChunks(document.id);
+      setSelectedChunks(result.chunks || []);
+    } catch (err) {
+      setError(err.response?.data?.detail || "Could not load document chunks.");
+    }
+  };
+
+  const openSession = async (sessionId) => {
+    try {
+      const session = await getSession(sessionId);
+      setActiveSession(session);
+      setMessages(session.messages || []);
+      setError("");
+    } catch (err) {
+      setError(err.response?.data?.detail || "Could not open chat session.");
+    }
+  };
+
+  const handleCreateSession = async (documentId = null) => {
+    try {
+      const session = await createSession({
+        title: "New Chat",
+        documentId,
+      });
+      setSessions((previous) => [session, ...previous]);
+      setActiveSession(session);
+      setMessages([]);
+      setActivePage("AI Assistant");
+    } catch (err) {
+      setError(err.response?.data?.detail || "Could not create chat session.");
+    }
+  };
+
+  const handleDeleteSession = async (sessionId) => {
+    if (!window.confirm("Delete this chat session?")) return;
+    try {
+      await deleteSession(sessionId);
+      setSessions((previous) => previous.filter((session) => session.id !== sessionId));
+      if (activeSession?.id === sessionId) {
+        setActiveSession(null);
+        setMessages([]);
+      }
+    } catch (err) {
+      setError(err.response?.data?.detail || "Could not delete chat session.");
+    }
+  };
+
+  const handleSend = async () => {
+    const question = chatInput.trim();
+    if (!question) return;
+    let session = activeSession;
+    if (!session) {
+      try {
+        session = await createSession({ title: "New Chat", documentId: null });
+        setSessions((previous) => [session, ...previous]);
+      } catch (err) {
+        setError(err.response?.data?.detail || "Could not create chat session.");
+        return;
       }
     }
-  };
 
-  const handleDrop = (event) => {
-    event.preventDefault();
-
-    const file = event.dataTransfer.files[0];
-
-    handleUpload(file);
-  };
-
-  const filteredDocuments = documents.filter((doc) =>
-    doc.filename.toLowerCase().includes(search.toLowerCase())
-  );
-
-  const totalPages = documents.reduce(
-    (total, doc) => total + doc.page_count,
-    0
-  );
-
-  const deleteDocument = (id) => {
-    setDocuments((previous) =>
-      previous.filter((doc) => doc.id !== id)
-    );
-
-    if (selectedDocument?.id === id) {
-      setSelectedDocument(null);
+    setActiveSession(session);
+    setChatInput("");
+    setChatLoading(true);
+    setMessages((previous) => [
+      ...previous,
+      { role: "user", content: question, created_at: new Date().toISOString() },
+    ]);
+    try {
+      const result = await sendChatMessage(session.id, question);
+      setMessages((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          content: result.answer,
+          sources: result.sources,
+          citation_validation: result.citation_validation,
+          created_at: new Date().toISOString(),
+        },
+      ]);
+      const updatedSession = await getSession(session.id);
+      setActiveSession(updatedSession);
+      await loadData();
+    } catch (err) {
+      setMessages((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          content: err.response?.data?.detail || "The chat request failed.",
+          error: true,
+          created_at: new Date().toISOString(),
+        },
+      ]);
+    } finally {
+      setChatLoading(false);
     }
   };
+
+  const filteredDocuments = documents.filter((document) =>
+    document.filename.toLowerCase().includes(search.toLowerCase())
+  );
+  const totalPages = documents.reduce((total, document) => total + (document.page_count || 0), 0);
+  const storageUsed = documents.reduce((total, document) => total + (document.file_size || 0), 0);
 
   const renderDashboard = () => (
     <>
-      <div className="mb-8">
-        <div className="flex items-center gap-2 text-sm text-purple-600 mb-3">
-          <Sparkles size={16} />
-          YOUR PERSONAL KNOWLEDGE SPACE
-        </div>
-
-        <h1 className="text-3xl font-bold text-gray-900">
-          Welcome to MindVault.
-        </h1>
-
-        <p className="text-gray-500 mt-2">
-          Your knowledge, organized and ready to explore.
-        </p>
-      </div>
-
+      <PageHeading
+        eyebrow="YOUR PERSONAL KNOWLEDGE SPACE"
+        title="Welcome to Cognexa."
+        description="Your documents, conversations, and evidence in one workspace."
+      />
+      {error && <ErrorBanner message={error} />}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
-
-        <StatCard
-          title="Total Documents"
-          value={documents.length}
-          icon={Files}
-          color="purple"
-          subtitle="Uploaded documents"
-        />
-
-        <StatCard
-          title="Total Pages"
-          value={totalPages}
-          icon={BookOpen}
-          color="blue"
-          subtitle="Pages extracted"
-        />
-
-        <StatCard
-          title="Storage Used"
-          value={
-            (documents.reduce(
-              (total, doc) => total + doc.file_size,
-              0
-            ) / (1024 * 1024)).toFixed(2) + " MB"
-          }
-          icon={HardDrive}
-          color="green"
-          subtitle="Uploaded PDF files"
-        />
-
-        <StatCard
-          title="AI Status"
-          value="Coming Soon"
-          icon={BrainCircuit}
-          color="orange"
-          subtitle="RAG engine upcoming"
-        />
-
+        <StatCard title="Total Documents" value={documents.length} icon={Files} color="purple" subtitle="Indexed in your library" />
+        <StatCard title="Total Pages" value={totalPages} icon={FileText} color="blue" subtitle="PDF pages extracted" />
+        <StatCard title="Storage Used" value={formatFileSize(storageUsed)} icon={ShieldCheck} color="green" subtitle="Uploaded PDF files" />
+        <StatCard title="Chat Sessions" value={sessions.length} icon={MessageSquare} color="orange" subtitle="Conversation history" />
       </div>
-
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-
-        <div className="xl:col-span-2 bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
-
-          <div className="flex justify-between items-center mb-6">
-            <div>
-              <h2 className="font-bold text-lg">
-                Upload your knowledge
-              </h2>
-
-              <p className="text-gray-400 text-sm mt-1">
-                Add PDFs to your personal knowledge library.
-              </p>
-            </div>
-
-            <div className="bg-purple-50 p-3 rounded-xl">
-              <UploadCloud className="text-purple-600" />
-            </div>
-          </div>
-
-          <div
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={handleDrop}
-            className="border-2 border-dashed border-purple-200 rounded-2xl bg-purple-50/40 p-10 text-center hover:border-purple-500 transition"
-          >
-
-            <div className="mx-auto w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mb-4">
-              <UploadCloud
-                size={30}
-                className="text-purple-600"
-              />
-            </div>
-
-            <h3 className="font-semibold text-gray-800">
-              Drag and drop your PDF here
-            </h3>
-
-            <p className="text-gray-400 text-sm mt-2">
-              Or browse files from your computer
-            </p>
-
-            <input
-              type="file"
-              accept=".pdf,application/pdf"
-              ref={fileInput}
-              className="hidden"
-              onChange={(e) =>
-                handleUpload(e.target.files[0])
-              }
-            />
-
-            <button
-              onClick={() => fileInput.current?.click()}
-              disabled={uploading}
-              className="mt-6 bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-medium text-sm disabled:opacity-60"
-            >
-              {uploading ? (
-                <span className="flex items-center gap-2">
-                  <LoaderCircle className="animate-spin" size={17} />
-                  Processing PDF...
-                </span>
-              ) : (
-                "Browse Files"
-              )}
-            </button>
-
-            <p className="text-xs text-gray-400 mt-4">
-              PDF format · Maximum 15 MB
-            </p>
-
-          </div>
-
-          {error && (
-            <div className="mt-4 flex items-center gap-2 text-red-600 text-sm bg-red-50 p-3 rounded-lg">
-              <AlertCircle size={17} />
-              {error}
-            </div>
-          )}
-
+      <div className="grid grid-cols-1 xl:grid-cols-[1.35fr_0.65fr] gap-6">
+        <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+          <SectionHeading title="Upload knowledge" description="Add a PDF to the document-grounded assistant." icon={UploadCloud} />
+          <DropZone
+            uploading={uploading}
+            progress={uploadProgress}
+            onBrowse={() => fileInput.current?.click()}
+            onDrop={(event) => {
+              event.preventDefault();
+              handleUpload(event.dataTransfer.files[0]);
+            }}
+          />
         </div>
-
-        <div className="bg-gradient-to-br from-purple-900 via-purple-800 to-indigo-900 rounded-2xl p-6 text-white flex flex-col justify-between">
-
+        <div className="rounded-2xl p-6 text-white bg-gradient-to-br from-[#17152b] via-[#32235f] to-[#6250a2] flex flex-col justify-between">
           <div>
-            <div className="bg-white/10 w-12 h-12 rounded-xl flex items-center justify-center mb-6">
-              <Sparkles size={25} />
-            </div>
-
-            <p className="text-purple-200 text-xs tracking-widest font-semibold">
-              YOUR SECOND BRAIN
-            </p>
-
-            <h2 className="text-2xl font-bold mt-3 leading-snug">
-              Turn documents into knowledge.
-            </h2>
-
-            <p className="text-purple-200 text-sm mt-4 leading-6">
-              Soon, ask questions, discover connections
-              and get intelligent answers directly from
-              your documents.
-            </p>
+            <div className="bg-white/10 w-12 h-12 rounded-xl flex items-center justify-center mb-6"><BrainCircuit size={24} /></div>
+            <p className="text-purple-200 text-xs tracking-widest font-semibold">DOCUMENT-GROUNDED AI</p>
+            <h2 className="text-2xl font-bold mt-3">Ask with evidence.</h2>
+            <p className="text-purple-100/80 text-sm mt-4 leading-6">Search the library and receive answers with verified source citations.</p>
           </div>
-
-          <div className="mt-8">
-            <div className="flex items-center gap-2 text-sm text-purple-200">
-              <ShieldCheck size={17} />
-              Document-grounded AI coming soon
-            </div>
-
-            <button
-              onClick={() => setActivePage("AI Assistant")}
-              className="mt-5 flex items-center gap-2 bg-white text-purple-900 px-5 py-3 rounded-xl text-sm font-semibold hover:bg-purple-100"
-            >
-              Explore AI Assistant
-              <ArrowUpRight size={17} />
-            </button>
-          </div>
-
-        </div>
-
-      </div>
-
-      <div className="mt-8 bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
-
-        <div className="flex justify-between items-center mb-5">
-          <div>
-            <h2 className="font-bold text-lg">
-              Recent Documents
-            </h2>
-
-            <p className="text-sm text-gray-400 mt-1">
-              Your latest uploads
-            </p>
-          </div>
-
-          <button
-            onClick={() => setActivePage("My Documents")}
-            className="text-purple-600 text-sm font-semibold flex items-center gap-1"
-          >
-            View all <ChevronRight size={16} />
+          <button onClick={() => setActivePage("AI Assistant")} className="mt-8 flex items-center justify-between bg-white text-[#32235f] px-5 py-3 rounded-xl text-sm font-semibold">
+            Open AI Assistant <ArrowUpRight size={17} />
           </button>
         </div>
-
-        {documents.length === 0 ? (
-          <EmptyState
-            title="No documents yet"
-            description="Upload your first PDF to get started."
-          />
-        ) : (
-          <DocumentList
-            documents={documents.slice(0, 4)}
-            onSelect={setSelectedDocument}
-            onDelete={deleteDocument}
-          />
-        )}
-
+      </div>
+      <div className="mt-8 bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <SectionHeading title="Recent documents" description="Latest indexed PDFs" action="View all" onAction={() => setActivePage("My Documents")} />
+        {loadingData ? <LoadingState /> : documents.length === 0 ? <EmptyState title="No documents yet" description="Upload your first PDF to get started." /> :
+          <DocumentList documents={documents.slice(0, 5)} onSelect={openDocument} onDelete={handleDeleteDocument} />}
       </div>
     </>
   );
 
   const renderDocuments = () => (
     <>
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-8">
-
-        <div>
-          <h1 className="text-3xl font-bold">
-            My Documents
-          </h1>
-
-          <p className="text-gray-500 mt-2">
-            Manage and explore your knowledge library.
-          </p>
-        </div>
-
-        <button
-          onClick={() => fileInput.current?.click()}
-          disabled={uploading}
-          className="bg-purple-600 text-white rounded-xl px-5 py-3 flex items-center justify-center gap-2"
-        >
-          <Plus size={18} />
-          Upload Document
-        </button>
-
-      </div>
-
-      <input
-        ref={fileInput}
-        type="file"
-        accept=".pdf,application/pdf"
-        className="hidden"
-        onChange={(e) => handleUpload(e.target.files[0])}
-      />
-
-      {error && (
-        <p className="text-red-600 bg-red-50 p-3 rounded-lg mb-4 text-sm">
-          {error}
-        </p>
-      )}
-
+      <PageHeading title="My Documents" description="Manage and explore your knowledge library." action="Upload Document" onAction={() => fileInput.current?.click()} actionDisabled={uploading} />
+      {error && <ErrorBanner message={error} />}
       <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
-
         <div className="relative mb-6">
-          <Search
-            className="absolute left-4 top-3.5 text-gray-400"
-            size={19}
-          />
-
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search your documents..."
-            className="w-full border border-gray-200 rounded-xl pl-12 pr-4 py-3 outline-none focus:border-purple-400"
-          />
+          <Search className="absolute left-4 top-3.5 text-gray-400" size={19} />
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search your documents..." className="w-full border border-gray-200 rounded-xl pl-12 pr-4 py-3 outline-none focus:border-purple-400" />
         </div>
-
-        {uploading && (
-          <p className="text-purple-600 text-sm mb-4 flex items-center gap-2">
-            <LoaderCircle size={16} className="animate-spin" />
-            Processing document...
-          </p>
-        )}
-
-        {filteredDocuments.length === 0 ? (
-          <EmptyState
-            title="No matching documents"
-            description="Upload a PDF or try another search."
-          />
-        ) : (
-          <DocumentList
-            documents={filteredDocuments}
-            onSelect={setSelectedDocument}
-            onDelete={deleteDocument}
-          />
-        )}
-
+        {uploading && <div className="text-purple-600 text-sm mb-4"><div className="flex items-center gap-2"><LoaderCircle size={16} className="animate-spin" /> Processing document... {uploadProgress}%</div><div className="h-1.5 bg-purple-100 rounded mt-2"><div className="h-full bg-purple-600 rounded" style={{ width: `${uploadProgress}%` }} /></div></div>}
+        {loadingData ? <LoadingState /> : filteredDocuments.length === 0 ? <EmptyState title="No matching documents" description="Upload a PDF or try another search." /> :
+          <DocumentList documents={filteredDocuments} onSelect={openDocument} onDelete={handleDeleteDocument} />}
       </div>
     </>
   );
 
   const renderAssistant = () => (
-    <div className="max-w-3xl mx-auto text-center py-20">
-
-      <div className="w-20 h-20 bg-purple-100 rounded-3xl flex items-center justify-center mx-auto mb-6">
-        <BrainCircuit size={38} className="text-purple-600" />
-      </div>
-
-      <span className="text-purple-600 font-semibold text-sm">
-        NEXT DEVELOPMENT MILESTONE
-      </span>
-
-      <h1 className="text-3xl font-bold mt-4">
-        Meet your AI Knowledge Assistant.
-      </h1>
-
-      <p className="text-gray-500 mt-4 leading-7">
-        Your AI assistant will answer questions using
-        your uploaded documents, provide source citations
-        and retrieve relevant information.
-      </p>
-
-      <div className="bg-white rounded-2xl border border-gray-100 p-6 mt-8 text-left shadow-sm">
-
-        <div className="flex items-center gap-3">
-          <Sparkles className="text-purple-600" />
-          <h3 className="font-semibold">
-            Coming in the RAG milestone
-          </h3>
-        </div>
-
-        <ul className="mt-5 space-y-4 text-sm text-gray-600">
-          {[
-            "Ask questions about uploaded PDFs",
-            "Semantic document search",
-            "Answers with page-level citations",
-            "Conversation history",
-            "Hybrid retrieval and reranking",
-          ].map((item) => (
-            <li key={item} className="flex items-center gap-3">
-              <CheckCircle2
-                size={17}
-                className="text-purple-500"
-              />
-              {item}
-            </li>
+    <div className="h-[calc(100vh-128px)] min-h-[580px] grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] gap-5">
+      <aside className="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm overflow-hidden flex flex-col">
+        <button onClick={() => handleCreateSession()} className="w-full bg-purple-600 hover:bg-purple-700 text-white px-4 py-3 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold">
+          <Plus size={18} /> New chat
+        </button>
+        <div className="mt-5 flex-1 overflow-y-auto">
+          <p className="text-xs text-gray-400 font-semibold px-2 mb-3">RECENT CHATS</p>
+          {sessions.map((session) => (
+            <div key={session.id} className={`group rounded-xl mb-1 flex items-center ${activeSession?.id === session.id ? "bg-purple-50" : "hover:bg-gray-50"}`}>
+              <button onClick={() => openSession(session.id)} className="flex-1 text-left px-3 py-3 min-w-0">
+                <p className="text-sm font-medium truncate">{session.title || "New Chat"}</p>
+                <p className="text-xs text-gray-400 mt-1">{formatDate(session.updated_at)}</p>
+              </button>
+              <button onClick={() => handleDeleteSession(session.id)} className="p-2 mr-1 text-gray-300 opacity-0 group-hover:opacity-100 hover:text-red-500" title="Delete chat"><Trash2 size={15} /></button>
+            </div>
           ))}
-        </ul>
-
-      </div>
-
+        </div>
+      </aside>
+      <section className="bg-white border border-gray-100 rounded-2xl shadow-sm flex flex-col min-h-0">
+        {error && <div className="px-5 pt-4"><ErrorBanner message={error} /></div>}
+        <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+          <div>
+            <h2 className="font-semibold">{activeSession?.title || "New conversation"}</h2>
+            <p className="text-xs text-gray-400 mt-1">{activeSession?.document_id ? "Searching selected document" : "Searching all uploaded documents"}</p>
+          </div>
+          {documents.length > 0 && (
+            <select value={activeSession?.document_id || ""} onChange={(event) => handleCreateSession(event.target.value || null)} className="max-w-52 border border-gray-200 rounded-lg px-3 py-2 text-xs outline-none">
+              <option value="">All documents</option>
+              {documents.map((document) => <option key={document.id} value={document.id}>{document.filename}</option>)}
+            </select>
+          )}
+        </div>
+        <div className="flex-1 overflow-y-auto p-5 md:p-7">
+          {messages.length === 0 ? (
+            <div className="h-full flex items-center justify-center text-center">
+              <div className="max-w-md">
+                <div className="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-5"><BrainCircuit className="text-purple-600" size={30} /></div>
+                <h1 className="text-2xl font-bold">What would you like to know?</h1>
+                <p className="text-gray-500 mt-3 text-sm leading-6">Ask a grounded question. Cognexa will cite the document evidence supporting its answer.</p>
+                {documents.length === 0 && <button onClick={() => setActivePage("My Documents")} className="mt-5 text-purple-600 text-sm font-semibold">Upload a document first</button>}
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-6">
+              {messages.map((message, index) => <ChatMessage key={`${message.created_at || index}-${index}`} message={message} />)}
+              {chatLoading && <div className="flex items-center gap-2 text-sm text-gray-500"><LoaderCircle size={16} className="animate-spin" /> Retrieving evidence and generating answer...</div>}
+              <div ref={chatEnd} />
+            </div>
+          )}
+        </div>
+        <div className="p-4 border-t border-gray-100">
+          <div className="flex items-end gap-3 border border-gray-200 rounded-2xl p-2 focus-within:border-purple-400">
+            <textarea value={chatInput} onChange={(event) => setChatInput(event.target.value)} onKeyDown={(event) => {
+              if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); handleSend(); }
+            }} rows={1} placeholder={documents.length ? "Ask about your documents..." : "Upload a document to begin..."} className="flex-1 resize-none px-3 py-2 outline-none max-h-32 text-sm" />
+            <button onClick={handleSend} disabled={chatLoading || !chatInput.trim()} className="w-10 h-10 shrink-0 bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white rounded-xl flex items-center justify-center"><Send size={17} /></button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 
   return (
     <div className="min-h-screen flex">
-
-      {sidebarOpen && (
-        <div
-          onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 bg-black/30 z-40 lg:hidden"
-        />
-      )}
-
+      {sidebarOpen && <div onClick={() => setSidebarOpen(false)} className="fixed inset-0 bg-black/30 z-40 lg:hidden" />}
       <aside className={`fixed lg:sticky top-0 left-0 z-50 w-64 h-screen bg-white border-r border-gray-100 flex flex-col transition-transform ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
-
         <div className="p-6 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="bg-purple-600 text-white w-10 h-10 rounded-xl flex items-center justify-center">
-              <BrainCircuit size={24} />
-            </div>
-
-            <div>
-              <h2 className="font-bold text-xl">
-                Cognexa<span className="text-purple-600">.</span>
-              </h2>
-
-              <p className="text-xs text-gray-400">
-                Your Second Brain
-              </p>
-            </div>
-          </div>
-
-          <button
-            className="lg:hidden"
-            onClick={() => setSidebarOpen(false)}
-          >
-            <X />
-          </button>
+          <div className="flex items-center gap-3"><div className="bg-purple-600 text-white w-10 h-10 rounded-xl flex items-center justify-center"><BrainCircuit size={24} /></div><div><h2 className="font-bold text-xl">Cognexa<span className="text-purple-600">.</span></h2><p className="text-xs text-gray-400">Document Intelligence</p></div></div>
+          <button className="lg:hidden" onClick={() => setSidebarOpen(false)}><X /></button>
         </div>
-
         <div className="px-4 mt-5">
-          <p className="text-xs text-gray-400 font-semibold tracking-widest px-3 mb-4">
-            WORKSPACE
-          </p>
-
-          {navigation.map((item) => {
+          <p className="text-xs text-gray-400 font-semibold tracking-widest px-3 mb-4">WORKSPACE</p>
+          {NAVIGATION.map((item) => {
             const Icon = item.icon;
-
-            return (
-              <button
-                key={item.name}
-                onClick={() => {
-                  setActivePage(item.name);
-                  setSidebarOpen(false);
-                }}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl mb-2 text-sm font-medium transition ${activePage === item.name
-                    ? "bg-purple-50 text-purple-700"
-                    : "text-gray-500 hover:bg-gray-50"
-                  }`}
-              >
-                <Icon size={19} />
-                {item.name}
-              </button>
-            );
+            return <button key={item.name} onClick={() => { setActivePage(item.name); setSidebarOpen(false); }} className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl mb-2 text-sm font-medium transition ${activePage === item.name ? "bg-purple-50 text-purple-700" : "text-gray-500 hover:bg-gray-50"}`}><Icon size={19} />{item.name}</button>;
           })}
         </div>
-
-        <div className="mt-auto p-5">
-          <div className="bg-purple-50 rounded-2xl p-4">
-            <Sparkles className="text-purple-600 mb-3" size={20} />
-
-            <h3 className="font-semibold text-sm">
-              Keep learning.
-            </h3>
-
-            <p className="text-xs text-gray-500 mt-2 leading-5">
-              Your personal knowledge base is growing.
-            </p>
-          </div>
-
-          <div className="mt-5 text-xs text-gray-400 text-center">
-            COGNEXA AI · VERSION 1.0
-          </div>
-        </div>
-
+        <div className="mt-auto p-5"><div className="bg-purple-50 rounded-2xl p-4"><SparklesIcon /><h3 className="font-semibold text-sm mt-3">Keep learning.</h3><p className="text-xs text-gray-500 mt-2 leading-5">Your knowledge base is ready to explore.</p></div></div>
       </aside>
-
       <main className="flex-1 min-w-0">
-
         <header className="h-20 bg-white border-b border-gray-100 flex items-center justify-between px-5 md:px-8 sticky top-0 z-30">
-
-          <div className="flex items-center gap-4">
-            <button
-              className="lg:hidden"
-              onClick={() => setSidebarOpen(true)}
-            >
-              <Menu />
-            </button>
-
-            <div>
-              <p className="text-sm font-semibold">
-                {activePage}
-              </p>
-
-              <p className="text-xs text-gray-400">
-                Cognexa AI Workspace
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4">
-
-            <div className="hidden sm:flex items-center gap-2 text-xs text-gray-500">
-              <span className={`w-2 h-2 rounded-full ${backendOnline ? "bg-green-500" : "bg-red-400"}`} />
-
-              {backendOnline ? "Backend connected" : "Backend offline"}
-            </div>
-
-            <button className="relative p-2 text-gray-500 hover:bg-gray-50 rounded-xl">
-              <Bell size={20} />
-            </button>
-
-            <div className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
-              D
-            </div>
-
-          </div>
-
+          <div className="flex items-center gap-4"><button className="lg:hidden" onClick={() => setSidebarOpen(true)}><Menu /></button><div><p className="text-sm font-semibold">{activePage}</p><p className="text-xs text-gray-400">Cognexa AI Workspace</p></div></div>
+          <div className="flex items-center gap-3"><div className="hidden sm:flex items-center gap-2 text-xs text-gray-500"><span className={`w-2 h-2 rounded-full ${backendOnline ? "bg-green-500" : "bg-red-400"}`} />{backendOnline ? "Backend connected" : "Backend offline"}</div><div className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold">AI</div></div>
         </header>
-
         <div className="p-5 md:p-8 max-w-[1500px] mx-auto">
-
           {activePage === "Dashboard" && renderDashboard()}
-
           {activePage === "My Documents" && renderDocuments()}
-
           {activePage === "AI Assistant" && renderAssistant()}
-
         </div>
-
       </main>
-
-      {selectedDocument && (
-        <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
-
-          <div className="bg-white rounded-2xl w-full max-w-3xl max-h-[85vh] flex flex-col">
-
-            <div className="p-5 border-b flex items-center justify-between">
-              <div>
-                <h2 className="font-bold">
-                  {selectedDocument.filename}
-                </h2>
-
-                <p className="text-xs text-gray-400 mt-1">
-                  {selectedDocument.page_count} pages
-                </p>
-              </div>
-
-              <button
-                onClick={() => setSelectedDocument(null)}
-                className="p-2 hover:bg-gray-100 rounded-lg"
-              >
-                <X />
-              </button>
-            </div>
-
-            <div className="p-6 overflow-y-auto whitespace-pre-wrap text-sm leading-7 text-gray-700">
-              {selectedDocument.extracted_text || "No extracted text."}
-            </div>
-
-          </div>
-
-        </div>
-      )}
-
+      {selectedDocument && <DocumentModal document={selectedDocument} chunks={selectedChunks} onClose={() => setSelectedDocument(null)} />}
+      <input ref={fileInput} type="file" accept=".pdf,application/pdf" className="hidden" onChange={(event) => handleUpload(event.target.files[0])} />
     </div>
   );
+}
+
+function SparklesIcon() { return <div className="text-purple-600"><BrainCircuit size={20} /></div>; }
+
+function PageHeading({ eyebrow, title, description, action, onAction, actionDisabled }) {
+  return <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4"><div>{eyebrow && <div className="flex items-center gap-2 text-sm text-purple-600 mb-3"><ShieldCheck size={16} />{eyebrow}</div>}<h1 className="text-3xl font-bold text-gray-900">{title}</h1><p className="text-gray-500 mt-2">{description}</p></div>{action && <button onClick={onAction} disabled={actionDisabled} className="bg-purple-600 text-white rounded-xl px-5 py-3 flex items-center justify-center gap-2 disabled:opacity-60"><Plus size={18} />{action}</button>}</div>;
+}
+
+function SectionHeading({ title, description, icon: Icon, action, onAction }) {
+  return <div className="flex justify-between items-center mb-6"><div><h2 className="font-bold text-lg">{title}</h2><p className="text-gray-400 text-sm mt-1">{description}</p></div>{action ? <button onClick={onAction} className="text-purple-600 text-sm font-semibold flex items-center gap-1">{action}<ChevronRight size={16} /></button> : Icon ? <div className="bg-purple-50 p-3 rounded-xl"><Icon className="text-purple-600" /></div> : null}</div>;
 }
 
 function StatCard({ title, value, icon: Icon, color, subtitle }) {
-  const colors = {
-    purple: "bg-purple-100 text-purple-600",
-    blue: "bg-blue-100 text-blue-600",
-    green: "bg-green-100 text-green-600",
-    orange: "bg-orange-100 text-orange-600",
-  };
+  const colors = { purple: "bg-purple-100 text-purple-600", blue: "bg-blue-100 text-blue-600", green: "bg-green-100 text-green-600", orange: "bg-orange-100 text-orange-600" };
+  return <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm"><div className={`p-3 rounded-xl w-fit ${colors[color]}`}><Icon size={21} /></div><h3 className="text-2xl font-bold mt-5">{value}</h3><p className="font-medium text-sm mt-1">{title}</p><p className="text-xs text-gray-400 mt-2">{subtitle}</p></div>;
+}
 
-  return (
-    <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-
-      <div className="flex items-center justify-between">
-        <div className={`p-3 rounded-xl ${colors[color]}`}>
-          <Icon size={21} />
-        </div>
-
-        <ArrowUpRight size={18} className="text-gray-300" />
-      </div>
-
-      <h3 className="text-2xl font-bold mt-5">
-        {value}
-      </h3>
-
-      <p className="font-medium text-sm mt-1">
-        {title}
-      </p>
-
-      <p className="text-xs text-gray-400 mt-2">
-        {subtitle}
-      </p>
-
-    </div>
-  );
+function DropZone({ uploading, progress, onBrowse, onDrop }) {
+  return <div onDragOver={(event) => event.preventDefault()} onDrop={onDrop} className="border-2 border-dashed border-purple-200 rounded-2xl bg-purple-50/40 p-8 text-center"><div className="mx-auto w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center mb-4"><UploadCloud size={26} className="text-purple-600" /></div><h3 className="font-semibold text-gray-800">Drag and drop your PDF here</h3><p className="text-gray-400 text-sm mt-2">PDF format · Maximum 15 MB</p><button onClick={onBrowse} disabled={uploading} className="mt-5 bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-medium text-sm disabled:opacity-60">{uploading ? `Processing ${progress}%` : "Browse Files"}</button></div>;
 }
 
 function EmptyState({ title, description }) {
-  return (
-    <div className="text-center py-12">
-      <div className="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
-        <FileText className="text-purple-400" size={25} />
-      </div>
+  return <div className="text-center py-12"><div className="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mx-auto mb-4"><FileText className="text-purple-400" size={25} /></div><h3 className="font-semibold text-gray-700">{title}</h3><p className="text-sm text-gray-400 mt-2">{description}</p></div>;
+}
 
-      <h3 className="font-semibold text-gray-700">
-        {title}
-      </h3>
+function LoadingState() {
+  return <div className="py-12 flex justify-center"><LoaderCircle className="animate-spin text-purple-600" /></div>;
+}
 
-      <p className="text-sm text-gray-400 mt-2">
-        {description}
-      </p>
-    </div>
-  );
+function ErrorBanner({ message }) {
+  return <div className="mb-4 flex items-start gap-2 text-red-700 text-sm bg-red-50 border border-red-100 p-3 rounded-lg"><AlertCircle size={17} className="shrink-0 mt-0.5" />{message}</div>;
 }
 
 function DocumentList({ documents, onSelect, onDelete }) {
-  return (
-    <div className="divide-y divide-gray-100">
-      {documents.map((doc) => (
-        <div
-          key={doc.id}
-          className="py-4 flex items-center justify-between gap-3"
-        >
+  return <div className="divide-y divide-gray-100">{documents.map((document) => <div key={document.id} className="py-4 flex items-center justify-between gap-3"><button onClick={() => onSelect(document)} className="flex items-center gap-4 min-w-0 text-left"><div className="bg-red-50 p-3 rounded-xl"><FileText className="text-red-500" size={22} /></div><div className="min-w-0"><h3 className="font-semibold text-sm truncate">{document.filename}</h3><p className="text-xs text-gray-400 mt-1">{document.page_count} pages · {formatFileSize(document.file_size)} · {formatDate(document.uploaded_at)}</p></div></button><div className="flex items-center gap-3 shrink-0"><span className={`hidden sm:flex text-xs items-center gap-1 ${document.status === "processed" ? "text-green-600" : "text-amber-600"}`}><CheckCircle2 size={14} />{document.status || "processed"}</span><button onClick={() => onDelete(document.id)} className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg" title="Delete document"><Trash2 size={17} /></button></div></div>)}</div>;
+}
 
-          <button
-            onClick={() => onSelect(doc)}
-            className="flex items-center gap-4 min-w-0 text-left"
-          >
-            <div className="bg-red-50 p-3 rounded-xl">
-              <FileText className="text-red-500" size={22} />
-            </div>
+function ChatMessage({ message }) {
+  const isUser = message.role === "user";
+  const sources = message.sources || [];
+  return <div className={`flex ${isUser ? "justify-end" : "justify-start"}`}><div className={`max-w-[88%] ${isUser ? "bg-purple-600 text-white rounded-2xl rounded-tr-md px-4 py-3" : "text-gray-800"}`}><p className="whitespace-pre-wrap text-sm leading-7">{message.content}</p>{message.error && <div className="text-red-600 text-sm mt-1">Request failed</div>}{!isUser && sources.length > 0 && <div className="mt-5 grid gap-3">{sources.map((source) => <div key={source.source_id} className="border border-gray-200 rounded-xl p-4 bg-gray-50/70"><div className="flex items-center justify-between gap-3"><span className="text-xs font-bold text-purple-700">{source.source_id}</span><span className="text-xs text-green-600 flex items-center gap-1"><ShieldCheck size={13} />Evidence available</span></div><p className="text-sm font-semibold mt-2">{source.filename}</p><p className="text-xs text-gray-400 mt-1">Page {source.page || "unknown"} · Chunk {source.chunk_index}</p><p className="text-xs text-gray-600 mt-3 leading-5">{source.content}</p></div>)}</div>}{!isUser && message.citation_validation?.is_valid === false && <div className="mt-3 text-xs text-amber-700 bg-amber-50 p-3 rounded-lg">Some citation details could not be verified. Review the evidence above before relying on the answer.</div>}</div></div>;
+}
 
-            <div className="min-w-0">
-              <h3 className="font-semibold text-sm truncate">
-                {doc.filename}
-              </h3>
-
-              <p className="text-xs text-gray-400 mt-1">
-                {doc.page_count} pages · {doc.uploadedAt}
-              </p>
-            </div>
-          </button>
-
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="hidden sm:flex text-xs text-green-600 items-center gap-1">
-              <CheckCircle2 size={14} />
-              Processed
-            </span>
-
-            <button
-              onClick={() => onDelete(doc.id)}
-              className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg"
-              title="Remove from this session"
-            >
-              <Trash2 size={17} />
-            </button>
-          </div>
-
-        </div>
-      ))}
-    </div>
-  );
+function DocumentModal({ document, chunks, onClose }) {
+  return <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4"><div className="bg-white rounded-2xl w-full max-w-3xl max-h-[85vh] flex flex-col"><div className="p-5 border-b flex items-center justify-between"><div><h2 className="font-bold">{document.filename}</h2><p className="text-xs text-gray-400 mt-1">{document.page_count} pages · {formatFileSize(document.file_size)}</p></div><button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-lg"><X /></button></div><div className="p-6 overflow-y-auto">{chunks.length === 0 ? <LoadingState /> : <div className="space-y-4">{chunks.map((chunk) => <div key={chunk.id} className="border border-gray-100 rounded-xl p-4"><p className="text-xs text-purple-600 font-semibold mb-2">Page {chunk.page_number} · Chunk {chunk.chunk_index}</p><p className="text-sm leading-7 text-gray-700 whitespace-pre-wrap">{chunk.content}</p></div>)}</div>}</div></div></div>;
 }
 
 export default App;

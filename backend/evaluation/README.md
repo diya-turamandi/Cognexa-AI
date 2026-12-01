@@ -751,3 +751,124 @@ Batch 10.4 validation run:
 
 No Ollama evaluation was run. The review worksheet remains a pending
 adjudication aid, not ground truth, and no reviewed dataset was exported.
+
+### Batch 10.5: Human adjudication and ground-truth preparation
+
+The current worksheet uses annotation schema version 2. It contains **24
+source examples, 2 separately identified synthetic challenges, and 29
+atomic claims**. Every claim exposes its source/challenge segment, atomic
+claim text, cited source IDs, evidence mapping, exact available evidence,
+assistant-proposed verdict, rationale, and ambiguity notes. AI proposals remain
+separate from human annotations.
+
+#### Reviewer dispositions
+
+Each reviewer adds a separate, append-only annotation with a unique annotation
+ID, reviewer identity, timezone-aware review timestamp, disposition, rationale,
+and zero or more exact evidence records:
+
+| Disposition | Meaning |
+| --- | --- |
+| `SUPPORTED` | The cited evidence supports the complete atomic claim. Exact supporting evidence is required. |
+| `CONTRADICTED` | The cited evidence directly contradicts the claim. Exact contradicting evidence is required. |
+| `NOT_ENOUGH_INFORMATION` | The cited evidence does not settle the claim; this maps to verifier label `UNCERTAIN` on export. |
+| `NOT_APPLICABLE` | The claim should not be scored by the verifier. It remains in the reviewed export's `excluded_examples`. |
+| `NEEDS_ADJUDICATION` | The reviewer cannot resolve ambiguity or conflicting evidence. This blocks export until an independent adjudicator records a final disposition. |
+
+Evidence IDs must belong to the claim's citations, and quotes must match the
+provided source text exactly. A missing/unmapped source can be recorded as
+`unavailable` without inventing evidence. Conflicting support and contradiction
+records require `NEEDS_ADJUDICATION`. A blank annotation is never inferred from
+the assistant-proposed verdict.
+
+#### Independent reviews and disagreement resolution
+
+Run the local interactive reviewer from `backend/`. First create a separate
+working copy; keep the prepared worksheet unchanged:
+
+```powershell
+Copy-Item evaluation\claim_verification_review.json `
+  evaluation\claim_verification_review_adjudication.json
+.\.venv\Scripts\python.exe -m evaluation.claim_review_dataset `
+  --review evaluation\claim_verification_review_adjudication.json `
+  --annotate --reviewer-id reviewer-1 `
+  --output-review evaluation\claim_verification_review_adjudication.json
+```
+
+The prompt displays the original segment and provenance, atomic claim, cited
+IDs, mapping status, proposal and rationale, evidence text (including any
+available-but-uncited evidence, explicitly marked), ambiguity notes, and
+existing reviews. It accepts a disposition, required rationale, and a JSON
+array of evidence records. Each accepted annotation is saved immediately to
+the separate working copy. Entering a blank disposition skips a claim; `q`
+quits. Re-run with a different `--reviewer-id` for an independent review.
+Duplicate review entries from the same reviewer on one claim are rejected;
+existing reviewer annotations are not replaced.
+
+Claim status is derived from annotations:
+
+- `PENDING`: no reviewer annotations.
+- `REVIEWED`: one reviewer or unanimous reviewers, with no escalation.
+- `DISAGREEMENT`: reviewers supplied different dispositions.
+- `NEEDS_ADJUDICATION`: at least one reviewer escalated the claim.
+- `RESOLVED`: an independent adjudicator recorded a final decision after a
+  disagreement or escalation.
+
+Inspect the disagreement packet and record final decisions with an identity
+that differs from all reviewers:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.claim_review_dataset `
+  --review evaluation\claim_verification_review_adjudication.json `
+  --adjudicate --adjudicator-id adjudicator-1 `
+  --output-review evaluation\claim_verification_review_adjudication.json
+```
+
+Adjudication references every reviewer annotation ID and is stored separately;
+it never overwrites reviewer decisions. `NEEDS_ADJUDICATION` is not a final
+disposition. Decisions should not be manually replaced; retain prior review
+records and create a separately versioned worksheet if a correction is
+necessary. The tool records the identity and timestamp supplied by the
+reviewer, but cannot independently authenticate a person's identity. For
+stronger evidence, conduct independent reviews and document reviewer identity
+under the project's review policy.
+
+#### Validation and export
+
+Validate and count annotations at any point:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.claim_review_dataset `
+  --review evaluation\claim_verification_review_adjudication.json
+.\.venv\Scripts\python.exe -m pytest -q test_claim_review_dataset.py test_claim_verification.py
+```
+
+Export to a new path only after every claim has at least one valid annotation
+and each disagreement/escalation is explicitly resolved:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.claim_review_dataset `
+  --review evaluation\claim_verification_review_adjudication.json `
+  --export-reviewed evaluation\reviewed_datasets\batch10-human-ground-truth.json
+```
+
+The exporter rejects pending claims, unresolved disagreements, escalations,
+invalid evidence, and output paths that overwrite source/review files,
+existing files, or any `evaluation\results\` artifact. It preserves example
+and claim IDs, all source evidence, source-versus-synthetic provenance,
+provisional labels, annotation schema version, reviewer annotations, and final
+decision provenance. `SUPPORTED` and `CONTRADICTED` map directly to verifier
+labels; `NOT_ENOUGH_INFORMATION` maps to `UNCERTAIN`; `NOT_APPLICABLE` is
+retained but excluded from scoring. The verifier loader checks the export's
+annotation metadata and excludes those not-applicable cases from evaluation.
+
+The original dataset labels remain assistant-authored and unreviewed. Evidence
+quote validation proves traceability, not semantic entailment; reviewers must
+assess whether each quote supports the complete atomic claim. Current labels
+are not a substitute for review of source quality, claim atomicity, or
+inter-reviewer agreement.
+
+Batch 10.5 status: **0 genuinely reviewed claims, 29 pending, 0 disagreements,
+0 unresolved adjudication cases**. The worksheet has no reviewer annotations
+and no human-adjudicated dataset has been exported. Ground-truth export is
+therefore **not currently possible**.
