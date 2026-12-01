@@ -15,7 +15,8 @@ Cognexa AI is a local-first AI document intelligence application for uploading P
 - Stable source IDs and citation validation
 - Persistent chat history and document-associated sessions
 - Claim-verification and RAG evaluation infrastructure
-- Responsive React dashboard, document library, and chat interface
+- Responsive public landing page and persistent light/dark theme
+- React workspace with dashboard, document library, assistant, and chat history
 
 ## Architecture
 
@@ -69,7 +70,7 @@ backend/
   rag/             Embeddings, Qdrant, BM25, hybrid search
   evaluation/      Claim verification and RAG evaluation
 frontend/
-  src/             React UI and centralized API client
+  src/             Landing page, themed React workspace, and centralized API client
 storage/           Local uploaded PDFs and Qdrant data
 ```
 
@@ -90,6 +91,9 @@ Copy-Item backend/.env.example backend/.env
 ```
 
 Update `DATABASE_URL`, `OLLAMA_BASE_URL`, and `OLLAMA_MODEL`. The example is safe to commit and contains no real credentials.
+`OLLAMA_REQUEST_TIMEOUT` sets the per-generation timeout in seconds (default
+300); a chat may perform a second generation to repair citations. Set the
+frontend chat timeout above twice that value to allow both attempts to finish.
 
 Supported configured Ollama models include:
 
@@ -108,7 +112,17 @@ Frontend environment configuration is optional:
 
 ```text
 VITE_API_BASE_URL=http://127.0.0.1:8000
+VITE_CHAT_REQUEST_TIMEOUT_MS=630000
 ```
+
+For local development, copy the frontend example with
+`Copy-Item frontend/.env.example frontend/.env` before starting Vite.
+The backend allows one process to use its local Qdrant data directory at a
+time. Stop an existing backend process before starting another instance.
+Starting a second backend against the same local Qdrant directory fails with
+an explicit storage lock error. Use one Uvicorn worker and do not use
+`--reload`: reload can overlap local-Qdrant workers and leave the API
+unresponsive. Restart the backend manually after Python changes.
 
 ## PostgreSQL
 
@@ -125,7 +139,7 @@ The application creates tables automatically at startup. It does not delete exis
 ```powershell
 cd backend
 .\.venv\Scripts\Activate.ps1
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 If the virtual environment is not present:
@@ -135,7 +149,7 @@ cd backend
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 API documentation is available at `http://127.0.0.1:8000/docs`.

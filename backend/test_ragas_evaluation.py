@@ -161,20 +161,20 @@ class RagasEvaluationTests(unittest.TestCase):
             self.assertEqual(answer, "ok")
             default_timeout = async_client.call_args.kwargs["timeout"]
             self.assertEqual(default_timeout.connect, 10.0)
-            self.assertEqual(default_timeout.read, 120.0)
+            self.assertEqual(default_timeout.read, 300.0)
 
             async_client.reset_mock()
             answer = asyncio.run(
                 generate_llm_answer(
                     "question",
                     "context",
-                    request_timeout=300.0,
+                    request_timeout=420.0,
                 )
             )
             self.assertEqual(answer, "ok")
             evaluation_timeout = async_client.call_args.kwargs["timeout"]
             self.assertEqual(evaluation_timeout.connect, 10.0)
-            self.assertEqual(evaluation_timeout.read, 300.0)
+            self.assertEqual(evaluation_timeout.read, 420.0)
 
     def test_answer_prompt_requires_grounded_citations_and_conciseness(self):
         response = SimpleNamespace(

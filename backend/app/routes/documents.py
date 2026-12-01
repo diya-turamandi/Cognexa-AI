@@ -12,6 +12,7 @@ from fastapi import (
     Depends
 )
 
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -293,7 +294,9 @@ def get_documents(
 ):
 
     documents = (
-        db.query(Document)
+        db.query(Document, func.count(DocumentChunk.id).label("chunk_count"))
+        .outerjoin(DocumentChunk, DocumentChunk.document_id == Document.id)
+        .group_by(Document.id)
         .order_by(Document.uploaded_at.desc())
         .all()
     )
@@ -307,6 +310,7 @@ def get_documents(
                 "id": doc.id,
                 "filename": doc.filename,
                 "page_count": doc.page_count,
+                "chunk_count": chunk_count,
                 "file_size": doc.file_size,
                 "status": doc.status,
                 "uploaded_at": (
@@ -314,7 +318,7 @@ def get_documents(
                     if doc.uploaded_at else None
                 )
             }
-            for doc in documents
+            for doc, chunk_count in documents
         ]
     }
 

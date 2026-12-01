@@ -2,6 +2,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 import httpx
 import os
+import logging
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 
@@ -30,6 +31,7 @@ router = APIRouter(
     prefix="/api/chat",
     tags=["AI Chat"]
 )
+logger = logging.getLogger(__name__)
 
 
 # ==========================================
@@ -189,8 +191,9 @@ async def chat_with_documents(
             detail = "Ollama returned an error while generating the answer."
         raise HTTPException(status_code=502, detail=detail)
 
-    except Exception as e:
+    except Exception:
         db.rollback()
+        logger.exception("Chat processing failed")
         raise HTTPException(
             status_code=500,
             detail="Chat processing failed. Please check backend logs.",

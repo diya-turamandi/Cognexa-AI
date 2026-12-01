@@ -15,6 +15,12 @@ OLLAMA_MODEL = os.getenv(
     "OLLAMA_MODEL",
     "llama3.2"
 )
+OLLAMA_REQUEST_TIMEOUT = float(
+    os.getenv("OLLAMA_REQUEST_TIMEOUT", "300")
+)
+
+if OLLAMA_REQUEST_TIMEOUT <= 0:
+    raise ValueError("OLLAMA_REQUEST_TIMEOUT must be greater than zero")
 
 
 async def generate_answer(
@@ -22,7 +28,7 @@ async def generate_answer(
     context: str,
     history: str = "No previous conversation.",
     selected_source_ids: list[str] | None = None,
-    request_timeout: float = 120.0,
+    request_timeout: float = OLLAMA_REQUEST_TIMEOUT,
     previous_answer: str | None = None,
     citation_feedback: str | None = None,
 ):
@@ -113,7 +119,7 @@ ANSWER:
     async with httpx.AsyncClient(timeout=timeout) as client:
 
         response = await client.post(
-            f"{OLLAMA_BASE_URL}/api/generate",
+            f"{OLLAMA_BASE_URL.rstrip('/')}/api/generate",
 
             json={
                 "model": OLLAMA_MODEL,
@@ -127,7 +133,10 @@ ANSWER:
 
         data = response.json()
 
-        return data["response"].strip()
+        answer = data.get("response")
+        if not isinstance(answer, str) or not answer.strip():
+            raise RuntimeError("Ollama returned an empty response")
+        return answer.strip()
 
 
 async def generate_answer_with_citation_validation(
@@ -135,7 +144,7 @@ async def generate_answer_with_citation_validation(
     context: str,
     history: str,
     selected_source_ids: list[str],
-    request_timeout: float = 120.0,
+    request_timeout: float = OLLAMA_REQUEST_TIMEOUT,
 ):
     from app.services.context_service import (
         retain_validly_cited_sentences,

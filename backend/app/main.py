@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 import httpx
 import os
+import logging
 
 from app.core.database import Base, engine
 from app import models
@@ -17,11 +18,18 @@ app = FastAPI(
     description="Your AI-powered personal knowledge management system",
     version="2.0.0"
 )
+logger = logging.getLogger(__name__)
 
 
 @app.on_event("startup")
 def initialize_database():
     Base.metadata.create_all(bind=engine)
+
+
+@app.on_event("shutdown")
+def close_vector_store():
+    from rag.vector_store import close_vector_store as close_qdrant
+    close_qdrant()
 
 
 app.add_middleware(
@@ -60,6 +68,7 @@ def health_check():
             connection.execute(text("SELECT 1"))
         services["postgresql"] = "connected"
     except Exception:
+        logger.warning("PostgreSQL health check failed", exc_info=True)
         services["postgresql"] = "unavailable"
 
     try:
@@ -67,6 +76,7 @@ def health_check():
         client.get_collections()
         services["qdrant"] = "connected"
     except Exception:
+        logger.warning("Qdrant health check failed", exc_info=True)
         services["qdrant"] = "unavailable"
 
     try:
@@ -76,15 +86,12 @@ def health_check():
             response.raise_for_status()
         services["ollama"] = "connected"
     except Exception:
+        logger.warning("Ollama health check failed", exc_info=True)
         services["ollama"] = "unavailable"
 
-    required = {
-        "postgresql",
-        "qdrant",
-    }
     healthy = all(
-        services[name] == "connected"
-        for name in required
+        service == "connected"
+        for service in services.values()
     )
 
     return {

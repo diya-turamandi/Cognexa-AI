@@ -7,6 +7,8 @@ const API = axios.create({
     "http://127.0.0.1:8000",
   timeout: 60000,
 });
+const CHAT_REQUEST_TIMEOUT =
+  Number(import.meta.env.VITE_CHAT_REQUEST_TIMEOUT_MS) || 630000;
 
 export const getDocuments = async () => {
   const response = await API.get("/api/documents/");
@@ -61,7 +63,7 @@ export const sendChatMessage = async (sessionId, question) => {
   const response = await API.post("/api/chat/", {
     session_id: sessionId,
     question,
-  });
+  }, { timeout: CHAT_REQUEST_TIMEOUT });
   return response.data;
 };
 

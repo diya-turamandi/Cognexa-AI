@@ -5,8 +5,10 @@ import {
   BrainCircuit,
   CheckCircle2,
   ChevronRight,
+  Clock3,
   FileText,
   Files,
+  History,
   LayoutDashboard,
   LoaderCircle,
   Menu,
@@ -31,11 +33,18 @@ import {
   sendChatMessage,
   uploadDocument,
 } from "./api";
+import LandingPage from "./LandingPage";
+import ThemeToggle from "./ThemeToggle";
+
+const ACTIVE_SESSION_KEY = "cognexa.activeSessionId";
+const WORKSPACE_VISITED_KEY = "cognexa.hasEnteredWorkspace";
+const THEME_KEY = "cognexa.theme";
 
 const NAVIGATION = [
   { name: "Dashboard", icon: LayoutDashboard },
   { name: "My Documents", icon: Files },
   { name: "AI Assistant", icon: MessageSquare },
+  { name: "Chat History", icon: History },
 ];
 
 function formatFileSize(bytes) {
@@ -54,7 +63,14 @@ function formatDate(value) {
 }
 
 function App() {
-  const [activePage, setActivePage] = useState("Dashboard");
+  const [activePage, setActivePage] = useState(() =>
+    localStorage.getItem(WORKSPACE_VISITED_KEY) === "true" || localStorage.getItem(ACTIVE_SESSION_KEY)
+      ? "Dashboard"
+      : "Landing"
+  );
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.dataset.theme === "dark" ? "dark" : "light"
+  );
   const [documents, setDocuments] = useState([]);
   const [sessions, setSessions] = useState([]);
   const [selectedDocument, setSelectedDocument] = useState(null);
@@ -67,34 +83,65 @@ function App() {
   const [uploadProgress, setUploadProgress] = useState(0);
   const [chatLoading, setChatLoading] = useState(false);
   const [loadingData, setLoadingData] = useState(true);
-  const [backendOnline, setBackendOnline] = useState(false);
+  const [health, setHealth] = useState({ status: "checking", services: {} });
   const [error, setError] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const fileInput = useRef(null);
   const chatEnd = useRef(null);
 
   const loadData = async () => {
-    try {
-      const [documentData, sessionData] = await Promise.all([
-        getDocuments(),
-        getSessions(),
-      ]);
-      setDocuments(documentData.documents || []);
-      setSessions(sessionData || []);
-      setError("");
-    } catch (err) {
-      setError(err.response?.data?.detail || "Could not load workspace data.");
-    } finally {
-      setLoadingData(false);
+    const [documentResult, sessionResult] = await Promise.allSettled([
+      getDocuments(),
+      getSessions(),
+    ]);
+    const errors = [];
+    if (documentResult.status === "fulfilled") {
+      setDocuments(documentResult.value.documents || []);
+    } else {
+      errors.push(documentResult.reason.response?.data?.detail || "Could not load documents.");
     }
+    if (sessionResult.status === "fulfilled") {
+      setSessions(sessionResult.value || []);
+    } else {
+      errors.push(sessionResult.reason.response?.data?.detail || "Could not load chat sessions.");
+    }
+    setError(errors.join(" "));
+    setLoadingData(false);
+    return {
+      sessions: sessionResult.status === "fulfilled" ? sessionResult.value || [] : null,
+    };
   };
 
   useEffect(() => {
     checkBackend()
-      .then(() => setBackendOnline(true))
-      .catch(() => setBackendOnline(false));
-    loadData();
+      .then(setHealth)
+      .catch(() => setHealth({ status: "unavailable", services: {} }));
+    const restoreWorkspace = async () => {
+      const workspace = await loadData();
+      const savedSessionId = localStorage.getItem(ACTIVE_SESSION_KEY);
+      if (!savedSessionId || !workspace.sessions) {
+        return;
+      }
+      if (!workspace.sessions.some((session) => session.id === savedSessionId)) {
+        localStorage.removeItem(ACTIVE_SESSION_KEY);
+        return;
+      }
+      try {
+        const session = await getSession(savedSessionId);
+        setActiveSession(session);
+        setMessages(session.messages || []);
+      } catch (err) {
+        localStorage.removeItem(ACTIVE_SESSION_KEY);
+        setError(err.response?.data?.detail || "Could not restore the previous chat.");
+      }
+    };
+    restoreWorkspace();
   }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
 
   useEffect(() => {
     chatEnd.current?.scrollIntoView({ behavior: "smooth" });
@@ -171,6 +218,7 @@ function App() {
       setSessions((previous) => [session, ...previous]);
       setActiveSession(session);
       setMessages([]);
+      localStorage.setItem(ACTIVE_SESSION_KEY, session.id);
       setActivePage("AI Assistant");
     } catch (err) {
       setError(err.response?.data?.detail || "Could not create chat session.");
@@ -185,6 +233,7 @@ function App() {
       if (activeSession?.id === sessionId) {
         setActiveSession(null);
         setMessages([]);
+        localStorage.removeItem(ACTIVE_SESSION_KEY);
       }
     } catch (err) {
       setError(err.response?.data?.detail || "Could not delete chat session.");
@@ -199,6 +248,7 @@ function App() {
       try {
         session = await createSession({ title: "New Chat", documentId: null });
         setSessions((previous) => [session, ...previous]);
+        localStorage.setItem(ACTIVE_SESSION_KEY, session.id);
       } catch (err) {
         setError(err.response?.data?.detail || "Could not create chat session.");
         return;
@@ -206,6 +256,7 @@ function App() {
     }
 
     setActiveSession(session);
+    localStorage.setItem(ACTIVE_SESSION_KEY, session.id);
     setChatInput("");
     setChatLoading(true);
     setMessages((previous) => [
@@ -246,7 +297,21 @@ function App() {
     document.filename.toLowerCase().includes(search.toLowerCase())
   );
   const totalPages = documents.reduce((total, document) => total + (document.page_count || 0), 0);
+  const totalChunks = documents.reduce((total, document) => total + (document.chunk_count || 0), 0);
   const storageUsed = documents.reduce((total, document) => total + (document.file_size || 0), 0);
+  const enterWorkspace = () => {
+    localStorage.setItem(WORKSPACE_VISITED_KEY, "true");
+    setActivePage("Dashboard");
+  };
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem(THEME_KEY, nextTheme);
+    } catch {
+      setError("Theme changed, but this browser could not save the preference.");
+    }
+  };
 
   const renderDashboard = () => (
     <>
@@ -256,11 +321,26 @@ function App() {
         description="Your documents, conversations, and evidence in one workspace."
       />
       {error && <ErrorBanner message={error} />}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-5 mb-8">
         <StatCard title="Total Documents" value={documents.length} icon={Files} color="purple" subtitle="Indexed in your library" />
         <StatCard title="Total Pages" value={totalPages} icon={FileText} color="blue" subtitle="PDF pages extracted" />
+        <StatCard title="Indexed Passages" value={totalChunks} icon={Search} color="purple" subtitle="Stored document chunks" />
         <StatCard title="Storage Used" value={formatFileSize(storageUsed)} icon={ShieldCheck} color="green" subtitle="Uploaded PDF files" />
         <StatCard title="Chat Sessions" value={sessions.length} icon={MessageSquare} color="orange" subtitle="Conversation history" />
+      </div>
+      <div className="mb-6 bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+        <div className="flex items-center justify-between gap-4 mb-4">
+          <div><h2 className="font-semibold">System health</h2><p className="text-sm text-gray-500 mt-1">Current status reported by the backend.</p></div>
+          <span className={`text-xs font-semibold px-3 py-1.5 rounded-full ${health.status === "healthy" ? "bg-green-50 text-green-600" : "bg-red-50 text-red-600"}`}>{health.status === "checking" ? "Checking" : health.status}</span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {["postgresql", "qdrant", "ollama"].map((service) => (
+            <div className="flex items-center justify-between rounded-xl bg-gray-50 px-4 py-3" key={service}>
+              <span className="text-sm capitalize">{service === "postgresql" ? "PostgreSQL" : service === "qdrant" ? "Qdrant" : "Ollama"}</span>
+              <span className={`text-xs ${health.services?.[service] === "connected" ? "text-green-600" : "text-gray-500"}`}>{health.services?.[service] || (health.status === "checking" ? "checking" : "unavailable")}</span>
+            </div>
+          ))}
+        </div>
       </div>
       <div className="grid grid-cols-1 xl:grid-cols-[1.35fr_0.65fr] gap-6">
         <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
@@ -374,13 +454,60 @@ function App() {
     </div>
   );
 
+  const renderChatHistory = () => (
+    <>
+      <PageHeading
+        title="Chat History"
+        description="Reopen or remove your persistent conversations."
+        action="New chat"
+        onAction={() => handleCreateSession()}
+      />
+      {error && <ErrorBanner message={error} />}
+      <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+        {loadingData ? <LoadingState /> : sessions.length === 0 ? (
+          <EmptyState title="No conversations yet" description="Create a chat to start asking questions about your documents." />
+        ) : (
+          <div className="divide-y divide-gray-100">
+            {sessions.map((session) => (
+              <div key={session.id} className="flex items-center justify-between gap-4 py-4">
+                <button
+                  type="button"
+                  className="min-w-0 flex-1 text-left"
+                  onClick={async () => { await openSession(session.id); setActivePage("AI Assistant"); }}
+                >
+                  <span className="font-semibold text-sm">{session.title || "New Chat"}</span>
+                  <span className="mt-1 flex items-center gap-1.5 text-xs text-gray-400"><Clock3 size={13} />{formatDate(session.updated_at)}</span>
+                </button>
+                <button onClick={() => handleDeleteSession(session.id)} className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg" title="Delete chat" aria-label={`Delete ${session.title || "chat"}`}>
+                  <Trash2 size={17} />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </>
+  );
+
+  if (activePage === "Landing") {
+    return (
+      <LandingPage
+        documents={documents}
+        health={health}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onEnterWorkspace={enterWorkspace}
+      />
+    );
+  }
+
   return (
-    <div className="min-h-screen flex">
-      {sidebarOpen && <div onClick={() => setSidebarOpen(false)} className="fixed inset-0 bg-black/30 z-40 lg:hidden" />}
+    <div className="app-shell min-h-screen flex">
+      {sidebarOpen && <button type="button" aria-label="Close workspace navigation" onClick={() => setSidebarOpen(false)} className="fixed inset-0 bg-black/30 z-40 lg:hidden" />}
       <aside className={`fixed lg:sticky top-0 left-0 z-50 w-64 h-screen bg-white border-r border-gray-100 flex flex-col transition-transform ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
         <div className="p-6 flex items-center justify-between">
           <div className="flex items-center gap-3"><div className="bg-purple-600 text-white w-10 h-10 rounded-xl flex items-center justify-center"><BrainCircuit size={24} /></div><div><h2 className="font-bold text-xl">Cognexa<span className="text-purple-600">.</span></h2><p className="text-xs text-gray-400">Document Intelligence</p></div></div>
-          <button className="lg:hidden" onClick={() => setSidebarOpen(false)}><X /></button>
+          <button className="lg:hidden" aria-label="Close workspace navigation" onClick={() => setSidebarOpen(false)}><X /></button>
         </div>
         <div className="px-4 mt-5">
           <p className="text-xs text-gray-400 font-semibold tracking-widest px-3 mb-4">WORKSPACE</p>
@@ -393,13 +520,14 @@ function App() {
       </aside>
       <main className="flex-1 min-w-0">
         <header className="h-20 bg-white border-b border-gray-100 flex items-center justify-between px-5 md:px-8 sticky top-0 z-30">
-          <div className="flex items-center gap-4"><button className="lg:hidden" onClick={() => setSidebarOpen(true)}><Menu /></button><div><p className="text-sm font-semibold">{activePage}</p><p className="text-xs text-gray-400">Cognexa AI Workspace</p></div></div>
-          <div className="flex items-center gap-3"><div className="hidden sm:flex items-center gap-2 text-xs text-gray-500"><span className={`w-2 h-2 rounded-full ${backendOnline ? "bg-green-500" : "bg-red-400"}`} />{backendOnline ? "Backend connected" : "Backend offline"}</div><div className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold">AI</div></div>
+          <div className="flex items-center gap-4"><button className="lg:hidden" aria-label="Open workspace navigation" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)}><Menu /></button><div><p className="text-sm font-semibold">{activePage}</p><p className="text-xs text-gray-400">Cognexa AI Workspace</p></div></div>
+          <div className="flex items-center gap-3"><div className="hidden sm:flex items-center gap-2 text-xs text-gray-500"><span className={`w-2 h-2 rounded-full ${health.status === "healthy" ? "bg-green-500" : "bg-red-400"}`} />{health.status === "checking" ? "Checking services" : health.status === "healthy" ? "Services connected" : "Service unavailable"}</div><ThemeToggle compact theme={theme} onToggle={toggleTheme} /><div className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold">AI</div></div>
         </header>
         <div className="p-5 md:p-8 max-w-[1500px] mx-auto">
           {activePage === "Dashboard" && renderDashboard()}
           {activePage === "My Documents" && renderDocuments()}
           {activePage === "AI Assistant" && renderAssistant()}
+          {activePage === "Chat History" && renderChatHistory()}
         </div>
       </main>
       {selectedDocument && <DocumentModal document={selectedDocument} chunks={selectedChunks} onClose={() => setSelectedDocument(null)} />}
@@ -446,7 +574,10 @@ function DocumentList({ documents, onSelect, onDelete }) {
 function ChatMessage({ message }) {
   const isUser = message.role === "user";
   const sources = message.sources || [];
-  return <div className={`flex ${isUser ? "justify-end" : "justify-start"}`}><div className={`max-w-[88%] ${isUser ? "bg-purple-600 text-white rounded-2xl rounded-tr-md px-4 py-3" : "text-gray-800"}`}><p className="whitespace-pre-wrap text-sm leading-7">{message.content}</p>{message.error && <div className="text-red-600 text-sm mt-1">Request failed</div>}{!isUser && sources.length > 0 && <div className="mt-5 grid gap-3">{sources.map((source) => <div key={source.source_id} className="border border-gray-200 rounded-xl p-4 bg-gray-50/70"><div className="flex items-center justify-between gap-3"><span className="text-xs font-bold text-purple-700">{source.source_id}</span><span className="text-xs text-green-600 flex items-center gap-1"><ShieldCheck size={13} />Evidence available</span></div><p className="text-sm font-semibold mt-2">{source.filename}</p><p className="text-xs text-gray-400 mt-1">Page {source.page || "unknown"} · Chunk {source.chunk_index}</p><p className="text-xs text-gray-600 mt-3 leading-5">{source.content}</p></div>)}</div>}{!isUser && message.citation_validation?.is_valid === false && <div className="mt-3 text-xs text-amber-700 bg-amber-50 p-3 rounded-lg">Some citation details could not be verified. Review the evidence above before relying on the answer.</div>}</div></div>;
+  return <div className={`flex ${isUser ? "justify-end" : "justify-start"}`}><div className={`max-w-[88%] ${isUser ? "bg-purple-600 text-white rounded-2xl rounded-tr-md px-4 py-3" : "text-gray-800"}`}><p className="whitespace-pre-wrap text-sm leading-7">{message.content}</p>{message.error && <div className="text-red-600 text-sm mt-1">Request failed</div>}{!isUser && sources.length > 0 && <div className="mt-5 grid gap-3">{sources.map((source) => {
+    const citedAndVerified = message.citation_validation?.valid_citation_ids?.includes(source.source_id);
+    return <div key={source.source_id} className="border border-gray-200 rounded-xl p-4 bg-gray-50/70"><div className="flex items-center justify-between gap-3"><span className="text-xs font-bold text-purple-700">{source.source_id}</span><span className={`text-xs flex items-center gap-1 ${citedAndVerified ? "text-green-600" : "text-gray-500"}`}><ShieldCheck size={13} />{citedAndVerified ? "Citation verified" : "Retrieved evidence"}</span></div><p className="text-sm font-semibold mt-2">{source.filename}</p><p className="text-xs text-gray-400 mt-1">Page {source.page || "unknown"} · Chunk {source.chunk_index}</p><p className="text-xs text-gray-600 mt-3 leading-5">{source.content}</p></div>;
+  })}</div>}{!isUser && message.citation_validation?.is_valid === false && <div className="mt-3 text-xs text-amber-700 bg-amber-50 p-3 rounded-lg">Some citation details could not be verified. Review the evidence above before relying on the answer.</div>}</div></div>;
 }
 
 function DocumentModal({ document, chunks, onClose }) {
