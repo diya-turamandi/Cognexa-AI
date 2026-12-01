@@ -221,6 +221,11 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .landing-reveal {
+    opacity: 1 !important;
+    translate: none !important;
+  }
 }
 
 .cognexa-logo {
@@ -778,8 +783,131 @@ button.cognexa-logo {
   overflow: hidden;
   color: var(--text-primary);
   background:
-    radial-gradient(ellipse at 82% 17%, rgb(126 107 239 / 11%), transparent 29rem),
-    var(--page);
+    radial-gradient(ellipse at 52% 8%, rgb(49 53 113 / 35%), transparent 52rem),
+    linear-gradient(155deg, #080b17 0%, #0c1020 53%, #090e1b 100%);
+}
+
+html[data-theme="light"] .landing-page {
+  background:
+    radial-gradient(ellipse at 52% 8%, rgb(119 104 226 / 11%), transparent 52rem),
+    linear-gradient(155deg, #f8f8ff 0%, #f6f7fc 53%, #f2f7fb 100%);
+}
+
+.landing-atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+
+.ambient-orb {
+  position: absolute;
+  width: clamp(350px, 42vw, 680px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(82px);
+  opacity: 0.47;
+  will-change: transform;
+}
+
+.ambient-orb-violet {
+  top: -3%;
+  left: 18%;
+  background: radial-gradient(circle, rgb(122 83 255 / 62%) 0%, rgb(104 66 242 / 24%) 42%, transparent 72%);
+  animation: orb-violet-drift 23s ease-in-out infinite alternate;
+}
+
+.ambient-orb-indigo {
+  top: 28%;
+  right: -17%;
+  width: clamp(380px, 49vw, 760px);
+  background: radial-gradient(circle, rgb(70 82 231 / 52%) 0%, rgb(71 77 219 / 19%) 45%, transparent 72%);
+  animation: orb-indigo-drift 29s ease-in-out -8s infinite alternate;
+}
+
+.ambient-orb-cyan {
+  top: 8%;
+  right: 18%;
+  width: clamp(300px, 34vw, 530px);
+  opacity: 0.34;
+  background: radial-gradient(circle, rgb(33 213 225 / 53%) 0%, rgb(39 180 214 / 17%) 44%, transparent 72%);
+  animation: orb-cyan-drift 19s ease-in-out -4s infinite alternate;
+}
+
+.knowledge-network {
+  position: absolute;
+  top: 105px;
+  right: -5%;
+  width: min(69vw, 950px);
+  height: auto;
+  overflow: visible;
+  opacity: 0.33;
+  filter: drop-shadow(0 0 12px rgb(83 113 255 / 18%));
+  animation: network-drift 16s ease-in-out infinite alternate;
+}
+
+.network-link {
+  stroke: #8c8afc;
+  stroke-width: 1.15;
+  stroke-opacity: 0.42;
+  stroke-dasharray: 4 11;
+  animation: network-flow 21s linear infinite;
+}
+
+.network-link-dashed {
+  stroke: #52d8e6;
+  stroke-opacity: 0.55;
+  stroke-dasharray: 2 10;
+  animation-duration: 15s;
+  animation-direction: reverse;
+}
+
+.network-node {
+  fill: #8e89ff;
+  filter: drop-shadow(0 0 5px rgb(139 132 255 / 85%));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 4.8s ease-in-out infinite;
+}
+
+.network-node-delay-1 {
+  animation-delay: -1.4s;
+}
+
+.network-node-delay-2 {
+  fill: #53dce9;
+  animation-delay: -2.8s;
+}
+
+.network-node-delay-3 {
+  animation-delay: -3.7s;
+}
+
+.ambient-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #83dfea;
+  box-shadow: 0 0 11px 3px rgb(81 209 230 / 35%);
+  animation: particle-float 12s ease-in-out infinite;
+}
+
+.particle-one { top: 14%; left: 12%; }
+.particle-two { top: 31%; left: 54%; animation-delay: -3s; }
+.particle-three { top: 49%; left: 82%; animation-delay: -7s; }
+.particle-four { top: 66%; left: 23%; animation-delay: -5s; }
+.particle-five { top: 79%; left: 69%; animation-delay: -9s; }
+.particle-six { top: 91%; left: 42%; animation-delay: -2s; }
+
+html[data-theme="light"] .ambient-orb {
+  opacity: 0.23;
+}
+
+html[data-theme="light"] .knowledge-network {
+  opacity: 0.2;
 }
 
 .landing-page::before,
@@ -918,8 +1046,21 @@ button.cognexa-logo {
 .landing-hero-copy {
   position: relative;
   z-index: 1;
-  animation: section-rise 700ms ease both;
 }
+
+.landing-hero-eyebrow,
+.landing-hero h1,
+.landing-hero-lede,
+.landing-hero-cta,
+.landing-hero-proof {
+  animation: hero-enter 720ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.landing-hero-eyebrow { animation-delay: 50ms; }
+.landing-hero h1 { animation-delay: 140ms; }
+.landing-hero-lede { animation-delay: 240ms; }
+.landing-hero-cta { animation-delay: 340ms; }
+.landing-hero-proof { animation-delay: 430ms; }
 
 .eyebrow,
 .section-eyebrow {
@@ -946,14 +1087,19 @@ button.cognexa-logo {
 
 .landing-hero h1 {
   margin-top: 23px;
-  font-size: clamp(42px, 5.4vw, 65px);
+  font-size: clamp(42px, 5.1vw, 63px);
   font-weight: 740;
   letter-spacing: -3.4px;
-  line-height: 1.1;
+  line-height: 1.12;
 }
 
 .landing-hero h1 span {
-  color: var(--accent);
+  background: linear-gradient(105deg, #b0a1ff 4%, #75ddec 45%, #d2a8ff 68%, #a697ff 96%);
+  background-size: 230% 100%;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgb(128 110 255 / 19%));
+  animation: gradient-shimmer 8s ease-in-out infinite;
 }
 
 .landing-lede {
@@ -995,12 +1141,6 @@ button.cognexa-logo {
   position: relative;
   padding: 15px 3px 25px 6px;
   animation: section-rise 850ms 90ms ease both;
-  translate: 0 0;
-  animation-name: section-rise, preview-drift;
-  animation-duration: 850ms, 8s;
-  animation-delay: 90ms, 1s;
-  animation-timing-function: ease, ease-in-out;
-  animation-iteration-count: 1, infinite;
 }
 
 .preview-glow {
@@ -1009,6 +1149,7 @@ button.cognexa-logo {
   border-radius: 40%;
   background: rgb(113 89 225 / 23%);
   filter: blur(68px);
+  animation: glow-breathe 8s ease-in-out infinite;
 }
 
 .workspace-preview {
@@ -1020,6 +1161,7 @@ button.cognexa-logo {
   box-shadow: 0 30px 75px rgb(39 34 85 / 15%), 0 5px 16px rgb(32 29 70 / 7%);
   transform: perspective(1100px) rotateY(-4deg) rotateX(1deg);
   transition: transform 250ms ease;
+  animation: preview-drift 8.5s ease-in-out 850ms infinite;
 }
 
 .workspace-preview:hover {
@@ -1235,6 +1377,7 @@ button.cognexa-logo {
   border-radius: 13px;
   background: var(--surface);
   box-shadow: var(--shadow-card);
+  animation: note-float 6.5s ease-in-out 1s infinite;
 }
 
 .floating-icon {
@@ -1275,6 +1418,12 @@ button.cognexa-logo {
   border-radius: 17px;
   background: var(--surface);
   box-shadow: var(--shadow-card);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.landing-metrics:hover {
+  border-color: var(--accent-line);
+  box-shadow: 0 16px 48px rgb(87 72 186 / 14%);
 }
 
 .landing-metrics > div:not(.metric-note) {
@@ -1347,13 +1496,30 @@ button.cognexa-logo {
   border-radius: 16px;
   background: var(--surface);
   transition: transform 170ms ease, border-color 170ms ease, box-shadow 170ms ease;
-  animation: section-rise 650ms ease both;
+}
+
+.feature-card::before {
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  width: 48px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8b75ff, #4ed7e5);
+  content: "";
+  opacity: 0.65;
+  transition: width 260ms ease, opacity 260ms ease;
 }
 
 .feature-card:hover {
   transform: translateY(-4px);
   border-color: var(--accent-line);
   box-shadow: var(--shadow-card);
+}
+
+.feature-card:hover::before {
+  width: calc(100% - 48px);
+  opacity: 1;
 }
 
 .feature-index {
@@ -1431,7 +1597,9 @@ button.cognexa-logo {
   height: 1px;
   display: block;
   margin: 18px 0 18px;
-  background: var(--border);
+  background: linear-gradient(90deg, var(--border) 0%, #7770db 50%, var(--border) 100%);
+  background-size: 220% 100%;
+  animation: accent-sweep 9s linear infinite;
 }
 
 .workflow-step h3 {
@@ -1465,6 +1633,13 @@ button.cognexa-logo {
   color: var(--text-secondary);
   font-size: 11px;
   font-weight: 550;
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.technology-list span:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-line);
+  color: var(--text-primary);
 }
 
 .closing-cta {
@@ -1495,7 +1670,7 @@ button.cognexa-logo {
 .landing-footer > p,
 .landing-footer > small {
   color: var(--text-tertiary);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .landing-footer > div {
@@ -1508,6 +1683,13 @@ button.cognexa-logo {
   align-items: center;
   gap: 4px;
   font-size: 10px;
+}
+
+.landing-footer > small {
+  grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
+  letter-spacing: 0.15px;
 }
 
 @media (max-width: 1240px) {
@@ -1764,9 +1946,10 @@ button.cognexa-logo {
   }
 
   .landing-footer > small {
-    grid-column: 2;
-    grid-row: 1;
-    text-align: right;
+    grid-column: 1 / -1;
+    grid-row: 4;
+    justify-self: center;
+    text-align: center;
   }
 }
 
@@ -1855,6 +2038,20 @@ button.cognexa-logo {
   .preview-floating-note {
     right: -3px;
   }
+
+  .landing-metrics {
+    margin-right: 17px;
+    margin-left: 17px;
+  }
+
+  .landing-section,
+  .workflow-section,
+  .technology-section,
+  .closing-cta,
+  .landing-footer {
+    margin-right: 17px;
+    margin-left: 17px;
+  }
 }
 
 @keyframes ambient-drift {
@@ -1899,20 +2096,6 @@ button.cognexa-logo {
   50% {
     translate: 0 -7px;
   }
-
-  .landing-metrics {
-    margin-right: 17px;
-    margin-left: 17px;
-  }
-
-  .landing-section,
-  .workflow-section,
-  .technology-section,
-  .closing-cta,
-  .landing-footer {
-    margin-right: 17px;
-    margin-left: 17px;
-  }
 }
 
 @keyframes logo-breathe {
@@ -1921,5 +2104,121 @@ button.cognexa-logo {
   }
   50% {
     filter: drop-shadow(0 3px 11px rgb(55 216 233 / 45%));
+  }
+}
+
+.landing-reveal {
+  opacity: 0;
+  translate: 0 22px;
+  transition:
+    opacity 680ms ease,
+    translate 680ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.landing-reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.landing-hero-cta .button:active {
+  transform: translateY(0) scale(0.975);
+}
+
+.landing-hero-cta .button-primary {
+  animation: cta-glow 4.8s ease-in-out 900ms infinite;
+}
+
+@keyframes orb-violet-drift {
+  0% { transform: translate3d(-28px, -12px, 0) scale(0.94); }
+  100% { transform: translate3d(58px, 40px, 0) scale(1.09); }
+}
+
+@keyframes orb-indigo-drift {
+  0% { transform: translate3d(22px, -35px, 0) scale(1.04); }
+  100% { transform: translate3d(-62px, 54px, 0) scale(0.93); }
+}
+
+@keyframes orb-cyan-drift {
+  0% { transform: translate3d(32px, 25px, 0) scale(0.94); }
+  100% { transform: translate3d(-42px, -35px, 0) scale(1.08); }
+}
+
+@keyframes network-drift {
+  0% { transform: translate3d(0, -7px, 0); }
+  100% { transform: translate3d(-13px, 12px, 0); }
+}
+
+@keyframes network-flow {
+  to { stroke-dashoffset: -120; }
+}
+
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.48; transform: scale(0.84); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes particle-float {
+  0%, 100% { opacity: 0.3; transform: translate3d(0, 0, 0); }
+  50% { opacity: 0.9; transform: translate3d(8px, -22px, 0); }
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; translate: 0 17px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes gradient-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.66; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1.07); }
+}
+
+@keyframes note-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+@keyframes accent-sweep {
+  to { background-position: -220% 0; }
+}
+
+@keyframes cta-glow {
+  0%, 100% { box-shadow: 0 7px 18px rgb(102 86 220 / 19%); }
+  50% { box-shadow: 0 8px 26px rgb(111 91 239 / 36%), 0 0 18px rgb(75 200 227 / 15%); }
+}
+
+@media (max-width: 760px) {
+  .ambient-orb {
+    filter: blur(58px);
+    opacity: 0.34;
+  }
+
+  .knowledge-network {
+    top: 135px;
+    right: -42%;
+    width: 112vw;
+    opacity: 0.24;
+  }
+}
+
+@media (max-width: 480px) {
+  .ambient-orb {
+    filter: blur(46px);
+    opacity: 0.29;
+  }
+
+  .ambient-orb-indigo {
+    right: -44%;
+  }
+
+  .knowledge-network {
+    right: -56%;
+    width: 140vw;
+    opacity: 0.2;
   }
 }

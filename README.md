@@ -1,188 +1,132 @@
 # Cognexa AI
 
-Cognexa AI is a local-first AI document intelligence application for uploading PDF documents, indexing their content, and asking document-grounded questions with source citations.
+**Transform personal documents into searchable knowledge.**
 
-## Features
+Cognexa AI is a local-first document intelligence app for uploading PDFs, searching their contents, and asking questions answered with retrieved evidence and citations. It combines hybrid retrieval, reranking, and locally run Ollama models in a responsive React workspace.
 
-- Drag-and-drop PDF upload with type and 15 MB size validation
-- PDF text extraction, cleaning, chunking, and page metadata
-- PostgreSQL document, chunk, chat-session, and message persistence
-- Local Qdrant vector storage
-- Sentence-Transformer embeddings
-- BM25 keyword search with reciprocal rank fusion
-- Cross-encoder reranking and token-aware context selection
-- Ollama answer generation using `llama3.2` or `qwen2.5:3b`
-- Stable source IDs and citation validation
-- Persistent chat history and document-associated sessions
-- Claim-verification and RAG evaluation infrastructure
-- Responsive public landing page, reusable Cognexa network logo, and dark-by-default persistent theme
-- Two-way landing/workspace navigation with refresh and browser-history support
-- React workspace with dashboard, document library, assistant, and chat history
+## What it does
 
-## Architecture
+- Upload and index PDF files (up to 15 MB each), with page-aware text extraction and chunking.
+- Persist documents, chunks, chat sessions, and messages in PostgreSQL.
+- Store and search document embeddings in local Qdrant.
+- Retrieve evidence with semantic search and BM25 keyword search, fuse rankings with reciprocal rank fusion, then rerank with a cross-encoder.
+- Select a bounded context for Ollama and display source citations with answers.
+- Browse documents, inspect extracted chunks, and return to persistent chat sessions.
+- Use a responsive, dark-by-default interface with a saved theme preference.
+- Evaluate retrieval, answer quality, citations, and claim verification with the existing evaluation tools.
+
+## How the RAG pipeline works
 
 ```text
-React/Vite UI
-     |
-     | REST API
-     v
-FastAPI
-  ├── PostgreSQL       Document/chunk/chat metadata
-  ├── PyMuPDF          PDF text extraction
-  ├── SentenceTransformers + Qdrant
-  ├── BM25 + RRF       Hybrid retrieval
-  ├── CrossEncoder     Reranking
-  └── Ollama           Local answer generation
+PDF upload
+  → extract text and page metadata
+  → chunk text and create 384-dimensional embeddings
+  → save document data in PostgreSQL and vectors in Qdrant
+  → retrieve semantic and BM25 candidates
+  → fuse rankings (RRF) and rerank with a cross-encoder
+  → select context and generate a local Ollama response
+  → validate and display citations with the answer
 ```
 
-### RAG Pipeline
+## Technology
 
-1. Upload and validate a PDF.
-2. Extract text and preserve page boundaries.
-3. Create chunks and generate 384-dimensional embeddings.
-4. Persist document metadata and chunks in PostgreSQL.
-5. Store vectors and payloads in the local Qdrant database.
-6. Retrieve candidates from Qdrant and PostgreSQL BM25.
-7. Fuse rankings with reciprocal rank fusion.
-8. Rerank candidates with `cross-encoder/ms-marco-MiniLM-L-6-v2`.
-9. Select a stable, budgeted context and assign source IDs (`S1`-`S5`).
-10. Generate a grounded answer with Ollama.
-11. Validate citation syntax and evidence coverage.
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, Vite, Tailwind CSS, Axios, Lucide |
+| API | Python 3.11, FastAPI, SQLAlchemy, Pydantic |
+| Persistence | PostgreSQL, local Qdrant |
+| Retrieval | Sentence Transformers, BM25, reciprocal rank fusion, CrossEncoder |
+| Generation | Ollama (`llama3.2` or `qwen2.5:3b`) |
+| PDF and evaluation | PyMuPDF, RAGAS, claim-verification tools |
 
-## Technology Stack
-
-- Frontend: React 19, Vite 8, Tailwind CSS, Axios, Lucide React
-- Backend: Python 3.11, FastAPI, SQLAlchemy, Pydantic
-- Data: PostgreSQL, Qdrant
-- Retrieval: Sentence Transformers, rank-bm25, CrossEncoder
-- Generation: Ollama
-- PDF: PyMuPDF
-- Evaluation: RAGAS, datasets, pandas
-
-## Project Structure
-
-```text
-backend/
-  app/
-    core/          Database configuration
-    routes/        Document, chat, and session APIs
-    schemas/       Request and response models
-    services/      PDF, retrieval support, Ollama, citations, chat
-  rag/             Embeddings, Qdrant, BM25, hybrid search
-  evaluation/      Claim verification and RAG evaluation
-frontend/
-  src/             Landing page, themed React workspace, and centralized API client
-storage/           Local uploaded PDFs and Qdrant data
-```
-
-## Prerequisites
+## Requirements
 
 - Python 3.11
 - Node.js and npm
 - PostgreSQL
-- Ollama
-- Optional: Docker Desktop for PostgreSQL/Qdrant containers
+- Ollama with a supported model
 
-## Environment Setup
+Qdrant uses local storage; a separate Qdrant server is not required. The embedding and reranking models may download their model files the first time they are used.
 
-Create the backend environment file:
+## Run locally (Windows PowerShell)
+
+### 1. Configure services
+
+Create a PostgreSQL database (the example configuration uses `cognexa_db`) and copy the environment templates from the repository root:
 
 ```powershell
-Copy-Item backend/.env.example backend/.env
+Copy-Item backend\.env.example backend\.env
+Copy-Item frontend\.env.example frontend\.env
 ```
 
-Update `DATABASE_URL`, `OLLAMA_BASE_URL`, and `OLLAMA_MODEL`. The example is safe to commit and contains no real credentials.
-`OLLAMA_REQUEST_TIMEOUT` sets the per-generation timeout in seconds (default
-300); a chat may perform a second generation to repair citations. Set the
-frontend chat timeout above twice that value to allow both attempts to finish.
+Set `DATABASE_URL` to match your local PostgreSQL user, password, port, and database. The environment templates document these settings:
 
-Supported configured Ollama models include:
+| Variable | Purpose | Example default |
+|---|---|---|
+| `DATABASE_URL` | PostgreSQL connection string | `postgresql+psycopg://postgres:change-me@localhost:5433/cognexa_db` |
+| `OLLAMA_BASE_URL` | Local Ollama endpoint | `http://localhost:11434` |
+| `OLLAMA_MODEL` | Answer-generation model | `llama3.2` |
+| `OLLAMA_REQUEST_TIMEOUT` | Per-generation timeout in seconds | `300` |
+| `COGNEXA_CONTEXT_MAX_CHARS` | Maximum selected context size | `12000` |
+| `COGNEXA_CONTEXT_HISTORY_RESERVE_CHARS` | Context budget reserved for chat history | `3000` |
+| `COGNEXA_CONTEXT_PROMPT_RESERVE_CHARS` | Context budget reserved for the prompt | `2000` |
+| `VITE_API_BASE_URL` | Backend URL used by Vite | `http://127.0.0.1:8000` |
+| `VITE_CHAT_REQUEST_TIMEOUT_MS` | Frontend chat request timeout | `630000` |
 
-```text
-llama3.2
-qwen2.5:3b
-```
-
-Pull at least one model:
+Start Ollama and pull a model if needed:
 
 ```powershell
 ollama pull llama3.2
 ```
 
-Frontend environment configuration is optional:
+The frontend template uses `http://127.0.0.1:8000` for the API and configures a longer chat timeout for local generation.
 
-```text
-VITE_API_BASE_URL=http://127.0.0.1:8000
-VITE_CHAT_REQUEST_TIMEOUT_MS=630000
-```
+### 2. Start the backend
 
-For local development, copy the frontend example with
-`Copy-Item frontend/.env.example frontend/.env` before starting Vite.
-The backend allows one process to use its local Qdrant data directory at a
-time. Stop an existing backend process before starting another instance.
-Starting a second backend against the same local Qdrant directory fails with
-an explicit storage lock error. Use one Uvicorn worker and do not use
-`--reload`: reload can overlap local-Qdrant workers and leave the API
-unresponsive. Restart the backend manually after Python changes.
-
-## PostgreSQL
-
-Create a database and user, then set `DATABASE_URL` using SQLAlchemy/Psycopg format:
-
-```text
-postgresql+psycopg://postgres:password@localhost:5433/cognexa_db
-```
-
-The application creates tables automatically at startup. It does not delete existing records.
-
-## Start the Backend
+In a PowerShell terminal from the repository root:
 
 ```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
-
-If the virtual environment is not present:
-
-```powershell
-cd backend
+Set-Location backend
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-API documentation is available at `http://127.0.0.1:8000/docs`.
+If `.venv` and the dependencies already exist, activate the environment and run only the final Uvicorn command.
 
-## Start the Frontend
+### 3. Start the frontend
+
+In a second terminal from the repository root:
 
 ```powershell
-cd frontend
+Set-Location frontend
 npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open [http://localhost:5173](http://localhost:5173). The API documentation is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs), and service status at [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health).
 
-## API Overview
+> **Local Qdrant note:** run one backend process against the local Qdrant data directory. Do not start multiple Uvicorn workers or use `--reload`; overlapping processes can lock the local vector store. Restart the backend manually after Python changes.
+
+## API overview
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/api/health` | Application and external-service status |
-| POST | `/api/documents/upload` | Upload and index a PDF |
-| GET | `/api/documents/` | List documents |
-| GET | `/api/documents/{id}/chunks` | Read document chunks |
-| DELETE | `/api/documents/{id}` | Delete a document and vectors |
-| POST | `/api/sessions/` | Create a chat session |
-| GET | `/api/sessions/` | List chat sessions |
-| GET | `/api/sessions/{id}` | Read a session and messages |
-| DELETE | `/api/sessions/{id}` | Delete a chat session |
-| POST | `/api/chat/` | Generate a document-grounded answer |
+| `GET` | `/api/health` | Check application and service status |
+| `POST` | `/api/documents/upload` | Upload and index a PDF |
+| `GET` | `/api/documents/` | List indexed documents |
+| `GET` | `/api/documents/{id}/chunks` | Retrieve a document's chunks |
+| `DELETE` | `/api/documents/{id}` | Delete a document and its vectors |
+| `POST` | `/api/sessions/` | Create a chat session |
+| `GET` | `/api/sessions/` | List chat sessions |
+| `GET` | `/api/sessions/{id}` | Get a session and its messages |
+| `DELETE` | `/api/sessions/{id}` | Delete a chat session |
+| `POST` | `/api/chat/` | Generate a document-grounded answer |
 
-## Testing
+## Development checks
 
-Run from `backend/`:
+Run backend commands from `backend/`:
 
 ```powershell
 python -m pytest -q
@@ -190,34 +134,30 @@ python -m compileall -q app evaluation
 python -m pip check
 ```
 
-Run the frontend build:
+Run frontend commands from `frontend/`:
 
 ```powershell
-cd frontend
-npm run build
 npm run lint
+npm run build
 ```
 
-## Evaluation
+The configured frontend linter is Oxlint. The RAG evaluation utilities are under `backend/evaluation/`; see its README for dataset validation and RAGAS evaluation commands. Evaluation runs may require the source documents, local services, and configured Ollama models. Preserve existing datasets and historical evaluation results when running experiments.
 
-The existing evaluation scripts measure citation quality and claim-verification behavior. Historical evaluation artifacts and datasets must remain unchanged unless intentionally updated as part of a separate evaluation experiment.
+## Project layout
 
-RAGAS metric execution can be timeout-sensitive depending on the local environment. The repository preserves the evaluation infrastructure and records unavailable or failed metrics rather than inventing successful results.
+```text
+backend/
+  app/          FastAPI routes, database models, and services
+  rag/          PDF processing, embeddings, retrieval, and vector storage
+  evaluation/   RAGAS and claim-verification evaluation
+  migrations/   Database migrations
+frontend/
+  src/          React landing page, workspace, and API client
+  public/       Static assets and Cognexa branding
+```
 
-## Screenshots
+## Notes and limitations
 
-Add recruiter-facing screenshots here after running the application:
-
-- Dashboard
-- PDF document library
-- Document detail
-- Grounded AI chat
-- Citation evidence cards
-
-## Known Limitations
-
-- Scanned PDFs require OCR because text extraction depends on embedded PDF text.
-- Ollama must be running locally for answer generation.
-- PostgreSQL and Qdrant must be available for full persistence and retrieval.
-- The existing local Qdrant implementation uses local storage, not a separately managed Qdrant server.
-- Document and chat operations are local and do not include production authentication.
+- Scanned PDFs without an embedded text layer require OCR, which is not currently included.
+- PostgreSQL, Ollama, and the local Qdrant store must be available for the full application workflow.
+- The project is local-first and does not currently include production authentication or multi-user access controls.
